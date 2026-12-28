@@ -18,12 +18,22 @@
   "use strict";
 
   /* =====================================================
-     01. DISABLE BROWSER SCROLL RESTORATION
+     01. DISABLE BROWSER SCROLL RESTORATION & MOBILE PINCH ZOOM
      ===================================================== */
 
   if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
   }
+
+  /* Lock Safari/iOS pinch-to-zoom gestures on mobile without affecting 1-finger scroll */
+  const preventPinch = event => {
+    if (window.matchMedia("(max-width: 767px), (orientation: landscape) and (max-width: 932px) and (max-height: 500px)").matches) {
+      event.preventDefault();
+    }
+  };
+  document.addEventListener("gesturestart", preventPinch, { passive: false });
+  document.addEventListener("gesturechange", preventPinch, { passive: false });
+  document.addEventListener("gestureend", preventPinch, { passive: false });
 
   /* =====================================================
      02. REMOVE OLD HASH
@@ -68,10 +78,18 @@
   ];
 
   /* =====================================================
-     04. FORCE HOME POSITION
+     04. FORCE HOME POSITION (NEVER INTERRUPT USER SCROLL)
      ===================================================== */
 
+  let userTouchedPage = false;
+  const markUserInteracted = () => { userTouchedPage = true; };
+  window.addEventListener("touchstart", markUserInteracted, { once: true, passive: true });
+  window.addEventListener("wheel", markUserInteracted, { once: true, passive: true });
+  window.addEventListener("pointerdown", markUserInteracted, { once: true, passive: true });
+
   function forceHome() {
+    if (userTouchedPage) return;
+
     window.scrollTo(0, 0);
 
     document.documentElement.scrollTop = 0;

@@ -49,7 +49,7 @@
     width: 100% !important;
     min-width: 0 !important;
 
-    min-height: calc(100svh - max(var(--nav-h, 119px), 119px)) !important;
+    min-height: calc(100svh - var(--nav-actual-h, 119px)) !important;
     height: auto !important;
     max-height: none !important;
 
@@ -119,73 +119,36 @@
 
 
   /* =====================================================
-     05. HORIZONTAL 2-LINE PORTFOLIO TITLE (ROAD RAGE)
-
-         PORT
-         FOLIO
+     05. HORIZONTAL 2-LINE PORTFOLIO WORDMARK (MOBILE PORTRAIT)
+         Pre-rendered 3x Retina Road Rage WebP eliminates
+         80-150ms mobile vector stroke re-rasterization jank
+         when scrolling back up to Home. Accessible <h1> stays
+         in DOM for SEO/screen readers.
      ===================================================== */
 
   #home .portfolio-title {
-    position: relative !important;
-    inset: auto !important;
-    top: auto !important;
-    left: auto !important;
-
-    z-index: 2 !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-
-    margin: 0 !important;
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
     padding: 0 !important;
-
-    writing-mode: horizontal-tb !important;
-    text-orientation: mixed !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
     white-space: nowrap !important;
-
-    color: var(--portfolio-orange) !important;
-
-    font-family:
-      "Road Rage",
-      Impact,
-      "Arial Black",
-      sans-serif !important;
-
-    font-size: var(--portfolio-size) !important;
-    font-weight: 400 !important;
-    font-style: normal !important;
-
-    line-height: 0.77 !important;
-    letter-spacing: 0.01em !important;
-
-    text-align: center !important;
-    text-transform: uppercase !important;
-
-    -webkit-text-stroke: 1.5px var(--portfolio-green) !important;
-    text-shadow: 4px 4px 0 var(--portfolio-green) !important;
-
-    transform: none !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    overflow: visible !important;
+    border: 0 !important;
     pointer-events: none;
   }
 
-  #home .portfolio-title .pt-part {
+  #home .hero-mobile-wordmark {
     display: block !important;
-    line-height: 0.77 !important;
-  }
-
-  #home .portfolio-title .pt-part + .pt-part {
-    margin-top: 0.03em !important;
+    width: clamp(235px, min(88vw, 44svh), 360px);
+    max-width: 92%;
+    height: auto;
+    margin: 0 auto;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
   }
 
 
@@ -269,35 +232,39 @@
 
     position: absolute;
     left: 50%;
-    bottom: 20px;
+    bottom: 14px;
     z-index: 5;
 
-    width: 13px;
-    height: 13px;
+    width: 22px;
+    height: 22px;
 
-    border-right: 2px solid var(--orange, #FD6325);
-    border-bottom: 2px solid var(--orange, #FD6325);
+    background: no-repeat center / contain
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FD6325' stroke-width='2.4' stroke-linecap='square'%3E%3Cpolyline points='5 5 12 12 19 5'/%3E%3Cpolyline points='5 12 12 19 19 12'/%3E%3C/svg%3E");
 
     opacity: 0;
-    filter: drop-shadow(6px 6px 0 var(--orange, #FD6325));
     pointer-events: none;
 
-    transform: translateX(-50%) translateY(5px) rotate(45deg);
+    transform: translate3d(-50%, 5px, 0);
     animation: scrollArrowHintMobile 7s linear infinite;
   }
 
+  #home.is-offscreen .hero-main::before,
+  #home.is-offscreen .hero-main::after {
+    animation-play-state: paused !important;
+  }
+
   @keyframes scrollTextHintMobile {
-    0%     { opacity: 0; transform: translateX(-50%) translateY(6px); }
-    21.43% { opacity: 1; transform: translateX(-50%) translateY(0); }
-    42.86% { opacity: 0; transform: translateX(-50%) translateY(-4px); }
-    100%   { opacity: 0; transform: translateX(-50%) translateY(-4px); }
+    0%     { opacity: 0; transform: translate3d(-50%, 6px, 0); }
+    21.43% { opacity: 1; transform: translate3d(-50%, 0, 0); }
+    42.86% { opacity: 0; transform: translate3d(-50%, -4px, 0); }
+    100%   { opacity: 0; transform: translate3d(-50%, -4px, 0); }
   }
 
   @keyframes scrollArrowHintMobile {
-    0%     { opacity: 0; transform: translateX(-50%) translateY(5px) rotate(45deg); }
-    21.43% { opacity: 1; transform: translateX(-50%) translateY(0) rotate(45deg); }
-    42.86% { opacity: 0; transform: translateX(-50%) translateY(6px) rotate(45deg); }
-    100%   { opacity: 0; transform: translateX(-50%) translateY(6px) rotate(45deg); }
+    0%     { opacity: 0; transform: translate3d(-50%, 5px, 0); }
+    21.43% { opacity: 1; transform: translate3d(-50%, 0, 0); }
+    42.86% { opacity: 0; transform: translate3d(-50%, 6px, 0); }
+    100%   { opacity: 0; transform: translate3d(-50%, 6px, 0); }
   }
 
 
@@ -437,13 +404,8 @@
      ===================================================== */
 
   @media screen and (min-width: 480px) and (orientation: portrait) {
-    #home {
-      --portfolio-size: clamp(160px, min(36vw, 22svh), 210px);
-    }
-
-    #home .portfolio-title {
-      -webkit-text-stroke: 1.8px var(--portfolio-green) !important;
-      text-shadow: 4.5px 4.5px 0 var(--portfolio-green) !important;
+    #home .hero-mobile-wordmark {
+      width: clamp(310px, min(72vw, 44svh), 410px);
     }
 
     #home .hero-mobile-lead {
@@ -463,8 +425,8 @@
      ===================================================== */
 
   @media screen and (orientation: portrait) and (max-height: 700px) {
-    #home {
-      --portfolio-size: clamp(106px, min(38vw, 18svh), 144px);
+    #home .hero-mobile-wordmark {
+      width: clamp(205px, min(76vw, 36svh), 268px);
     }
 
     #home .hero-main {
@@ -488,11 +450,13 @@
     }
 
     #home .hero-main::before {
-      bottom: 36px;
+      bottom: 35px;
     }
 
     #home .hero-main::after {
-      bottom: 16px;
+      bottom: 10px;
+      width: 20px;
+      height: 20px;
     }
   }
 
@@ -520,16 +484,28 @@
     }
 
     #home .hero-mobile-stamp,
+    #home .hero-mobile-wordmark,
     #home .hero-mobile-lead,
     #home .hero-mobile-cta {
       display: none !important;
     }
 
     #home .portfolio-title {
+      position: relative !important;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 auto !important;
+      overflow: visible !important;
+      clip-path: none !important;
       display: block !important;
+      color: var(--portfolio-orange) !important;
+      font-family: "Road Rage", Impact, "Arial Black", sans-serif !important;
       font-size: clamp(64px, 20vw, 170px) !important;
+      font-weight: 400 !important;
       line-height: 1 !important;
       letter-spacing: -0.025em !important;
+      text-align: center !important;
+      text-transform: uppercase !important;
       -webkit-text-stroke: 1.5px var(--portfolio-green) !important;
       text-shadow: 3.5px 3.5px 0 var(--portfolio-green) !important;
     }
@@ -545,9 +521,9 @@
     }
 
     #home .hero-main::after {
-      bottom: 18px;
-      width: 13px;
-      height: 13px;
+      bottom: 14px;
+      width: 20px;
+      height: 20px;
     }
 
     #home .ticker-track {

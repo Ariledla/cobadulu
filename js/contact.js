@@ -956,8 +956,19 @@
       const top = below + box.height <= availableHeight - 12 ? below : button.top - box.height - 10;
       popover.style.top = Math.max(12, Math.min(top, availableHeight - box.height - 12)) + 'px';
     }
-    window.addEventListener('resize', positionPicker);
-    window.addEventListener('scroll', positionPicker, { passive: true });
+    let pickerListenersBound = false;
+    function bindPickerListeners() {
+      if (pickerListenersBound) return;
+      pickerListenersBound = true;
+      window.addEventListener('resize', positionPicker);
+      window.addEventListener('scroll', positionPicker, { passive: true });
+    }
+    function unbindPickerListeners() {
+      if (!pickerListenersBound) return;
+      pickerListenersBound = false;
+      window.removeEventListener('resize', positionPicker);
+      window.removeEventListener('scroll', positionPicker);
+    }
     document.addEventListener('click', event => {
       const link = event.target.closest('a[href^="#"]');
       if (link && link.getAttribute('href') !== '#contact') closePicker();
@@ -1000,6 +1011,7 @@
         if (!popover.matches(':popover-open')) popover.showPopover();
       }
       positionPicker();
+      bindPickerListeners();
       if (!pickerReducedMotion.matches) {
         pickerAnimation = popover.animate([{ opacity: Number(opacity) }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
       }
@@ -1028,6 +1040,7 @@
         if (!pickerClosing) return;
         if (popover.hidePopover && popover.matches(':popover-open')) popover.hidePopover();
         popover.classList.remove('is-open');
+        unbindPickerListeners();
         pickerClosing = false;
         pickerAnimation?.cancel();
         pickerAnimation = null;

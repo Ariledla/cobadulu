@@ -273,20 +273,38 @@
 
 
     /* =====================================================
-       VISIBILITY
+       VISIBILITY (CACHED + RAF THROTTLED — ZERO THRASH)
        ===================================================== */
 
-    function updateVisibility() {
+    let lastShouldShow = null;
+    let visibilityRAF = null;
+
+    function applyVisibility() {
+      visibilityRAF = null;
 
       const shouldShow =
         window.scrollY > 500;
 
+      if (shouldShow === lastShouldShow) {
+        return;
+      }
+
+      lastShouldShow = shouldShow;
 
       backHome.classList.toggle(
         "is-hidden",
         !shouldShow
       );
+    }
 
+    function updateVisibility() {
+      if (visibilityRAF !== null) {
+        return;
+      }
+
+      visibilityRAF = requestAnimationFrame(
+        applyVisibility
+      );
     }
 
 
@@ -315,39 +333,24 @@
 
         event.preventDefault();
 
-
-        const home =
-          document.getElementById(
-            "home"
-          );
-
-
-        if (home) {
-
-          home.scrollIntoView({
-            behavior:
-              "smooth",
-
-            block:
-              "start"
-          });
-
-        } else {
-
-          window.scrollTo({
-            top: 0,
-
-            behavior:
-              "smooth"
-          });
-
+        if (typeof window.portfolioNavigate === "function") {
+          window.portfolioNavigate("home");
+          return;
         }
+
+        window.scrollTo({
+          top: 0,
+          left: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "auto"
+            : "smooth"
+        });
 
       }
     );
 
 
-    updateVisibility();
+    applyVisibility();
 
   }
 

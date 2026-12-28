@@ -84,6 +84,39 @@
   let initializedRoot = null;
   let currentActiveId = null;
 
+  /* Cached section positions so scroll handler does ZERO DOM layout reads */
+  let metricsCache = null;
+  let metricsRAF = null;
+
+  function refreshMetricsCache() {
+    metricsRAF = null;
+    const navRoot = getNavbarRoot();
+    if (navRoot) {
+      const rootH = Math.ceil(navRoot.getBoundingClientRect().height);
+      if (rootH > 0) {
+        document.documentElement.style.setProperty("--nav-actual-h", rootH + "px");
+      }
+    }
+    const navbar = getNavbarElement();
+    const navRect = navbar ? navbar.getBoundingClientRect() : null;
+    const refOffset = navRect ? Math.max(100, navRect.bottom + 25) : 130;
+    const scrollY = window.scrollY;
+    const maxScroll = Math.max(0, getDocumentHeight() - window.innerHeight);
+    const tops = [];
+    for (const id of SECTION_IDS) {
+      const el = document.getElementById(id);
+      if (el) {
+        tops.push({ id, top: el.getBoundingClientRect().top + scrollY });
+      }
+    }
+    metricsCache = { refOffset, maxScroll, tops };
+  }
+
+  function scheduleMetricsRefresh() {
+    if (metricsRAF !== null) return;
+    metricsRAF = requestAnimationFrame(refreshMetricsCache);
+  }
+
   /* =====================================================
      04. NAVBAR ROOT
      ===================================================== */
@@ -351,8 +384,17 @@
   }
 
   /* =====================================================
-     16. SMOOTH SCROLL
+     16. SMOOTH SCROLL (ZERO MID-FLIGHT HARD SNAPPING)
      ===================================================== */
+
+  let scrollEndHandler = null;
+
+  function clearScrollEndListener() {
+    if (scrollEndHandler) {
+      window.removeEventListener("scrollend", scrollEndHandler);
+      scrollEndHandler = null;
+    }
+  }
 
   function scrollToTarget(targetId) {
     const destination = getDestination(
@@ -368,6 +410,7 @@
     }
 
     clearSettleTimers();
+    clearScrollEndListener();
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -379,32 +422,27 @@
       behavior: reducedMotion ? "auto" : "smooth"
     });
 
-    /* FIRST CORRECTION */
+    /* Home always lands cleanly at y=0; no post-scroll snap needed.
+       For other sections, only unlock once native smooth scroll finishes
+       so mobile scroll-up/down animations are never cut mid-flight. */
+    const finishNavigation = () => {
+      clearSettleTimers();
+      clearScrollEndListener();
+      if (navigationUnlockTimer) {
+        clearTimeout(navigationUnlockTimer);
+        navigationUnlockTimer = null;
+      }
+      navigationLocked = false;
+      refreshMetricsCache();
+      updateActiveSection();
+    };
 
-    settleTimer1 = window.setTimeout(
-      () => {
-        settlePosition(targetId);
-      },
-      550
-    );
+    if ("onscrollend" in window) {
+      scrollEndHandler = finishNavigation;
+      window.addEventListener("scrollend", scrollEndHandler, { once: true });
+    }
 
-    /* SECOND CORRECTION */
-
-    settleTimer2 = window.setTimeout(
-      () => {
-        settlePosition(targetId);
-      },
-      800
-    );
-
-    /* FINAL CORRECTION */
-
-    settleTimer3 = window.setTimeout(
-      () => {
-        settlePosition(targetId);
-      },
-      1100
-    );
+    settleTimer1 = window.setTimeout(finishNavigation, 1100);
   }
 
   /* =====================================================
@@ -504,6 +542,7 @@
 
   /* =====================================================
      21. ACTIVE SECTION DURING MANUAL SCROLL
+         Pure arithmetic on cached metrics — ZERO layout reads!
      ===================================================== */
 
   function updateActiveSection() {
@@ -511,9 +550,11 @@
       return;
     }
 
-    const currentScroll = window.scrollY;
+    if (!metricsCache) {
+      refreshMetricsCache();
+    }
 
-    const maximumScroll = getMaximumScrollTop();
+    const currentScroll = window.scrollY;
 
     /* HOME */
 
@@ -524,32 +565,22 @@
 
     /* CONTACT */
 
-    if (maximumScroll - currentScroll <= 80) {
+    if (metricsCache.maxScroll - currentScroll <= 80) {
       setActiveLink("contact");
       return;
     }
 
     /* OTHER SECTIONS */
 
-    const referenceLine = getReferenceLine();
+    const threshold = currentScroll + metricsCache.refOffset;
 
     let activeId = "home";
 
-    SECTION_IDS.forEach(id => {
-      const section = document.getElementById(
-        id
-      );
-
-      if (!section) {
-        return;
+    for (let i = 0; i < metricsCache.tops.length; i++) {
+      if (metricsCache.tops[i].top <= threshold) {
+        activeId = metricsCache.tops[i].id;
       }
-
-      const rect = section.getBoundingClientRect();
-
-      if (rect.top <= referenceLine) {
-        activeId = id;
-      }
-    });
+    }
 
     setActiveLink(activeId);
   }
@@ -559,7 +590,7 @@
      ===================================================== */
 
   function handleWindowScroll() {
-    if (scrollRAF !== null) {
+    if (navigationLocked || scrollRAF !== null) {
       return;
     }
 
@@ -570,10 +601,11 @@
   }
 
   function cancelProgrammaticScroll() {
-    if (!navigationLocked && !settleTimer1 && !settleTimer2 && !settleTimer3) {
+    if (!navigationLocked && !settleTimer1 && !settleTimer2 && !settleTimer3 && !scrollEndHandler) {
       return;
     }
     clearSettleTimers();
+    clearScrollEndListener();
     if (navigationUnlockTimer) {
       clearTimeout(navigationUnlockTimer);
       navigationUnlockTimer = null;
@@ -586,8 +618,9 @@
      ===================================================== */
 
   function handleWindowResize() {
+    scheduleMetricsRefresh();
     if (!navigationLocked) {
-      updateActiveSection();
+      requestAnimationFrame(updateActiveSection);
     }
   }
 
@@ -673,6 +706,31 @@
     );
 
     root.dataset.navbarInitialized = "true";
+
+    /* Keep section top cache updated if FAQ/About height changes */
+    refreshMetricsCache();
+    document.fonts?.ready.then(scheduleMetricsRefresh);
+    const mainRoot = document.getElementById("main-root");
+    if (mainRoot && typeof ResizeObserver !== "undefined") {
+      let lastH = mainRoot.offsetHeight;
+      new ResizeObserver(() => {
+        const nextH = mainRoot.offsetHeight;
+        if (Math.abs(nextH - lastH) > 4) {
+          lastH = nextH;
+          scheduleMetricsRefresh();
+        }
+      }).observe(mainRoot);
+    }
+
+    /* Wire mobile Hero CTA (#projects) to same smooth navigation */
+    const heroCta = document.querySelector("#home .hero-mobile-cta[href='#projects']");
+    if (heroCta && !heroCta.dataset.navBound) {
+      heroCta.dataset.navBound = "true";
+      heroCta.addEventListener("click", event => {
+        event.preventDefault();
+        navigateTo("projects");
+      });
+    }
 
     setActiveLink("home");
 

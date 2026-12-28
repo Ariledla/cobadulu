@@ -5,21 +5,92 @@
     min-width: 0;
     margin: 0 !important;
     padding: 0 !important;
-    background: #003e25;
+    overscroll-behavior: none;
     overscroll-behavior-x: none;
-    overscroll-behavior-y: auto;
+    overscroll-behavior-y: none;
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
   }
-  html { overflow-x: clip; scroll-behavior: auto; }
-  body { overflow-x: clip; min-height: 100%; }
-  #main-root { background: var(--cream); overflow-x: clip; }
-  #navbar-root { background: var(--cream); }
+
+  /* Leave root document overflow native so mobile Chrome/Safari keep
+     full hardware-accelerated compositor scrolling & sticky navbar stability.
+     Split top/bottom background matches cream navbar at top & green footer at bottom. */
+  html {
+    background: linear-gradient(to bottom, #E2D7B9 0%, #E2D7B9 50%, #003E25 50%, #003E25 100%);
+    overflow-x: visible;
+    overflow-y: visible;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: var(--cream);
+    overflow-x: visible;
+    overflow-y: visible;
+    min-height: 100%;
+    text-rendering: auto;
+  }
+
+  /* Hardware fast rasterization for SVGs on mobile */
+  svg {
+    shape-rendering: auto;
+    text-rendering: auto;
+  }
+
+  /* Contain horizontal overflow inside content roots instead of html/body.
+     Offset top by exact fixed navbar height so Home starts seamlessly below it. */
+  #main-root {
+    background: var(--cream);
+    overflow-x: clip;
+    padding-top: var(--nav-actual-h, 119px);
+  }
+
+  /* Lock non-carousel sections strictly to vertical scroll (no sideways drift or pinch) */
+  #navbar-root,
+  #home,
+  #about,
+  #faq,
+  #footer-root {
+    touch-action: pan-y;
+  }
+
+  /* Isolate non-modal sections so scroll repaints stay local */
+  #home,
+  #about,
+  #faq {
+    contain: layout style;
+  }
+
+  /* Use true position: fixed on mobile instead of sticky so scrolling down slightly
+     and immediately back up to y=0 never causes a sticky-to-static snap jump. */
+  #navbar-root {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 1000 !important;
+    background: var(--cream);
+    overflow-x: clip;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    contain: layout style;
+  }
+
+  .back-home {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    will-change: opacity, transform;
+  }
+
   #footer-root,
   #footer-root .site-footer {
     width: 100% !important;
     max-width: 100% !important;
     margin-inline: 0 !important;
     background: #003e25 !important;
+    overflow-x: clip;
   }
+
   #footer-root .site-footer {
     padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
   }

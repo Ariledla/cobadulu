@@ -473,9 +473,8 @@ and (max-height: 500px) {
 
     background-color: #003E25;
 
-    overflow-x: clip;
-    overscroll-behavior-x: none;
-    overscroll-behavior-y: auto;
+    overflow-x: visible;
+    overscroll-behavior: none;
   }
 
 
@@ -496,11 +495,10 @@ and (max-height: 500px) {
     background-color: var(--cream);
     background-image: none;
 
-    overflow-x: clip;
+    overflow-x: visible;
     overflow-y: visible;
 
-    overscroll-behavior-x: none;
-    overscroll-behavior-y: auto;
+    overscroll-behavior: none;
   }
 
 
@@ -895,6 +893,7 @@ and (max-height: 500px) {
    ========================================================= */
 
 .hero-mobile-stamp,
+.hero-mobile-wordmark,
 .hero-mobile-lead,
 .hero-mobile-cta {
   display: none;
