@@ -13,17 +13,20 @@
   }
 
   /* Leave root document overflow native so mobile Chrome/Safari keep
-     full hardware-accelerated compositor scrolling & sticky navbar stability.
-     Split top/bottom background matches cream navbar at top & green footer at bottom. */
+     full hardware-accelerated compositor scrolling & fixed navbar stability.
+     Solid green html/body base + top cream strip guarantee ZERO cream/white
+     ever peeks underneath the green footer on iOS safe-area or bounce. */
   html {
-    background: linear-gradient(to bottom, #E2D7B9 0%, #E2D7B9 50%, #003E25 50%, #003E25 100%);
+    background-color: #003E25 !important;
+    background-image: linear-gradient(to bottom, #E2D7B9 0%, #E2D7B9 18%, #003E25 18%, #003E25 100%) !important;
     overflow-x: visible;
     overflow-y: visible;
     scroll-behavior: auto;
   }
 
   body {
-    background: var(--cream);
+    background-color: #003E25 !important;
+    background-image: none !important;
     overflow-x: visible;
     overflow-y: visible;
     min-height: 100%;
@@ -88,11 +91,15 @@
     width: 100% !important;
     max-width: 100% !important;
     margin-inline: 0 !important;
-    background: #003e25 !important;
+    background-color: #003E25 !important;
     overflow-x: clip;
   }
 
+  #footer-root {
+    box-shadow: 0 500px 0 #003E25 !important;
+  }
+
   #footer-root .site-footer {
-    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }

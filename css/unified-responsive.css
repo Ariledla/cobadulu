@@ -339,25 +339,41 @@
   #contact .contact-list {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: clamp(10px, 1vw, 16px) !important;
+    gap: clamp(12px, 1.1vw, 18px) !important;
   }
 
   #contact .contact-list .contact-item {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
     min-width: 0 !important;
-    padding: clamp(12px, 1.05vw, 18px) clamp(10px, 0.95vw, 16px) !important;
+    min-height: clamp(114px, 9.2vw, 140px) !important;
+    padding: clamp(15px, 1.3vw, 20px) !important;
+    border: 1.8px solid #003E25 !important;
+    border-radius: 14px !important;
+    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease !important;
+  }
+
+  #contact .contact-list .contact-item:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 4px 4px 0 #003E25 !important;
   }
 
   #contact .contact-list .contact-item-main {
-    display: grid !important;
-    grid-template-columns: clamp(30px, 2.3vw, 40px) minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: clamp(8px, 0.85vw, 14px) !important;
-    padding-right: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: clamp(12px, 1.1vw, 18px) !important;
+    width: 100% !important;
+    padding-right: 0 !important;
   }
 
   #contact .contact-list .contact-item-logo {
-    width: clamp(30px, 2.3vw, 40px) !important;
-    height: clamp(30px, 2.3vw, 40px) !important;
+    width: clamp(38px, 2.8vw, 46px) !important;
+    height: clamp(38px, 2.8vw, 46px) !important;
     min-width: 0 !important;
   }
 
@@ -367,13 +383,45 @@
     object-fit: contain !important;
   }
 
+  #contact .contact-list .contact-item-text {
+    width: 100% !important;
+    gap: 3px !important;
+  }
+
   #contact .contact-list .contact-item-text h3 {
-    font-size: clamp(13.5px, 1.05vw, 18px) !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: clamp(17.5px, 1.32vw, 22px) !important;
+    font-weight: 800 !important;
+    line-height: 1.18 !important;
+    color: #003E25 !important;
   }
 
   #contact .contact-list .contact-item-text p {
-    font-size: clamp(10px, 0.78vw, 13.5px) !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: clamp(12.5px, 0.94vw, 15px) !important;
+    font-weight: 600 !important;
+    line-height: 1.38 !important;
+    color: #35594B !important;
     overflow-wrap: anywhere !important;
+  }
+
+  #contact .contact-list .contact-item::after {
+    position: absolute !important;
+    top: clamp(14px, 1.2vw, 18px) !important;
+    right: clamp(14px, 1.2vw, 18px) !important;
+    transform: none !important;
+    width: clamp(30px, 2.2vw, 34px) !important;
+    height: clamp(30px, 2.2vw, 34px) !important;
+    border: 1.6px solid #003E25 !important;
+    border-radius: 50% !important;
+    background-color: #F4EBD7 !important;
+    background-size: 14px 14px !important;
+    transition: background-color 160ms ease, border-color 160ms ease !important;
+  }
+
+  #contact .contact-list .contact-item:hover::after {
+    background-color: #FD6325 !important;
+    border-color: #FD6325 !important;
   }
 
   #contact .contact-panel {
@@ -536,6 +584,65 @@
   #contact .contact-layout {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 28px !important;
+  }
+
+  #contact .contact-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  #contact .contact-list .contact-item {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    min-height: 118px !important;
+    padding: 16px !important;
+    border: 1.8px solid #003E25 !important;
+    border-radius: 14px !important;
+  }
+
+  #contact .contact-list .contact-item-main {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    padding-right: 0 !important;
+  }
+
+  #contact .contact-list .contact-item-logo {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  #contact .contact-list .contact-item-text h3 {
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: #003E25 !important;
+  }
+
+  #contact .contact-list .contact-item-text p {
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #35594B !important;
+  }
+
+  #contact .contact-list .contact-item::after {
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    transform: none !important;
+    width: 30px !important;
+    height: 30px !important;
+    border: 1.6px solid #003E25 !important;
+    border-radius: 50% !important;
+    background-color: #F4EBD7 !important;
+    background-size: 14px 14px !important;
   }
 
   #contact .message-layout {
