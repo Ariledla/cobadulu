@@ -645,6 +645,7 @@
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     toggle?.setAttribute("aria-expanded", "true");
+    toggle?.setAttribute("aria-label", "Close navigation menu");
   }
 
   function closeMobileMenu() {
@@ -654,6 +655,7 @@
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     toggle?.setAttribute("aria-expanded", "false");
+    toggle?.setAttribute("aria-label", "Open navigation menu");
   }
 
   function initMobileMenu(root) {
