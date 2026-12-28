@@ -605,3 +605,33 @@
     gap: 16px !important;
   }
 }
+
+/* ============================================================================
+   3. UNIFIED SECTION DISPLAY FONT (ALL VIEWPORTS: DESKTOP, TABLET, MOBILE)
+      Replaces squashed Manrope / system Impact with Bricolage Grotesque 800
+      for consistent retro-modern typography across iOS, Android, and Desktop.
+   ============================================================================ */
+#projects .section-title,
+#projects .section-title-row .section-title,
+#faq.faq-slide .faq-heading h2,
+#contact .contact-title {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 0.96 !important;
+}
+
+@media screen and (width < 768px) {
+  #projects .section-title,
+  #projects .section-title-row .section-title {
+    font-size: clamp(27px, 7.6vw, 42px) !important;
+  }
+
+  #faq.faq-slide .faq-heading h2 {
+    font-size: clamp(24px, 6.6vw, 42px) !important;
+  }
+
+  #contact .contact-title {
+    font-size: clamp(42px, 11.8vw, 66px) !important;
+  }
+}
