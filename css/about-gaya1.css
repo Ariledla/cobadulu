@@ -291,11 +291,14 @@
 }
 
 #about .about-folder-body {
+  --folder-pad: clamp(22px, 2.2vw, 34px);
+  --rail-pad: 26px;
+  --rail-x: calc(-0.5 * (var(--folder-pad) + var(--rail-pad)));
   background: #F4EBD7;
   border: 2px solid #003E25;
   box-shadow: 7px 7px 0 #003E25;
   border-radius: 0 24px 24px 24px;
-  padding: clamp(22px, 2.2vw, 34px);
+  padding: var(--folder-pad);
   position: relative;
   z-index: 2;
 }
@@ -310,13 +313,13 @@
   display: none !important;
 }
 
-/* JOURNEY ROWS INSIDE FOLDER: Gaya A Minimal Solid Dots (Exact dot-to-dot connector) */
+/* JOURNEY ROWS INSIDE FOLDER: Gaya A Minimal Solid Dots (Exact dead-center connector) */
 #about .about-journey-list {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-left: 28px;
+  padding-left: var(--rail-pad);
 }
 
 #about .about-journey-list::before {
@@ -335,11 +338,11 @@
 #about .about-journey-row:not(:first-child)::before {
   content: "";
   position: absolute;
-  left: -19px;
+  left: var(--rail-x);
   transform: translateX(-50%);
   top: -12px;
   bottom: 50%;
-  width: 2px;
+  width: 3px;
   background: #003E25;
   z-index: 1;
 }
@@ -348,26 +351,26 @@
 #about .about-journey-row:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: -19px;
+  left: var(--rail-x);
   transform: translateX(-50%);
   top: 50%;
   bottom: -12px;
-  width: 2px;
+  width: 3px;
   background: #003E25;
   z-index: 1;
 }
 
 #about .about-timeline-dot {
   position: absolute;
-  left: -19px;
+  left: var(--rail-x);
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
   background: #003E25;
   border: 0;
-  box-shadow: 0 0 0 4px #F4EBD7;
+  box-shadow: 0 0 0 5px #F4EBD7;
   z-index: 2;
   transition: transform 160ms ease, background-color 160ms ease;
 }
@@ -378,10 +381,10 @@
 }
 
 #about .about-timeline-dot.is-orange {
-  width: 10px;
-  height: 10px;
+  width: 14px;
+  height: 14px;
   background: #003E25;
-  box-shadow: 0 0 0 4px #F4EBD7;
+  box-shadow: 0 0 0 5px #F4EBD7;
 }
 
 #about .about-journey-card {
@@ -1019,6 +1022,9 @@
   }
 
   #about .about-folder-body {
+    --folder-pad: 12px;
+    --rail-pad: 18px;
+    --rail-x: -15px;
     padding: 16px 12px;
     border-radius: 0 18px 18px 18px;
     box-shadow: 5px 5px 0 #003E25;
@@ -1031,7 +1037,8 @@
 
   #about .about-journey-row:not(:first-child)::before,
   #about .about-journey-row:not(:last-child)::after {
-    left: -12px;
+    left: var(--rail-x);
+    width: 2.5px;
   }
 
   #about .about-journey-row:not(:first-child)::before {
@@ -1043,18 +1050,20 @@
   }
 
   #about .about-timeline-dot {
-    left: -12px;
+    left: var(--rail-x);
     top: 50%;
     transform: translate(-50%, -50%);
-    width: 9px;
-    height: 9px;
+    width: 11px;
+    height: 11px;
+    box-shadow: 0 0 0 3.5px #F4EBD7;
     transition: none;
   }
 
   #about .about-timeline-dot.is-orange {
-    width: 9px;
-    height: 9px;
+    width: 11px;
+    height: 11px;
     background: #003E25;
+    box-shadow: 0 0 0 3.5px #F4EBD7;
   }
 
   /* OPSI M4 ON MOBILE: Compact 1-block grid with FULL names on ONE line, uniform sizing, zero touch flicker */
