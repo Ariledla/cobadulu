@@ -414,22 +414,40 @@
 
 
                 <!-- =======================================
-                     PROFILE
+                     PROFILE (OPSI 3: CLICK CIRCLE TO EDIT INITIALS)
                      ======================================= -->
 
                 <div class="profile-builder">
 
 
-                  <!-- PREVIEW -->
+                  <!-- EDITABLE AVATAR CIRCLE + SHORT COPY -->
 
                   <div class="profile-builder-head">
 
-                    <div
-                      class="profile-preview-avatar"
-                      id="profilePreviewAvatar"
-                    >
-                      US
-                    </div>
+                    <label class="avatar-circle-editor" for="contactInitials">
+
+                      <div
+                        class="profile-preview-avatar"
+                        id="profilePreviewAvatar"
+                        aria-hidden="true"
+                      ></div>
+
+                      <input
+                        id="contactInitials"
+                        class="avatar-circle-input"
+                        type="text"
+                        value=""
+                        maxlength="2"
+                        placeholder="AB"
+                        aria-label="Edit avatar initials"
+                        title="Click circle to edit initials"
+                      >
+
+                      <span class="avatar-edit-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                      </span>
+
+                    </label>
 
 
                     <div class="profile-builder-copy">
@@ -439,7 +457,7 @@
                       </strong>
 
                       <p>
-                        Set your initials and choose your avatar background color.
+                        Click circle to edit initials
                       </p>
 
                     </div>
@@ -448,32 +466,9 @@
 
 
 
-                  <!-- CONTROLS -->
+                  <!-- COLOR SWATCHES -->
 
                   <div class="profile-controls">
-
-
-                    <!-- INITIALS -->
-
-                    <div
-                      class="profile-control initials-control"
-                    >
-
-                      <label for="contactInitials">
-                        Initials
-                      </label>
-
-
-                      <input
-                        id="contactInitials"
-                        type="text"
-                        value="US"
-                        maxlength="2"
-                        aria-label="Profile initials"
-                      >
-
-                    </div>
-
 
 
                     <!-- COLOR -->
@@ -481,10 +476,6 @@
                     <div
                       class="profile-control avatar-control"
                     >
-
-                      <label>
-                        Avatar color
-                      </label>
 
 
                       <div class="avatar-colors">

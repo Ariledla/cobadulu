@@ -641,72 +641,80 @@
 
 
     /* =====================================================
-       04. INITIALS
+       04. INITIALS (AUTO FROM NAME + MANUAL OVERRIDE)
        ===================================================== */
 
-    function normalizeInitials(value) {
+    let userEditedInitials = false;
 
-      const clean =
-        String(
-          value || ""
-        )
-          .replace(
-            /[^a-zA-Z0-9]/g,
-            ""
-          )
-          .slice(
-            0,
-            2
-          )
-          .toUpperCase();
-
-
-      return (
-        clean ||
-        "US"
-      );
-
+    function deriveInitialsFromName(name) {
+      const words = String(name || "")
+        .trim()
+        .replace(/[^a-zA-Z0-9\s]/g, "")
+        .split(/\s+/)
+        .filter(Boolean);
+      if (!words.length) return "";
+      if (words.length >= 2) {
+        return (words[0][0] + words[1][0]).toUpperCase();
+      }
+      return words[0].slice(0, 2).toUpperCase();
     }
 
+    function normalizeInitials(value, fallbackName = "") {
+      const clean = String(value || "")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .slice(0, 2)
+        .toUpperCase();
+      if (clean) return clean;
+      const derived = deriveInitialsFromName(fallbackName);
+      return derived || "AB";
+    }
+
+    function syncInitialsFromName() {
+      if (userEditedInitials) return;
+      const derived = deriveInitialsFromName(nameInput.value);
+      initialsInput.value = derived;
+      avatarPreview.textContent = derived;
+    }
 
     function updateInitials() {
-
-      const initials =
-        normalizeInitials(
-          initialsInput.value
-        );
-
-
-      avatarPreview.textContent =
-        initials;
-
+      const clean = String(initialsInput.value || "")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .slice(0, 2)
+        .toUpperCase();
+      initialsInput.value = clean;
+      avatarPreview.textContent = clean;
     }
 
+    nameInput.addEventListener("input", syncInitialsFromName);
+    nameInput.addEventListener("change", syncInitialsFromName);
 
-    initialsInput.addEventListener(
-      "input",
-      () => {
+    initialsInput.addEventListener("focus", () => {
+      initialsInput.select();
+    });
 
-        initialsInput.value =
-          initialsInput.value
-            .replace(
-              /[^a-zA-Z0-9]/g,
-              ""
-            )
-            .slice(
-              0,
-              2
-            )
-            .toUpperCase();
-
-
-        avatarPreview.textContent =
-          normalizeInitials(
-            initialsInput.value
-          );
-
+    initialsInput.addEventListener("blur", () => {
+      const clean = String(initialsInput.value || "")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .slice(0, 2)
+        .toUpperCase();
+      if (!clean) {
+        userEditedInitials = false;
+        syncInitialsFromName();
+      } else {
+        initialsInput.value = clean;
+        avatarPreview.textContent = clean;
       }
-    );
+    });
+
+    initialsInput.addEventListener("input", () => {
+      const clean = initialsInput.value
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .slice(0, 2)
+        .toUpperCase();
+      initialsInput.value = clean;
+      userEditedInitials = Boolean(clean);
+      avatarPreview.textContent = clean;
+    });
 
 
     /* =====================================================
@@ -1815,7 +1823,8 @@
 
         const initials =
           normalizeInitials(
-            initialsInput.value
+            initialsInput.value,
+            name
           );
 
 
@@ -1866,6 +1875,10 @@
 
         messageInput.value =
           "";
+
+        userEditedInitials = false;
+        initialsInput.value = "";
+        avatarPreview.textContent = "";
 
 
         /*

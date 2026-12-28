@@ -60,3 +60,247 @@
   box-shadow: none !important;
   background-clip: padding-box;
 }
+
+/* ============================================================================
+   OPSI 3: COMPACT PROFILE AVATAR (CLICK CIRCLE TO EDIT INITIALS)
+   Zero extra US input box, ~56% less vertical space, 0px dead space on right
+   across ALL viewports (Desktop, Monitor, Tablet, Mobile).
+   ============================================================================ */
+#contact .profile-builder {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 11px 13px !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+#contact .profile-builder-head {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#contact .avatar-circle-editor {
+  position: relative !important;
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+
+#contact .avatar-circle-editor .profile-preview-avatar {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  flex: none !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  color: transparent !important;
+  user-select: none !important;
+  pointer-events: none !important;
+}
+
+#contact .avatar-circle-editor .avatar-circle-input {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 1.2em !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #F4EBD7 !important;
+  font-family: "Manrope", "Trebuchet MS", Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0 !important;
+  text-indent: 0 !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  caret-color: #F4EBD7 !important;
+  cursor: pointer !important;
+  outline: none !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+#contact .avatar-circle-editor .avatar-circle-input::placeholder {
+  color: rgba(244, 235, 215, 0.54) !important;
+  opacity: 1 !important;
+}
+
+#contact .avatar-circle-editor .avatar-circle-input:focus {
+  border: 0 !important;
+  cursor: text !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#contact .avatar-circle-editor:focus-within {
+  box-shadow: 0 0 0 2px #E9D8BC, 0 0 0 4px #FD6325 !important;
+}
+
+@keyframes avatarCircleRedBlink {
+  0%, 49% {
+    box-shadow: 0 0 0 2px #E9D8BC, 0 0 0 4.5px var(--error, #E03131);
+  }
+  50%, 100% {
+    box-shadow: 0 0 0 2px transparent, 0 0 0 4.5px transparent;
+  }
+}
+
+#contact .profile-builder.is-guidance-blink .avatar-circle-editor {
+  animation: avatarCircleRedBlink 1s linear infinite !important;
+}
+
+#contact .profile-builder.is-guidance-blink .avatar-circle-editor:focus-within {
+  animation: none !important;
+}
+
+#contact .profile-builder.is-guidance-blink #contactInitials {
+  border: 0 !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+#contact .avatar-edit-badge {
+  position: absolute !important;
+  right: -3px !important;
+  bottom: -2px !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: #FBF5E8 !important;
+  border: 1.6px solid #003E25 !important;
+  color: #003E25 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+#contact .avatar-edit-badge svg {
+  width: 10px !important;
+  height: 10px !important;
+  display: block !important;
+  fill: currentColor !important;
+  stroke: none !important;
+}
+
+#contact .avatar-edit-badge svg path {
+  vector-effect: none !important;
+}
+
+#contact .profile-builder-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#contact .profile-builder-copy strong {
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  color: #003E25 !important;
+  margin: 0 !important;
+}
+
+#contact .profile-builder-copy p {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: #35594B !important;
+  margin: 0 !important;
+}
+
+#contact .profile-controls {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+}
+
+#contact .profile-control.avatar-control {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+#contact .avatar-colors {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#contact .avatar-color,
+#contact .custom-color-button {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  min-height: 26px !important;
+  flex: 0 0 26px !important;
+}
+
+#contact .avatar-color.is-active {
+  border: 2px solid #FBF5E8 !important;
+  box-shadow: 0 0 0 1.8px #003E25 !important;
+}
+
+@media screen and (width < 768px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #contact .profile-builder {
+    gap: 10px !important;
+    padding: 10px 12px !important;
+  }
+
+  #contact .avatar-circle-editor {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+
+  #contact .avatar-circle-editor .avatar-circle-input {
+    font-size: 13.5px !important;
+    line-height: 1.2 !important;
+  }
+
+  #contact .profile-builder-copy strong {
+    font-size: 13px !important;
+  }
+
+  #contact .profile-builder-copy p {
+    font-size: 11px !important;
+  }
+}

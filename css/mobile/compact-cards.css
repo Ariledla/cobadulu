@@ -181,8 +181,7 @@
   #contact .contact-panel-head { gap: 9px; min-height: 42px; margin-bottom: 10px; padding-bottom: 0; }
   #contact .contact-avatar { width: 32px; height: 32px; flex-basis: 32px; font-size: 11px; }
   #contact .contact-panel-head-text h3 { font-size: 18px; }
-  #contact .contact-panel-head-text p,
-  #contact .profile-builder-copy p { font-size: 11px; line-height: 1.4; }
+  #contact .contact-panel-head-text p { font-size: 11px; line-height: 1.4; }
   #contact .message-layout { gap: 10px !important; min-height: 0; }
   #contact .message-compose,
   #contact .message-comments { padding: 10px; min-height: 0; }
@@ -192,11 +191,6 @@
   #contact .profile-control label { font-size: 12px; }
   #contact .form-group input { min-height: 40px; height: 40px; padding: 8px 10px; }
   #contact .form-group textarea { height: 72px; min-height: 72px; max-height: 72px; padding: 8px 10px; }
-  #contact .profile-builder { padding: 9px; }
-  #contact .profile-builder-head { gap: 8px; margin-bottom: 8px; }
-  #contact .profile-builder-copy strong { font-size: 13px; }
-  #contact .profile-preview-avatar { width: 34px; height: 34px; flex-basis: 34px; font-size: 11px; }
-  #contact .profile-controls { gap: 6px; }
   #contact .contact-submit { min-height: 40px; height: 40px; flex-basis: 40px; font-size: 13px; }
   #contact .contact-ghost { min-height: 0; height: 44px; flex: 0 0 auto; margin-top: 2px; }
   #contact .contact-ghost img { width: 44px; max-height: 44px; }
