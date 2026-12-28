@@ -41,7 +41,7 @@
   #main-root {
     background: var(--cream);
     overflow-x: clip;
-    padding-top: var(--nav-actual-h, 119px);
+    padding-top: var(--nav-actual-h, 72px);
   }
 
   /* Lock non-carousel sections strictly to vertical scroll (no sideways drift or pinch) */

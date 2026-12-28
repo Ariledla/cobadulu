@@ -35,6 +35,23 @@
   document.addEventListener("gesturechange", preventPinch, { passive: false });
   document.addEventListener("gestureend", preventPinch, { passive: false });
 
+  /* Lock initial mobile viewport height in static px so iOS Chrome / Safari
+     address bar collapse/expand NEVER elongates or jumps #home during scroll.
+     Only refreshes when viewport WIDTH changes (e.g. device rotation). */
+  let lockedMobileWidth = 0;
+  function syncLockedMobileHeight() {
+    const w = window.innerWidth;
+    if (Math.abs(w - lockedMobileWidth) < 2) return;
+    lockedMobileWidth = w;
+    document.documentElement.style.setProperty("--mobile-vh", window.innerHeight + "px");
+  }
+  syncLockedMobileHeight();
+  window.addEventListener("resize", syncLockedMobileHeight, { passive: true });
+  window.addEventListener("orientationchange", () => {
+    lockedMobileWidth = 0;
+    window.setTimeout(syncLockedMobileHeight, 120);
+  }, { passive: true });
+
   /* =====================================================
      02. REMOVE OLD HASH
      ===================================================== */

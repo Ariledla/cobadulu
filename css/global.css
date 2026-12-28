@@ -895,7 +895,9 @@ and (max-height: 500px) {
 .hero-mobile-stamp,
 .hero-mobile-wordmark,
 .hero-mobile-lead,
-.hero-mobile-cta {
+.hero-mobile-cta,
+.mobile-menu-toggle,
+.mobile-nav-modal {
   display: none;
 }
 

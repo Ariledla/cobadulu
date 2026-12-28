@@ -90,8 +90,98 @@
       </a>
 
 
+      <!-- =============================================
+           MOBILE MENU BUTTON (HIDDEN ON DESKTOP/TABLET)
+           ============================================= -->
+
+      <button
+        class="mobile-menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav-modal"
+      >
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+
+
     </div>
 
   </div>
 
 </nav>
+
+<!-- =============================================
+     MOBILE D-SHAPED SYMMETRICAL MENU MODAL
+     Mounted to document.body by js/navbar.js
+     ============================================= -->
+
+<div
+  id="mobile-nav-modal"
+  class="mobile-nav-modal"
+  aria-hidden="true"
+>
+  <div class="mobile-nav-backdrop" data-mobile-nav-close></div>
+
+  <div
+    class="mobile-nav-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+  >
+    <div class="mobile-nav-ear">
+      <button
+        class="mobile-nav-close"
+        type="button"
+        aria-label="Close navigation menu"
+        data-mobile-nav-close
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-sheet">
+      <div class="mobile-nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a
+        class="mobile-nav-resume"
+        href="#"
+        aria-label="View Resume"
+      >
+        <span>View Resume</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
+  </div>
+</div>

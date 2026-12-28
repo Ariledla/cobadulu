@@ -302,9 +302,11 @@
 
     currentActiveId = targetId;
 
-    const links = root.querySelectorAll(
-      'a[href^="#"]'
-    );
+    const modal = document.getElementById("mobile-nav-modal");
+    const links = [
+      ...root.querySelectorAll('a[href^="#"]'),
+      ...(modal ? modal.querySelectorAll('.mobile-nav-links a[href^="#"]') : [])
+    ];
 
     links.forEach(link => {
       const href = link.getAttribute("href");
@@ -614,14 +616,99 @@
   }
 
   /* =====================================================
-     23. RESIZE HANDLER
+     23. RESIZE HANDLER (IGNORE iOS ADDRESS BAR HEIGHT NOISE)
      ===================================================== */
 
+  let lastResizeWidth = window.innerWidth;
+
   function handleWindowResize() {
+    const nextWidth = window.innerWidth;
+    if (Math.abs(nextWidth - lastResizeWidth) < 2) {
+      return;
+    }
+    lastResizeWidth = nextWidth;
+    closeMobileMenu();
     scheduleMetricsRefresh();
     if (!navigationLocked) {
       requestAnimationFrame(updateActiveSection);
     }
+  }
+
+  /* =====================================================
+     23B. MOBILE D-SHAPED POPUP MENU CONTROLLER
+     ===================================================== */
+
+  function openMobileMenu() {
+    const modal = document.getElementById("mobile-nav-modal");
+    const toggle = document.querySelector("#navbar-root .mobile-menu-toggle");
+    if (!modal) return;
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    toggle?.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMobileMenu() {
+    const modal = document.getElementById("mobile-nav-modal");
+    const toggle = document.querySelector("#navbar-root .mobile-menu-toggle");
+    if (!modal || !modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    toggle?.setAttribute("aria-expanded", "false");
+  }
+
+  function initMobileMenu(root) {
+    const toggle = root.querySelector(".mobile-menu-toggle");
+    let modal = root.querySelector("#mobile-nav-modal") || document.getElementById("mobile-nav-modal");
+    if (!toggle || !modal) return;
+
+    /* Mount modal directly on document.body so fixed navbar transforms/containment never clip it */
+    if (modal.parentElement !== document.body) {
+      document.querySelectorAll("body > #mobile-nav-modal").forEach(el => {
+        if (el !== modal) el.remove();
+      });
+      document.body.appendChild(modal);
+    }
+
+    /* Sync Resume link URL with desktop Resume link */
+    const desktopResume = root.querySelector(".resume-link");
+    const mobileResume = modal.querySelector(".mobile-nav-resume");
+    if (desktopResume && mobileResume) {
+      const href = desktopResume.getAttribute("href");
+      if (href) mobileResume.setAttribute("href", href);
+      if (desktopResume.getAttribute("target")) {
+        mobileResume.setAttribute("target", desktopResume.getAttribute("target"));
+      }
+      if (desktopResume.getAttribute("rel")) {
+        mobileResume.setAttribute("rel", desktopResume.getAttribute("rel"));
+      }
+    }
+
+    if (modal.dataset.menuBound === "true") return;
+    modal.dataset.menuBound = "true";
+
+    toggle.addEventListener("click", () => {
+      if (modal.classList.contains("is-open")) closeMobileMenu();
+      else openMobileMenu();
+    });
+
+    modal.querySelectorAll("[data-mobile-nav-close]").forEach(el => {
+      el.addEventListener("click", closeMobileMenu);
+    });
+
+    modal.querySelectorAll('.mobile-nav-links a[href^="#"]').forEach(link => {
+      link.addEventListener("click", event => {
+        const href = link.getAttribute("href");
+        const targetId = href ? href.substring(1) : "";
+        if (!SECTION_IDS.includes(targetId)) return;
+        event.preventDefault();
+        closeMobileMenu();
+        navigateTo(targetId);
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMobileMenu();
+    });
   }
 
   /* =====================================================
@@ -721,6 +808,9 @@
         }
       }).observe(mainRoot);
     }
+
+    /* Wire mobile d-shaped popup menu */
+    initMobileMenu(root);
 
     /* Wire mobile Hero CTA (#projects) to same smooth navigation */
     const heroCta = document.querySelector("#home .hero-mobile-cta[href='#projects']");
