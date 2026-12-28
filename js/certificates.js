@@ -96,7 +96,22 @@
       });
     }
 
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      const card = dialog.querySelector('.journey-modal-card');
+      if (card) {
+        card.scrollTop = 0;
+        card.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function closeJourneyModal() {
+    const dialog = document.getElementById('journey-detail-dialog');
+    if (dialog?.open) dialog.close();
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
   }
 
   document.addEventListener('click', event => {
@@ -135,12 +150,11 @@
 
     // 3. Journey Detail Modal close (via X button or clicking dark backdrop)
     if (event.target.closest('[data-journey-close]')) {
-      const dialog = document.getElementById('journey-detail-dialog');
-      if (dialog?.open) dialog.close();
+      closeJourneyModal();
       return;
     }
     if (event.target.id === 'journey-detail-dialog' && event.target.open) {
-      event.target.close();
+      closeJourneyModal();
       return;
     }
 

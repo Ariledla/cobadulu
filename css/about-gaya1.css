@@ -51,9 +51,11 @@
   transition: transform 200ms ease, box-shadow 200ms ease;
 }
 
-#about .about-polaroid:hover {
-  transform: translateY(-2px);
-  box-shadow: 8px 8px 0 #FD6325;
+@media (hover: hover) and (pointer: fine) {
+  #about .about-polaroid:hover {
+    transform: translateY(-2px);
+    box-shadow: 8px 8px 0 #FD6325;
+  }
 }
 
 #about .about-photo-frame {
@@ -236,9 +238,11 @@
 #about .about-sticker.rot-e { transform: rotate(-1.5deg); }
 #about .about-sticker.rot-f { transform: rotate(1.1deg); }
 
-#about .about-sticker:hover {
-  transform: translate(-1px, -2px) rotate(0deg);
-  box-shadow: 6px 6px 0 #FD6325;
+@media (hover: hover) and (pointer: fine) {
+  #about .about-sticker:hover {
+    transform: translate(-1px, -2px) rotate(0deg);
+    box-shadow: 6px 6px 0 #FD6325;
+  }
 }
 
 /* 4. PHYSICAL RETRO MANILA FOLDER (Tabs + Shadowed Body) */
@@ -268,7 +272,13 @@
   cursor: pointer;
   position: relative;
   z-index: 1;
-  transition: background-color 160ms ease, color 160ms ease, padding 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+#about .about-folder-tab:focus:not(:focus-visible) {
+  outline: none !important;
 }
 
 #about .about-folder-tab.tab-orange:not(.is-active) {
@@ -373,9 +383,9 @@
 }
 
 #about .about-timeline-dot.is-orange {
-  width: 11px;
-  height: 11px;
-  background: #FD6325;
+  width: 10px;
+  height: 10px;
+  background: #003E25;
   box-shadow: 0 0 0 4px #F4EBD7;
 }
 
@@ -389,18 +399,19 @@
   border: 1.8px solid #003E25;
   border-radius: 15px;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
   transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
-#about .about-journey-card:hover {
-  background: #EAE0C8;
-  border-color: #003E25;
-  transform: translateX(2px);
-  box-shadow: 3px 3px 0 #003E25;
-}
-
-#about .about-journey-row:hover .about-timeline-dot {
-  transform: translate(-50%, -50%) scale(1.18);
+@media (hover: hover) and (pointer: fine) {
+  #about .about-journey-card:hover {
+    background: #E7DEC6;
+    border-color: #003E25;
+    box-shadow: 3px 3px 0 #003E25;
+  }
 }
 
 #about .about-journey-main {
@@ -460,8 +471,8 @@
 }
 
 #about .about-journey-text p.is-work {
-  color: #B93F12;
-  font-weight: 700;
+  color: #35594B;
+  font-weight: 600;
 }
 
 #about .about-journey-actions {
@@ -482,7 +493,7 @@
 }
 
 #about .about-journey-period.is-work {
-  color: #B93F12;
+  color: #003E25;
 }
 
 /* UNIFIED TACTILE RETRO ACTION BUTTON (VIEW DETAIL + PREVIEW) */
@@ -507,7 +518,18 @@
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
+}
+
+#about .about-action-btn:focus,
+#about .about-detail-btn:focus,
+#about .about-cert-btn:focus,
+#about .about-action-btn:focus-visible,
+#about .about-detail-btn:focus-visible,
+#about .about-cert-btn:focus-visible {
+  outline: none !important;
 }
 
 #about .about-action-btn svg,
@@ -520,27 +542,20 @@
   transition: transform 150ms ease, color 150ms ease;
 }
 
-#about .about-action-btn:hover,
-#about .about-detail-btn:hover,
-#about .about-cert-btn:hover {
-  background: #003E25;
-  color: #F4EBD7;
-  box-shadow: 3px 3px 0 #FD6325;
-  transform: translate(-1px, -1px);
-}
+@media (hover: hover) and (pointer: fine) {
+  #about .about-action-btn:hover,
+  #about .about-detail-btn:hover,
+  #about .about-cert-btn:hover {
+    background: #003E25;
+    color: #F4EBD7;
+    box-shadow: 3px 3px 0 #FD6325;
+  }
 
-#about .about-action-btn:hover svg,
-#about .about-detail-btn:hover svg,
-#about .about-cert-btn:hover svg {
-  color: #FD6325;
-  transform: translate(1.5px, -1.5px);
-}
-
-#about .about-action-btn:active,
-#about .about-detail-btn:active,
-#about .about-cert-btn:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 #003E25;
+  #about .about-action-btn:hover svg,
+  #about .about-detail-btn:hover svg,
+  #about .about-cert-btn:hover svg {
+    color: #FD6325;
+  }
 }
 
 #about .about-stamp {
@@ -558,22 +573,15 @@
   background: transparent;
   white-space: nowrap;
   flex-shrink: 0;
+  transform: none;
 }
 
-#about .about-stamp.stamp-edu {
-  transform: rotate(-1.5deg);
-}
-
-#about .about-stamp.stamp-exp {
-  border-color: #FD6325;
-  color: #FD6325;
-  transform: rotate(1.5deg);
-}
-
+#about .about-stamp.stamp-edu,
+#about .about-stamp.stamp-exp,
 #about .about-stamp.stamp-camp {
-  border-color: #557164;
-  color: #476459;
-  transform: rotate(-1deg);
+  border-color: #003E25;
+  color: #003E25;
+  transform: none;
 }
 
 /* CERTIFICATES ROWS INSIDE FOLDER TAB 2: Matching Soft Paper Cards (ZERO dashed lines!) */
@@ -600,13 +608,16 @@
   border: 1.8px solid #003E25;
   border-radius: 15px;
   padding: 16px 18px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
-#about .about-cert-row:hover {
-  background: #EAE0C8;
-  transform: translateX(2px);
-  box-shadow: 3px 3px 0 #003E25;
+@media (hover: hover) and (pointer: fine) {
+  #about .about-cert-row:hover {
+    background: #E7DEC6;
+    box-shadow: 3px 3px 0 #003E25;
+  }
 }
 
 /* FOCUSED JOURNEY DETAIL MODAL (DARKENED BACKDROP) */
@@ -644,6 +655,12 @@
   box-shadow: 8px 8px 0 #003E25;
   padding: clamp(20px, 2.5vw, 28px);
   font-family: "Manrope", Arial, sans-serif;
+  outline: none !important;
+}
+
+.journey-modal-card:focus,
+.journey-modal-card:focus-visible {
+  outline: none !important;
 }
 
 .journey-modal-head {
@@ -709,7 +726,7 @@
 }
 
 .journey-modal-role.is-work {
-  color: #B93F12;
+  color: #35594B;
 }
 
 .journey-modal-close {
@@ -725,7 +742,18 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 160ms ease, transform 140ms ease;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.journey-modal-close:focus,
+.journey-modal-close:focus-visible,
+.journey-modal-close:active {
+  outline: none !important;
+  box-shadow: none !important;
 }
 
 .journey-modal-close svg {
@@ -734,10 +762,12 @@
   flex: 0 0 20px;
 }
 
-.journey-modal-close:hover {
-  background: #FD6325;
-  color: #FFFFFF;
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .journey-modal-close:hover {
+    background: #145339;
+    color: #F4EBD7;
+    transform: scale(1.04);
+  }
 }
 
 .journey-modal-period-bar {
@@ -778,7 +808,7 @@
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #B93F12;
+  color: #003E25;
 }
 
 .journey-modal-bullets {
@@ -807,7 +837,7 @@
   width: 7px;
   height: 7px;
   border-radius: 2px;
-  background: #FD6325;
+  background: #003E25;
   transform: rotate(45deg);
 }
 
@@ -1023,14 +1053,16 @@
     transform: translate(-50%, -50%);
     width: 9px;
     height: 9px;
+    transition: none;
   }
 
   #about .about-timeline-dot.is-orange {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
+    background: #003E25;
   }
 
-  /* OPSI M4 ON MOBILE: Compact 1-block grid with FULL names on ONE line, uniform sizing across all 3 cards */
+  /* OPSI M4 ON MOBILE: Compact 1-block grid with FULL names on ONE line, uniform sizing, zero touch flicker */
   #about .about-journey-card {
     display: grid;
     grid-template-columns: 36px minmax(0, 1fr) 34px;
@@ -1041,6 +1073,11 @@
     padding: 11px 10px;
     border: 1.8px solid #003E25;
     border-radius: 14px;
+    transition: none;
+  }
+
+  #about .about-journey-card:active {
+    background: #E6DABF;
   }
 
   #about .about-journey-main,
@@ -1112,6 +1149,7 @@
     height: 34px;
     padding: 0;
     border-radius: 10px;
+    transition: none;
   }
 
   #about .about-detail-btn span {
@@ -1122,6 +1160,7 @@
     width: 14px;
     height: 14px;
     flex: 0 0 14px;
+    transition: none;
   }
 
   /* Matching M4 compact layout for Certificates on Mobile (0 inner line, clear #003E25 border) */
@@ -1135,6 +1174,11 @@
     padding: 12px 12px;
     border: 1.8px solid #003E25;
     border-radius: 14px;
+    transition: none;
+  }
+
+  #about .about-cert-row:active {
+    background: #E6DABF;
   }
 
   #about .about-cert-text {
@@ -1171,6 +1215,7 @@
     height: 34px;
     padding: 0;
     border-radius: 10px;
+    transition: none;
   }
 
   #about .about-cert-btn span {
@@ -1181,6 +1226,13 @@
     width: 14px;
     height: 14px;
     flex: 0 0 14px;
+    transition: none;
+  }
+
+  .journey-dialog::backdrop {
+    background: rgba(0, 26, 16, 0.72);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .journey-modal-card {
