@@ -19,7 +19,7 @@
    ========================================================= */
 
 @import url(
-  "https://fonts.googleapis.com/css2?family=Road+Rage&display=swap"
+  "https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Road+Rage&display=swap"
 );
 
 
@@ -156,7 +156,7 @@ body {
     Arial,
     sans-serif;
 
-  overflow-x: hidden;
+  overflow-x: clip;
 
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -474,7 +474,8 @@ and (max-height: 500px) {
     background-color: #003E25;
 
     overflow-x: clip;
-    overscroll-behavior-y: none;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: auto;
   }
 
 
@@ -498,7 +499,8 @@ and (max-height: 500px) {
     overflow-x: clip;
     overflow-y: visible;
 
-    overscroll-behavior-y: none;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: auto;
   }
 
 
@@ -884,4 +886,20 @@ and (max-height: 500px) {
   #footer-root .site-footer > :last-child {
     margin-bottom: 0;
   }
+}
+
+
+/* =========================================================
+   18. MOBILE HERO ELEMENTS — HIDDEN BY DEFAULT ON DESKTOP
+       AND TABLET (SHOWN ONLY IN css/mobile/home.css)
+   ========================================================= */
+
+.hero-mobile-stamp,
+.hero-mobile-lead,
+.hero-mobile-cta {
+  display: none;
+}
+
+.portfolio-title .pt-part {
+  display: inline;
 }

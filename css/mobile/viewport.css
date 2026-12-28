@@ -6,10 +6,11 @@
     margin: 0 !important;
     padding: 0 !important;
     background: #003e25;
-    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: auto;
   }
-  html { overflow-x: hidden; }
-  body { overflow-x: clip; min-height: 100dvh; }
+  html { overflow-x: clip; scroll-behavior: auto; }
+  body { overflow-x: clip; min-height: 100%; }
   #main-root { background: var(--cream); overflow-x: clip; }
   #navbar-root { background: var(--cream); }
   #footer-root,

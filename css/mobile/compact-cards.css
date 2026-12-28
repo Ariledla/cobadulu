@@ -8,6 +8,7 @@
     overflow-y: hidden !important;
     scroll-snap-type: none !important;
     overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     padding: 0 !important;
@@ -18,6 +19,11 @@
     width: 100% !important;
     scroll-snap-align: start !important;
     scroll-snap-stop: normal;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+  [data-loop-ready="true"] {
+    animation: none !important;
   }
   #projects .pc-navigation { display: flex !important; flex-direction: column; align-items: center; margin-top: 12px; }
   #projects .pc-tabs { display: flex !important; justify-content: center; gap: 4px; }

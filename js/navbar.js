@@ -82,6 +82,7 @@
   let settleTimer3 = null;
 
   let initializedRoot = null;
+  let currentActiveId = null;
 
   /* =====================================================
      04. NAVBAR ROOT
@@ -256,11 +257,17 @@
      ===================================================== */
 
   function setActiveLink(targetId) {
+    if (targetId === currentActiveId) {
+      return;
+    }
+
     const root = getNavbarRoot();
 
     if (!root) {
       return;
     }
+
+    currentActiveId = targetId;
 
     const links = root.querySelectorAll(
       'a[href^="#"]'
@@ -553,15 +560,25 @@
 
   function handleWindowScroll() {
     if (scrollRAF !== null) {
-      cancelAnimationFrame(
-        scrollRAF
-      );
+      return;
     }
 
     scrollRAF = requestAnimationFrame(() => {
       scrollRAF = null;
       updateActiveSection();
     });
+  }
+
+  function cancelProgrammaticScroll() {
+    if (!navigationLocked && !settleTimer1 && !settleTimer2 && !settleTimer3) {
+      return;
+    }
+    clearSettleTimers();
+    if (navigationUnlockTimer) {
+      clearTimeout(navigationUnlockTimer);
+      navigationUnlockTimer = null;
+    }
+    navigationLocked = false;
   }
 
   /* =====================================================
@@ -632,6 +649,18 @@
     window.addEventListener(
       "scroll",
       handleWindowScroll,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "touchstart",
+      cancelProgrammaticScroll,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "wheel",
+      cancelProgrammaticScroll,
       { passive: true }
     );
 

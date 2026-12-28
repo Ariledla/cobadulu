@@ -8,7 +8,7 @@
   background: var(--cream);
   color: var(--green);
   min-height: 0 !important;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding: clamp(48px, 5.5vh, 80px) 0 clamp(48px, 5.5vh, 76px) !important;
 }
 
