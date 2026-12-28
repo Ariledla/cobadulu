@@ -647,7 +647,7 @@
     display: none !important;
   }
 
-  /* Right Action 1: Transparent Outline Resume ↗ Pill */
+  /* Right Action 1: Solid Dark Green Resume ↗ Pill (Matches Menu Pill) */
   .site-nav .resume-link {
     display: inline-flex !important;
     align-items: center !important;
@@ -658,10 +658,10 @@
     height: clamp(38px, 3vw, 42px) !important;
     padding: 0 clamp(16px, 1.3vw, 20px) !important;
     gap: 6px !important;
-    background: transparent !important;
+    background: #003E25 !important;
     border: 1.8px solid #003E25 !important;
     border-radius: 999px !important;
-    color: #003E25 !important;
+    color: #F4EBD7 !important;
     font-family: "Manrope", "Trebuchet MS", Arial, sans-serif !important;
     font-size: clamp(13px, 0.96vw, 14.5px) !important;
     font-weight: 800 !important;
@@ -688,15 +688,15 @@
   }
 
   .site-nav .resume-link:hover {
-    background: #003E25 !important;
-    border-color: #003E25 !important;
-    color: #F4EBD7 !important;
+    background: #FD6325 !important;
+    border-color: #FD6325 !important;
+    color: #FFFFFF !important;
     box-shadow: none !important;
   }
 
   .site-nav .resume-link:hover span,
   .site-nav .resume-link:hover svg {
-    color: #F4EBD7 !important;
+    color: #FFFFFF !important;
   }
 
   .site-nav .resume-link:hover svg {
