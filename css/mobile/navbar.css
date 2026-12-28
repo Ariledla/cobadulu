@@ -210,6 +210,7 @@
     transform: scale(0.94);
   }
 
+  .site-nav .mobile-menu-toggle .menu-label,
   .site-nav .mobile-menu-toggle .icon-close {
     display: none;
   }

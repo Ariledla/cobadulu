@@ -238,19 +238,17 @@
     const navbarBottom = navbarRect?.bottom || 0;
     const visibleOffset = Math.max(0, navbarBottom) + 16;
 
-    if (window.matchMedia('(min-width: 1200px)').matches && navbarRect) {
-      const navbarCenter = navbarRect.top + navbarRect.height / 2;
-      if (targetId === 'about' || targetId === 'contact') {
-        const band = targetId === 'about'
-          ? document.querySelector('#home .ticker')
-          : section.querySelector('.contact-end-marquee');
-        if (band) {
-          return clampScroll(getAbsoluteTop(band) + band.getBoundingClientRect().height / 2 - navbarCenter);
-        }
+    if (window.matchMedia('(min-width: 768px) and (height > 500px), (width > 932px)').matches && navbarRect) {
+      if (targetId === 'about') {
+        return clampScroll(getAbsoluteTop(section));
+      }
+      if (targetId === 'contact') {
+        const contactShell = section.querySelector('.contact-shell') || section;
+        return clampScroll(getAbsoluteTop(contactShell) - navbarBottom - 26);
       }
       if (targetId === 'projects' || targetId === 'faq') {
         const anchor = findAnchor(section, SECTION_VIEW[targetId].selectors);
-        const gap = targetId === 'projects' ? 24 : 84;
+        const gap = targetId === 'projects' ? 24 : 44;
         return clampScroll(getAbsoluteTop(anchor) - navbarBottom - gap);
       }
     }
@@ -485,6 +483,8 @@
 
       return;
     }
+
+    closeMobileMenu();
 
     setActiveLink(targetId);
 
