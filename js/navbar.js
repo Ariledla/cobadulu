@@ -253,6 +253,10 @@
       }
     }
 
+    if (targetId === 'about') {
+      return clampScroll(getAbsoluteTop(section));
+    }
+
     if (!config) {
       return clampScroll(
         getAbsoluteTop(section) - visibleOffset
