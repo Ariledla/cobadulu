@@ -1,0 +1,648 @@
+/* ============================================================================
+   ABOUT — GAYA 1: DARK GREEN PROFILE + TILTED STICKER TOOLKIT + RETRO FOLDER
+   Zero thin grey AI dividers, zero AI kickers, 100% matching Hero / Projects /
+   Contact tactile retro-playful aesthetic across ALL screen sizes.
+   ============================================================================ */
+
+#about.about-section {
+  background: var(--cream);
+  color: var(--green);
+  min-height: 0 !important;
+  overflow-x: hidden;
+  padding: clamp(48px, 5.5vh, 80px) 0 clamp(48px, 5.5vh, 76px) !important;
+}
+
+#about .about-g1-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr) !important;
+  gap: clamp(28px, 3.6vw, 60px) !important;
+  align-items: start !important;
+}
+
+#about .about-g1-left {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 2.8vw, 38px);
+  min-width: 0;
+}
+
+#about .about-g1-right {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+/* 1. SIGNATURE DARK GREEN PROFILE CARD */
+#about .about-profile-card {
+  background: #003E25;
+  color: #F4EBD7;
+  border-radius: clamp(18px, 1.8vw, 26px);
+  padding: clamp(20px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: clamp(145px, 13vw, 196px) minmax(0, 1fr);
+  gap: clamp(18px, 1.8vw, 26px);
+  align-items: stretch;
+  min-height: clamp(290px, 22vw, 350px);
+}
+
+#about .about-photo-frame {
+  position: relative;
+  border-radius: 16px;
+  background: #1C5941;
+  overflow: hidden;
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#about .about-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 220ms ease;
+}
+
+#about .about-photo-img.is-loaded {
+  opacity: 1;
+}
+
+#about .about-photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 12px;
+  color: #F4EBD7;
+  z-index: 1;
+}
+
+#about .about-photo-placeholder svg {
+  width: 62px;
+  height: 62px;
+}
+
+#about .about-photo-placeholder strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #F4EBD7;
+}
+
+#about .about-photo-placeholder span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #B5CCB8;
+}
+
+#about .about-profile-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+#about .about-role-label {
+  font-size: clamp(11.5px, 0.85vw, 13px);
+  font-weight: 800;
+  color: #FD6325;
+  letter-spacing: 0.3px;
+}
+
+#about .about-profile-card .about-name {
+  margin: 6px 0 0 !important;
+  font-family: "Manrope", "Trebuchet MS", sans-serif !important;
+  font-size: clamp(32px, 3vw, 48px) !important;
+  font-weight: 800 !important;
+  line-height: 1.03 !important;
+  letter-spacing: -1.3px !important;
+  color: #FFFFFF !important;
+}
+
+#about .about-profile-card .about-name span {
+  color: #FD6325 !important;
+  font-weight: inherit !important;
+}
+
+#about .about-bio {
+  margin: 10px 0 0;
+  font-size: clamp(13px, 0.96vw, 15px);
+  line-height: 1.58;
+  color: #E6DEC8;
+  font-weight: 500;
+}
+
+#about .about-profile-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#about .about-meta-box {
+  background: rgba(244, 235, 215, 0.09);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#about .about-meta-box span {
+  font-size: clamp(10.5px, 0.76vw, 11.5px);
+  font-weight: 700;
+  color: #B5CCB8;
+}
+
+#about .about-meta-box strong {
+  font-size: clamp(13px, 0.96vw, 15px);
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+#about .about-focus-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#about .about-focus-pills span {
+  background: rgba(244, 235, 215, 0.13);
+  color: #F4EBD7;
+  font-size: clamp(11.5px, 0.82vw, 13px);
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+#about .about-focus-pills span.is-accent {
+  background: rgba(253, 99, 37, 0.24);
+  color: #FFB699;
+}
+
+/* 2. CHUNKY RETRO DISPLAY HEADING (Matches SELECTED WORK & LET'S CONNECT) */
+#about .about-display-heading {
+  margin: 0 0 16px;
+  font-family: Impact, "Arial Black", sans-serif !important;
+  font-size: clamp(22px, 1.9vw, 30px) !important;
+  font-weight: 900 !important;
+  line-height: 1.02 !important;
+  letter-spacing: 0.4px !important;
+  text-transform: uppercase;
+  color: #003E25;
+}
+
+#about .about-display-heading span {
+  font-family: inherit !important;
+  color: #FD6325;
+}
+
+#about .about-display-heading.folder-heading {
+  font-size: clamp(25px, 2.2vw, 34px) !important;
+  margin-bottom: 4px;
+}
+
+/* 3. PLAYFUL TILTED TOOL STICKERS (Real PNG Logos + Hard Retro Shadow) */
+#about .about-sticker-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.1vw, 16px) clamp(12px, 1.2vw, 18px);
+  align-items: center;
+}
+
+#about .about-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #F4EBD7;
+  border: 2px solid #003E25;
+  box-shadow: 4px 4px 0 #003E25;
+  padding: clamp(8px, 0.7vw, 11px) clamp(14px, 1.2vw, 20px);
+  border-radius: 14px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+#about .about-sticker img {
+  width: clamp(24px, 1.8vw, 30px);
+  height: clamp(24px, 1.8vw, 30px);
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+#about .about-sticker span {
+  font-size: clamp(14px, 1.05vw, 16.5px);
+  font-weight: 800;
+  color: #003E25;
+  white-space: nowrap;
+}
+
+#about .about-sticker.rot-a { transform: rotate(-1.8deg); }
+#about .about-sticker.rot-b { transform: rotate(1.4deg); }
+#about .about-sticker.rot-c { transform: rotate(-1.1deg); }
+#about .about-sticker.rot-d { transform: rotate(1.6deg); }
+#about .about-sticker.rot-e { transform: rotate(-1.5deg); }
+#about .about-sticker.rot-f { transform: rotate(1.1deg); }
+
+#about .about-sticker:hover {
+  transform: translate(-1px, -2px) rotate(0deg);
+  box-shadow: 6px 6px 0 #FD6325;
+}
+
+/* 4. PHYSICAL RETRO MANILA FOLDER (Tabs + Shadowed Body) */
+#about .about-folder {
+  width: 100%;
+  min-width: 0;
+}
+
+#about .about-folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding-left: 18px;
+}
+
+#about .about-folder-tab {
+  appearance: none;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(13.5px, 1vw, 15.5px);
+  font-weight: 800;
+  padding: 11px 22px;
+  border: 2px solid #003E25;
+  border-bottom: none;
+  border-radius: 15px 15px 0 0;
+  background: #D6CBAF;
+  color: #003E25;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: background-color 160ms ease, color 160ms ease, padding 160ms ease;
+}
+
+#about .about-folder-tab.tab-orange:not(.is-active) {
+  background: #FD6325;
+  color: #FFFFFF;
+}
+
+#about .about-folder-tab.is-active {
+  background: #F4EBD7;
+  color: #003E25;
+  padding-top: 13px;
+  padding-bottom: 13px;
+  margin-bottom: -2px;
+  z-index: 3;
+}
+
+#about .about-folder-body {
+  background: #F4EBD7;
+  border: 2px solid #003E25;
+  box-shadow: 7px 7px 0 #003E25;
+  border-radius: 0 24px 24px 24px;
+  padding: clamp(22px, 2.2vw, 34px);
+  position: relative;
+  z-index: 2;
+}
+
+#about .about-folder-panel {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.6vw, 22px);
+}
+
+#about .about-folder-panel[hidden] {
+  display: none !important;
+}
+
+/* JOURNEY ROWS INSIDE FOLDER: Vintage Archive Ledger + Retro Ink Stamps (ZERO nested boxes!) */
+#about .about-journey-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#about .about-journey-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 18px);
+  background: transparent;
+  padding: clamp(14px, 1.3vw, 18px) 2px;
+  border-radius: 0;
+  border-top: 2px dashed rgba(0, 62, 37, 0.30);
+}
+
+#about .about-journey-row:last-child {
+  border-bottom: 2px dashed rgba(0, 62, 37, 0.30);
+}
+
+#about .about-journey-logo {
+  width: clamp(38px, 2.9vw, 46px);
+  height: clamp(38px, 2.9vw, 46px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#about .about-journey-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#about .about-journey-text {
+  flex: 1;
+  min-width: 0;
+}
+
+#about .about-journey-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#about .about-journey-text h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 19.5px);
+  font-weight: 800;
+  color: #003E25;
+  line-height: 1.25;
+}
+
+#about .about-journey-text p {
+  margin: 4px 0 0;
+  font-size: clamp(12.5px, 0.92vw, 14.5px);
+  font-weight: 600;
+  color: #35594B;
+  line-height: 1.4;
+}
+
+#about .about-journey-text p.is-work {
+  color: #B93F12;
+  font-weight: 700;
+}
+
+#about .about-journey-period {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: clamp(11.5px, 0.85vw, 13px);
+  font-weight: 700;
+  color: #003E25;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#about .about-journey-period.is-work {
+  color: #B93F12;
+}
+
+#about .about-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(9.5px, 0.68vw, 10.5px);
+  font-weight: 900;
+  letter-spacing: 0.65px;
+  padding: 2px 7px;
+  border: 1.8px solid #003E25;
+  border-radius: 4px;
+  color: #003E25;
+  background: transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#about .about-stamp.stamp-edu {
+  transform: rotate(-1.8deg);
+}
+
+#about .about-stamp.stamp-exp {
+  border-color: #FD6325;
+  color: #FD6325;
+  transform: rotate(1.8deg);
+}
+
+#about .about-stamp.stamp-camp {
+  border-color: #557164;
+  color: #476459;
+  transform: rotate(-1.2deg);
+}
+
+/* CERTIFICATES ROWS INSIDE FOLDER TAB 2: Matching Archive Ledger (ZERO nested boxes!) */
+#about .about-folder-certs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin: 0 !important;
+}
+
+#about .about-cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#about .about-cert-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: transparent;
+  padding: 18px 2px;
+  border-radius: 0;
+  border-top: 2px dashed rgba(0, 62, 37, 0.30);
+}
+
+#about .about-cert-row:last-child {
+  border-bottom: 2px dashed rgba(0, 62, 37, 0.30);
+}
+
+#about .about-cert-text {
+  min-width: 0;
+}
+
+#about .about-cert-text h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.2vw, 18.5px);
+  font-weight: 800;
+  color: #003E25;
+}
+
+#about .about-cert-text p {
+  margin: 4px 0 0;
+  font-size: clamp(12.5px, 0.92vw, 14px);
+  font-weight: 600;
+  color: #35594B;
+}
+
+#about .about-cert-btn {
+  appearance: none;
+  border: 0;
+  background: #003E25;
+  color: #F4EBD7;
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+#about .about-cert-btn.is-orange {
+  background: #FD6325;
+  color: #FFFFFF;
+}
+
+#about .about-cert-btn:hover {
+  background: #FD6325;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* BOTTOM SWITCH BAR INSIDE FOLDER */
+#about .about-folder-cta {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  background: #003E25;
+  color: #F4EBD7;
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(12.5px, 0.92vw, 14.5px);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+
+#about .about-folder-cta:hover {
+  opacity: 0.94;
+}
+
+#about .about-folder-cta-pill {
+  background: #FD6325;
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#about .about-folder-cta-pill.is-light {
+  background: #F4EBD7;
+  color: #003E25;
+}
+
+/* ============================================================================
+   RESPONSIVE: TABLET PORTRAIT / SQUARE (768px - 999px)
+   ============================================================================ */
+@media screen and (max-width: 999px) and (min-width: 768px) {
+  #about .about-g1-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+  }
+
+  #about .about-profile-card {
+    grid-template-columns: 185px minmax(0, 1fr);
+    min-height: 290px;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE: MOBILE (< 768px) & SHORT PHONE LANDSCAPE
+   ============================================================================ */
+@media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #about.about-section {
+    padding: 36px 0 42px !important;
+  }
+
+  #about .about-g1-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px !important;
+  }
+
+  #about .about-profile-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    gap: 16px;
+    min-height: 0;
+  }
+
+  #about .about-photo-frame {
+    height: 240px;
+    min-height: 240px;
+  }
+
+  #about .about-profile-card .about-name {
+    font-size: 32px !important;
+  }
+
+  #about .about-sticker {
+    padding: 8px 13px;
+  }
+
+  #about .about-sticker img {
+    width: 22px;
+    height: 22px;
+  }
+
+  #about .about-sticker span {
+    font-size: 13.5px;
+  }
+
+  #about .about-folder-tabs {
+    padding-left: 10px;
+  }
+
+  #about .about-folder-tab {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+
+  #about .about-folder-body {
+    padding: 20px 16px;
+    border-radius: 0 18px 18px 18px;
+    box-shadow: 5px 5px 0 #003E25;
+  }
+
+  #about .about-journey-row {
+    flex-wrap: wrap;
+    padding: 13px 2px;
+    row-gap: 6px;
+  }
+
+  #about .about-journey-period {
+    width: 100%;
+    padding-left: 50px;
+    font-size: 11.5px;
+  }
+
+  #about .about-cert-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 2px;
+  }
+
+  #about .about-folder-cta {
+    flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+}

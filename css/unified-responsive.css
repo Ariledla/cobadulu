@@ -1,0 +1,607 @@
+/* ============================================================================
+   UNIFIED RESPONSIVE FOUNDATION
+   Matches the clean laptop aesthetic across every laptop, wide monitor,
+   ultrawide screen, and tablet viewport without negative-margin overlaps
+   or right-side dead space.
+   ============================================================================ */
+
+/* Global fix: let About cards & Certificates fill their grid columns cleanly
+   at every viewport (including mobile) instead of clamping to 240-260px. */
+#about .record-item,
+#about .certificate-card,
+#about .skill-item,
+#about .about-records,
+#about .record-section,
+#about .skills-section,
+#about .certificates-section {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* ============================================================================
+   1. SHARED DESKTOP / MONITOR / TABLET LANDSCAPE (width >= 1000px)
+      Covers: iPad/Tablet Landscape (1024px+), Laptops (1280-1536px),
+      Monitors (1920px), and Ultrawide (2560px+).
+   ============================================================================ */
+@media screen and (min-width: 1000px) and (height > 500px), screen and (min-width: 1000px) {
+  :root {
+    --nav-h: clamp(92px, 8.2vw, 118px);
+    --section-content-width: min(1760px, calc(100% - clamp(48px, 9.2vw, 200px)));
+  }
+
+  section[id] {
+    scroll-margin-top: calc(var(--nav-h) + 12px);
+  }
+
+  /* Single-row floating navbar pill across 1000px -> 2560px+ */
+  .nav-shell {
+    width: max-content !important;
+    max-width: calc(100% - 40px) !important;
+  }
+
+  .nav-pill {
+    width: max-content !important;
+    height: clamp(66px, 5.4vw, 82px) !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(16px, 2vw, 30px) !important;
+    padding: 0 clamp(16px, 1.8vw, 26px) !important;
+    border-radius: 999px !important;
+  }
+
+  .brand-circle {
+    width: clamp(36px, 3vw, 44px) !important;
+    height: clamp(36px, 3vw, 44px) !important;
+    font-size: clamp(12px, 1vw, 15px) !important;
+  }
+
+  .brand-name {
+    font-size: clamp(15px, 1.3vw, 20px) !important;
+  }
+
+  .nav-links {
+    display: flex !important;
+    width: auto !important;
+    gap: clamp(14px, 1.8vw, 26px) !important;
+  }
+
+  .nav-links a {
+    flex: 0 0 auto !important;
+    min-height: auto !important;
+    padding: 6px 2px !important;
+    font-size: clamp(13px, 1.05vw, 16px) !important;
+  }
+
+  .resume-link {
+    height: clamp(40px, 3.3vw, 48px) !important;
+    padding: 0 clamp(14px, 1.4vw, 22px) !important;
+    font-size: clamp(13px, 1.05vw, 15.5px) !important;
+  }
+
+  /* Consistent outer left/right edge for every section + footer */
+  #main-root > #about > .about-layout,
+  #main-root > #projects > .shell,
+  #main-root > #faq > .faq-wrap,
+  #main-root > #contact > .contact-shell,
+  .site-footer .footer-card {
+    width: var(--section-content-width) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
+
+  /* HERO: proportional to width, safely bounded by height on short wide screens */
+  .hero {
+    min-height: max(460px, calc(100svh - var(--nav-h))) !important;
+    padding-top: 12px !important;
+  }
+
+  .portfolio-title {
+    font-size: clamp(140px, min(25.5vw, 46svh), 500px) !important;
+    top: clamp(-24px, -2svh, -10px) !important;
+  }
+
+  /* ABOUT: natural height (no forced 100svh gap), 3 fluid proportional columns */
+  #about.about-section {
+    min-height: 0 !important;
+    padding: clamp(56px, 6vh, 84px) 0 clamp(52px, 5.5vh, 76px) !important;
+  }
+
+  #about .intro-block,
+  #about .about-copy {
+    width: 100% !important;
+    max-width: min(860px, 78%) !important;
+  }
+
+  #about .intro-block .about-name {
+    font-size: clamp(44px, 4.2vw, 68px) !important;
+  }
+
+  #about .about-copy {
+    margin-top: clamp(14px, 1.6vh, 22px) !important;
+  }
+
+  #about .about-copy p {
+    font-size: clamp(14px, 1.05vw, 17px) !important;
+    line-height: 1.68 !important;
+  }
+
+  #about .about-content-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.52fr) minmax(0, 1.02fr) !important;
+    column-gap: clamp(18px, 2.2vw, 38px) !important;
+    row-gap: 24px !important;
+    margin-top: clamp(22px, 2.6vh, 34px) !important;
+    align-items: start !important;
+  }
+
+  #about .certificates-section {
+    grid-column: auto !important;
+    margin-top: 0 !important;
+  }
+
+  #about .section-heading h2,
+  #about .certificates-heading h2 {
+    font-size: clamp(20px, 1.8vw, 28px) !important;
+    letter-spacing: -0.6px !important;
+    white-space: nowrap !important;
+  }
+
+  #about .record-item {
+    grid-template-columns: clamp(40px, 3.2vw, 52px) minmax(0, 1fr) !important;
+    gap: 4px clamp(10px, 1vw, 16px) !important;
+    padding: clamp(12px, 1.1vw, 18px) !important;
+  }
+
+  #about .record-logo {
+    width: clamp(40px, 3.2vw, 52px) !important;
+    max-width: clamp(40px, 3.2vw, 52px) !important;
+    height: clamp(40px, 3.2vw, 52px) !important;
+  }
+
+  #about .record-content h3 {
+    font-size: clamp(14px, 1.12vw, 18px) !important;
+    white-space: normal !important;
+  }
+
+  #about .record-content p,
+  #about .record-date .date-top,
+  #about .record-date .date-bottom,
+  #about .record-date .date-dash {
+    font-size: clamp(10.5px, 0.8vw, 13px) !important;
+  }
+
+  #about .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(10px, 1.1vw, 16px) !important;
+  }
+
+  #about .skill-item {
+    min-height: clamp(76px, 6vw, 94px) !important;
+    padding: clamp(10px, 1vw, 16px) !important;
+    gap: clamp(8px, 0.9vw, 14px) !important;
+  }
+
+  #about .skill-name {
+    font-size: clamp(13px, 1.05vw, 17px) !important;
+    line-height: 1.25 !important;
+  }
+
+  #about .skill-desc {
+    font-size: clamp(10.5px, 0.8vw, 13px) !important;
+    line-height: 1.38 !important;
+  }
+
+  #about .certificate-card {
+    padding: clamp(12px, 1.1vw, 18px) !important;
+    gap: 8px 10px !important;
+  }
+
+  #about .certificate-card h3 {
+    font-size: clamp(13.5px, 1.05vw, 17px) !important;
+  }
+
+  #about .certificate-card p {
+    font-size: clamp(11px, 0.85vw, 13.5px) !important;
+  }
+
+  #about .certificate-preview {
+    font-size: clamp(11px, 0.85vw, 13px) !important;
+    padding: 6px 10px !important;
+  }
+
+  /* PROJECTS: zero negative margin overlap, proportional ~62% card + 38% peek */
+  #projects {
+    margin-top: 0 !important;
+    padding: clamp(48px, 5.5vh, 78px) 0 clamp(48px, 5.5vh, 76px) !important;
+    --slide-w: min(1090px, 56vw);
+    --slide-gap: clamp(20px, 2vw, 34px);
+  }
+  @media (width < 1200px) {
+    #projects { --slide-w: 66vw; }
+  }
+
+  #projects .section-title-row {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 clamp(20px, 2.4vh, 30px) !important;
+    padding: 0 !important;
+  }
+
+  #projects .section-title {
+    font-size: clamp(46px, 4.4vw, 76px) !important;
+  }
+
+  #projects .projects-static {
+    padding-left: 0 !important;
+    padding-right: max(0px, calc(100% - var(--slide-w))) !important;
+    scroll-padding-left: 0 !important;
+    gap: var(--slide-gap) !important;
+  }
+
+  #projects .projects-static > .project-tile {
+    flex: 0 0 var(--slide-w) !important;
+    width: var(--slide-w) !important;
+    max-width: var(--slide-w) !important;
+    padding: clamp(24px, 2.2vw, 38px) clamp(26px, 2.5vw, 42px) !important;
+    scroll-snap-align: center;
+  }
+
+  #projects .projects-static > .project-tile:first-child {
+    scroll-snap-align: start;
+  }
+
+  #projects .pc-slide-title {
+    font-size: clamp(26px, 2.4vw, 42px) !important;
+  }
+
+  #projects .pc-number {
+    font-size: clamp(38px, 3.4vw, 56px) !important;
+  }
+
+  #projects .project-meta {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: clamp(8px, 1vw, 14px) !important;
+    margin-bottom: clamp(18px, 2vh, 26px) !important;
+  }
+
+  #projects .meta-item {
+    font-size: clamp(13px, 1vw, 16px) !important;
+    padding: 8px 10px !important;
+  }
+
+  #projects .project-insights {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(18px, 2vw, 32px) !important;
+    margin-bottom: clamp(18px, 2vh, 26px) !important;
+  }
+
+  #projects .insight-label,
+  #projects .focus-label,
+  #projects .impact-label {
+    font-size: clamp(11px, 0.85vw, 13.5px) !important;
+    letter-spacing: 1px !important;
+  }
+
+  #projects .insight-item p,
+  #projects .impact-row p {
+    font-size: clamp(15px, 1.3vw, 21px) !important;
+    line-height: 1.48 !important;
+    max-width: none !important;
+  }
+
+  #projects .focus-items {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    gap: clamp(8px, 1vw, 14px) !important;
+  }
+
+  #projects .focus-items span {
+    min-height: 42px !important;
+    font-size: clamp(12.5px, 0.98vw, 15.5px) !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+
+  #projects .project-tag {
+    min-height: 36px !important;
+    font-size: clamp(11.5px, 0.85vw, 14px) !important;
+  }
+
+  #projects .project-link {
+    min-height: 44px !important;
+    font-size: clamp(13.5px, 1.05vw, 16.5px) !important;
+    padding-inline: clamp(18px, 1.8vw, 28px) !important;
+  }
+
+  #projects .project-footer {
+    margin-top: auto !important;
+    padding-top: 20px !important;
+  }
+
+  /* FAQ: natural height (no giant dead space), proportional typography */
+  #faq,
+  #faq.slide,
+  #faq.faq-slide {
+    min-height: 0 !important;
+    padding: clamp(52px, 6vh, 84px) 0 clamp(60px, 6.5vh, 92px) !important;
+  }
+
+  #faq .faq-heading {
+    margin-bottom: clamp(22px, 2.6vh, 34px) !important;
+  }
+
+  #faq .faq-heading h2 {
+    font-size: clamp(40px, 4.2vw, 74px) !important;
+  }
+
+  #faq .faq-question {
+    font-size: clamp(15px, 1.15vw, 19px) !important;
+  }
+
+  #faq .faq-answer p {
+    font-size: clamp(13.5px, 1vw, 16px) !important;
+  }
+
+  /* CONTACT: normal document flow (zero translateY(-60px) overlap!),
+     identical 2-column laptop composition scaled proportionally */
+  #contact {
+    --contact-unit: clamp(1px, 0.068vw, 1.14px);
+  }
+
+  #contact .contact-end-marquee {
+    transform: none !important;
+    margin: 0 0 clamp(32px, 4vh, 52px) 0 !important;
+  }
+
+  #contact .contact-shell {
+    transform: none !important;
+    padding: 0 0 clamp(44px, 5vh, 68px) !important;
+  }
+
+  #contact .contact-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr) !important;
+    gap: clamp(22px, 2.5vw, 44px) !important;
+    align-items: start !important;
+  }
+
+  #contact .contact-title {
+    font-size: clamp(46px, 4.8vw, 84px) !important;
+    line-height: 0.96 !important;
+  }
+
+  #contact .contact-intro {
+    font-size: clamp(12.5px, 0.92vw, 15.5px) !important;
+    max-width: none !important;
+  }
+
+  #contact .contact-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(10px, 1vw, 16px) !important;
+  }
+
+  #contact .contact-list .contact-item {
+    min-width: 0 !important;
+    padding: clamp(12px, 1.05vw, 18px) clamp(10px, 0.95vw, 16px) !important;
+  }
+
+  #contact .contact-list .contact-item-main {
+    display: grid !important;
+    grid-template-columns: clamp(30px, 2.3vw, 40px) minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: clamp(8px, 0.85vw, 14px) !important;
+    padding-right: 18px !important;
+  }
+
+  #contact .contact-list .contact-item-logo {
+    width: clamp(30px, 2.3vw, 40px) !important;
+    height: clamp(30px, 2.3vw, 40px) !important;
+    min-width: 0 !important;
+  }
+
+  #contact .contact-list .contact-item-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  #contact .contact-list .contact-item-text h3 {
+    font-size: clamp(13.5px, 1.05vw, 18px) !important;
+  }
+
+  #contact .contact-list .contact-item-text p {
+    font-size: clamp(10px, 0.78vw, 13.5px) !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #contact .contact-panel {
+    width: 100% !important;
+  }
+
+  #contact .message-layout {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: clamp(12px, 1.2vw, 18px) !important;
+  }
+
+  #contact .message-compose,
+  #contact .message-comments {
+    min-width: 0 !important;
+    height: auto !important;
+  }
+
+  #contact .contact-panel-head-text h3,
+  #contact .comments-head h3 {
+    font-size: clamp(17px, 1.35vw, 23px) !important;
+  }
+
+  /* FOOTER: single clean row matching laptop & aligned with content edges */
+  .site-footer {
+    padding: clamp(20px, 2.4vh, 30px) 0 !important;
+  }
+
+  .site-footer .footer-card {
+    display: grid !important;
+    grid-template-columns: minmax(200px, 0.9fr) minmax(300px, 1.4fr) auto !important;
+    align-items: center !important;
+    gap: clamp(18px, 2.2vw, 36px) !important;
+  }
+}
+
+/* ============================================================================
+   2. TABLET PORTRAIT / SQUARE (768px <= width < 1000px)
+      Covers: iPad portrait (768x1024, 820x1180, 834x1194) & square windows.
+      Preserves exact laptop colors, typography & hierarchy with balanced
+      columns and ZERO tiny left-stuck cards or spillover.
+   ============================================================================ */
+@media screen and (768px <= width < 1000px) and (height > 500px), screen and (932px < width < 1000px) {
+  :root {
+    --nav-h: 132px;
+    --section-content-width: calc(100% - 48px);
+  }
+
+  #main-root > #about > .about-layout,
+  #main-root > #projects > .shell,
+  #main-root > #faq > .faq-wrap,
+  #main-root > #contact > .contact-shell,
+  .site-footer .footer-card {
+    width: var(--section-content-width) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
+
+  /* Compact tidy tablet navbar */
+  .nav-shell {
+    width: var(--section-content-width) !important;
+    max-width: none !important;
+  }
+
+  .nav-pill {
+    min-height: 108px !important;
+    padding: 14px 20px !important;
+    gap: 12px !important;
+    border-radius: 26px !important;
+  }
+
+  .brand-name { font-size: 20px !important; }
+  .nav-links a { font-size: 15px !important; min-height: 36px !important; }
+
+  /* HERO */
+  .hero {
+    min-height: max(460px, calc(100svh - var(--nav-h))) !important;
+  }
+
+  .portfolio-title {
+    font-size: clamp(140px, min(25vw, 40svh), 260px) !important;
+  }
+
+  /* ABOUT: balanced 2-col top (Education/Exp | Certificates) + full-width 3x2 Skills! */
+  #about.about-section {
+    min-height: 0 !important;
+    padding: 52px 0 48px !important;
+  }
+
+  #about .about-content-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 28px 24px !important;
+    align-items: start !important;
+  }
+
+  #about .about-records {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  #about .certificates-section {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    margin-top: 0 !important;
+  }
+
+  #about .skills-section {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+  }
+
+  #about .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  #about .skill-name { font-size: 15px !important; }
+  #about .skill-desc { font-size: 12px !important; }
+
+  /* PROJECTS: full clean card flush with edges (zero spillover!) */
+  #projects {
+    margin-top: 0 !important;
+    padding: 48px 0 52px !important;
+    --slide-w: 100%;
+    --slide-gap: 20px;
+  }
+
+  #projects .projects-static {
+    padding: 0 !important;
+    scroll-padding-left: 0 !important;
+  }
+
+  #projects .projects-static > .project-tile {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 26px 28px !important;
+    scroll-snap-align: start !important;
+  }
+
+  #projects .project-insights {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+  }
+
+  #projects .focus-items {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    padding-left: 0 !important;
+    gap: 10px !important;
+  }
+
+  /* FAQ */
+  #faq,
+  #faq.slide,
+  #faq.faq-slide {
+    min-height: 0 !important;
+    padding: 48px 0 56px !important;
+  }
+
+  /* CONTACT: tidy stacked top + side-by-side Compose & Comments on bottom */
+  #contact .contact-end-marquee {
+    transform: none !important;
+    margin: 0 0 32px 0 !important;
+  }
+
+  #contact .contact-shell {
+    transform: none !important;
+    padding: 0 0 48px !important;
+  }
+
+  #contact .contact-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px !important;
+  }
+
+  #contact .message-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}

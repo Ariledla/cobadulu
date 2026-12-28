@@ -1,474 +1,189 @@
 <!-- =========================================
-     ABOUT
+     ABOUT — GAYA 1: DARK GREEN PROFILE + STICKER TOOLKIT + RETRO FILE FOLDER
      ========================================= -->
 
-<section
-  class="about-section"
-  id="about"
->
+<section class="about-section" id="about">
+  <div class="about-layout about-g1-layout">
 
-  <div class="about-layout">
+    <!-- LEFT COLUMN: Dark Green Profile Card + Tilted Tool Stickers -->
+    <div class="about-g1-left">
 
+      <!-- SIGNATURE DARK GREEN PROFILE CARD -->
+      <div class="about-profile-card">
+        <div class="about-photo-frame">
+          <img
+            class="about-photo-img"
+            src="assets/profile.jpg"
+            alt="Udin Saipudin"
+            onload="this.classList.add('is-loaded')"
+            onerror="this.remove()"
+          >
+          <div class="about-photo-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 84 84" fill="none">
+              <circle cx="42" cy="30" r="16" fill="#F4EBD7" fill-opacity="0.30"/>
+              <path d="M16 74C16 59.6 27.6 50 42 50C56.4 50 68 59.6 68 74" fill="#F4EBD7" fill-opacity="0.30"/>
+            </svg>
+            <strong>Foto Kamu</strong>
+            <span>Potret 3:4</span>
+          </div>
+        </div>
 
-    <!-- =====================================
-         INTRO
-         ===================================== -->
+        <div class="about-profile-body">
+          <div class="about-profile-top">
+            <div class="about-role-label">Data &amp; BI Analyst</div>
+            <h1 class="about-name">
+              Udin <span>Saipudin</span>
+            </h1>
+            <p class="about-bio">
+              I enjoy exploring data, identifying meaningful patterns, and translating complex findings into clear insights by starting from the business question, understanding what matters, and supporting better decisions.
+            </p>
+          </div>
 
-    <div class="intro-block">
+          <div class="about-profile-meta">
+            <div class="about-meta-box">
+              <span>Core Focus</span>
+              <strong>Data &amp; BI Analysis</strong>
+            </div>
+            <div class="about-meta-box">
+              <span>What I Build</span>
+              <strong>Dashboards &amp; KPIs</strong>
+            </div>
+          </div>
 
-      <h1 class="about-name">
-        Udin
-        <span>
-          Saipudin
-        </span>
-      </h1>
+          <div class="about-focus-pills">
+            <span>Root Cause</span>
+            <span>SQL &amp; Modeling</span>
+            <span class="is-accent">KPI &amp; Insights</span>
+          </div>
+        </div>
+      </div>
 
+      <!-- PLAYFUL TILTED TOOL STICKERS (REAL PNG LOGOS) -->
+      <div class="about-toolkit">
+        <h2 class="about-display-heading">
+          MY <span>TOOLKIT</span>
+        </h2>
 
-      <div class="about-copy">
-
-        <p>
-          I enjoy exploring data, identifying meaningful patterns,
-          and translating complex findings into clear insights by
-          starting from the business question, understanding what
-          matters, what should be measured, and how data can support
-          better decisions.
-        </p>
-
+        <div class="about-sticker-list">
+          <div class="about-sticker rot-a">
+            <img src="logo/excel.png" alt="Excel">
+            <span>Excel</span>
+          </div>
+          <div class="about-sticker rot-b">
+            <img src="logo/powerbi.png" alt="Power BI">
+            <span>Power BI</span>
+          </div>
+          <div class="about-sticker rot-c">
+            <img src="logo/postgresql.png" alt="PostgreSQL">
+            <span>PostgreSQL</span>
+          </div>
+          <div class="about-sticker rot-d">
+            <img src="logo/googlecolab.png" alt="Google Colab">
+            <span>Google Colab</span>
+          </div>
+          <div class="about-sticker rot-e">
+            <img src="logo/tableau.png" alt="Tableau">
+            <span>Tableau</span>
+          </div>
+          <div class="about-sticker rot-f">
+            <img src="logo/vscode.png" alt="VS Code">
+            <span>VS Code</span>
+          </div>
+        </div>
       </div>
 
     </div>
 
+    <!-- RIGHT COLUMN: Physical Retro Manila Folder with Interactive Tabs -->
+    <div class="about-g1-right">
+      <div class="about-folder">
 
+        <!-- PHYSICAL FOLDER TABS -->
+        <div class="about-folder-tabs" role="tablist" aria-label="Background and Certificates">
+          <button
+            type="button"
+            role="tab"
+            class="about-folder-tab is-active"
+            aria-selected="true"
+            aria-controls="about-panel-journey"
+            data-folder-tab="journey"
+          >
+            Journey (3)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="about-folder-tab tab-orange"
+            aria-selected="false"
+            aria-controls="about-panel-certs"
+            data-folder-tab="certs"
+          >
+            Certificates (2)
+          </button>
+        </div>
 
-    <!-- =====================================
-         CONTENT GRID
-         ===================================== -->
+        <!-- FOLDER BODY -->
+        <div class="about-folder-body">
 
-    <div class="about-content-grid">
-
-
-      <!-- =================================
-           LEFT
-           EDUCATION + EXPERIENCE
-           ================================= -->
-
-      <div class="about-records">
-
-
-        <!-- ===============================
-             EDUCATION
-             =============================== -->
-
-        <section class="record-section education-section">
-
-          <div class="section-heading">
-            <h2>
-              Education
+          <!-- TAB 1: JOURNEY (Education & Experience) -->
+          <div id="about-panel-journey" class="about-folder-panel is-active" role="tabpanel" data-folder-panel="journey">
+            <h2 class="about-display-heading folder-heading">
+              EDUCATION &amp; <span>EXPERIENCE</span>
             </h2>
+
+            <div class="about-journey-list">
+              <article class="about-journey-row">
+                <div class="about-journey-logo">
+                  <img src="logo/telkom.png" alt="Telkom University">
+                </div>
+                <div class="about-journey-text">
+                  <div class="about-journey-head">
+                    <h3>Telkom University</h3>
+                    <span class="about-stamp stamp-edu">EDUCATION</span>
+                  </div>
+                  <p>Bachelor of Data Science</p>
+                </div>
+                <span class="about-journey-period">Sep 2023 – Present</span>
+              </article>
+
+              <article class="about-journey-row">
+                <div class="about-journey-logo">
+                  <img src="logo/dibimbing.png" alt="Dibimbing">
+                </div>
+                <div class="about-journey-text">
+                  <div class="about-journey-head">
+                    <h3>Dibimbing</h3>
+                    <span class="about-stamp stamp-exp">EXPERIENCE</span>
+                  </div>
+                  <p class="is-work">R&amp;D Data Analyst</p>
+                </div>
+                <span class="about-journey-period is-work">Nov 2025 – Feb 2026</span>
+              </article>
+
+              <article class="about-journey-row">
+                <div class="about-journey-logo">
+                  <img src="logo/dibimbing.png" alt="Dibimbing">
+                </div>
+                <div class="about-journey-text">
+                  <div class="about-journey-head">
+                    <h3>Dibimbing</h3>
+                    <span class="about-stamp stamp-camp">BOOTCAMP</span>
+                  </div>
+                  <p>Data Science &amp; Analyst</p>
+                </div>
+                <span class="about-journey-period">Mar 2025 – Oct 2025</span>
+              </article>
+            </div>
           </div>
 
-
-          <div class="record-list">
-
-
-            <!-- TELKOM UNIVERSITY -->
-
-            <article class="record-item">
-
-              <div class="record-date">
-
-                <span class="date-top">
-                  Sep 2023
-                </span>
-
-                <span class="date-dash">
-                  -
-                </span>
-
-                <span class="date-bottom">
-                  Present
-                </span>
-
-              </div>
-
-
-              <div class="record-marker">
-                <span></span>
-              </div>
-
-
-              <!-- REAL TELKOM LOGO -->
-              <div class="record-logo record-logo--telkom">
-
-                <img
-                  src="logo/telkom.png"
-                  alt="Telkom University"
-                >
-
-              </div>
-
-
-              <div class="record-content">
-
-                <h3>
-                  Telkom University
-                </h3>
-
-                <p>
-                  Data Science
-                </p>
-
-              </div>
-
-            </article>
-
-
-
-            <!-- DIBIMBING EDUCATION -->
-
-            <article class="record-item">
-
-              <div class="record-date">
-
-                <span class="date-top">
-                  Mar 2025
-                </span>
-
-                <span class="date-dash">
-                  -
-                </span>
-
-                <span class="date-bottom">
-                  Oct 2025
-                </span>
-
-              </div>
-
-
-              <div class="record-marker">
-                <span></span>
-              </div>
-
-
-              <!-- REAL DIBIMBING LOGO -->
-              <div class="record-logo record-logo--dibimbing">
-
-                <img
-                  src="logo/dibimbing.png"
-                  alt="Dibimbing"
-                >
-
-              </div>
-
-
-              <div class="record-content">
-
-                <h3>
-                  Dibimbing
-                </h3>
-
-                <p>
-                  Data Science &amp; Analyst
-                </p>
-
-              </div>
-
-            </article>
-
-
+          <!-- TAB 2: CERTIFICATES -->
+          <div id="about-panel-certs" class="about-folder-panel" role="tabpanel" data-folder-panel="certs" hidden>
+            <!-- CERTIFICATES -->
           </div>
 
-        </section>
-
-
-
-        <!-- ===============================
-             EXPERIENCE
-             =============================== -->
-
-        <section class="record-section experience-section">
-
-          <div class="section-heading">
-            <h2>
-              Experience
-            </h2>
-          </div>
-
-
-          <div class="record-list">
-
-
-            <!-- DIBIMBING EXPERIENCE -->
-
-            <article class="record-item">
-
-              <div class="record-date">
-
-                <span class="date-top">
-                  Nov 2025
-                </span>
-
-                <span class="date-dash">
-                  -
-                </span>
-
-                <span class="date-bottom">
-                  Feb 2026
-                </span>
-
-              </div>
-
-
-              <div class="record-marker">
-                <span></span>
-              </div>
-
-
-              <!-- REAL DIBIMBING LOGO -->
-              <div class="record-logo record-logo--dibimbing">
-
-                <img
-                  src="logo/dibimbing.png"
-                  alt="Dibimbing"
-                >
-
-              </div>
-
-
-              <div class="record-content">
-
-                <h3>
-                  Dibimbing
-                </h3>
-
-                <p>
-                  R&amp;D Data Analyst
-                </p>
-
-              </div>
-
-            </article>
-
-
-          </div>
-
-        </section>
-
-
+        </div>
       </div>
-
-
-
-      <!-- =================================
-           RIGHT
-           TECHNICAL SKILLS
-           ================================= -->
-
-      <section class="skills-section">
-
-
-        <div class="section-heading">
-
-          <h2>
-            Technical Skills
-          </h2>
-
-        </div>
-
-
-
-        <div class="skills-grid">
-
-
-          <!-- EXCEL -->
-
-          <div class="skill-item">
-
-            <div class="skill-icon">
-
-              <img
-                src="logo/excel.png"
-                alt="Excel"
-              >
-
-            </div>
-
-
-            <div class="skill-text">
-
-              <span class="skill-name">
-                Excel
-              </span>
-
-              <span class="skill-desc">
-                Analysis &amp; Reporting
-              </span>
-
-            </div>
-
-          </div>
-
-
-
-          <!-- POWER BI -->
-
-          <div class="skill-item">
-
-            <div class="skill-icon">
-
-              <img
-                src="logo/powerbi.png"
-                alt="Power BI"
-              >
-
-            </div>
-
-
-            <div class="skill-text">
-
-              <span class="skill-name">
-                Power BI
-              </span>
-
-              <span class="skill-desc">
-                Dashboard &amp; BI
-              </span>
-
-            </div>
-
-          </div>
-
-
-
-          <!-- POSTGRESQL -->
-
-          <div class="skill-item">
-
-            <div class="skill-icon">
-
-              <img
-                src="logo/postgresql.png"
-                alt="PostgreSQL"
-              >
-
-            </div>
-
-
-            <div class="skill-text">
-
-              <span class="skill-name">
-                PostgreSQL
-              </span>
-
-              <span class="skill-desc">
-                SQL &amp; Database
-              </span>
-
-            </div>
-
-          </div>
-
-
-
-          <!-- GOOGLE COLAB -->
-
-          <div class="skill-item">
-
-            <div class="skill-icon">
-
-              <img
-                src="logo/googlecolab.png"
-                alt="Google Colab"
-              >
-
-            </div>
-
-
-            <div class="skill-text">
-
-              <span class="skill-name">
-                Google Colab
-              </span>
-
-              <span class="skill-desc">
-                Python Analysis
-              </span>
-
-            </div>
-
-          </div>
-
-
-
-          <!-- TABLEAU -->
-
-          <div class="skill-item">
-
-            <div class="skill-icon">
-
-              <img
-                src="logo/tableau.png"
-                alt="Tableau"
-              >
-
-            </div>
-
-
-            <div class="skill-text">
-
-              <span class="skill-name">
-                Tableau
-              </span>
-
-              <span class="skill-desc">
-                Visualization
-              </span>
-
-            </div>
-
-          </div>
-
-
-
-          <!-- VS CODE -->
-
-          <div class="skill-item">
-
-            <div class="skill-icon">
-
-              <img
-                src="logo/vscode.png"
-                alt="VS Code"
-              >
-
-            </div>
-
-
-            <div class="skill-text">
-
-              <span class="skill-name">
-                VS Code
-              </span>
-
-              <span class="skill-desc">
-                Development
-              </span>
-
-            </div>
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-      <!-- CERTIFICATES -->
-
     </div>
-
 
   </div>
-
 </section>
