@@ -58,6 +58,10 @@
   }
 }
 
+#about .about-polaroid:active {
+  box-shadow: 6px 6px 0 #FD6325;
+}
+
 #about .about-photo-frame {
   position: relative;
   border-radius: 10px;
@@ -245,6 +249,10 @@
   }
 }
 
+#about .about-sticker:active {
+  box-shadow: 5px 5px 0 #FD6325;
+}
+
 /* 4. PHYSICAL RETRO MANILA FOLDER (Tabs + Shadowed Body) */
 #about .about-folder {
   width: 100%;
@@ -301,6 +309,18 @@
   padding: var(--folder-pad);
   position: relative;
   z-index: 2;
+  transition: box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #about .about-folder:hover .about-folder-body {
+    box-shadow: 7px 7px 0 #FD6325;
+  }
+}
+
+#about .about-folder:active .about-folder-body,
+#about .about-folder-body:active {
+  box-shadow: 7px 7px 0 #FD6325;
 }
 
 #about .about-folder-panel {
@@ -408,8 +428,13 @@
   #about .about-journey-card:hover {
     background: #E7DEC6;
     border-color: #003E25;
-    box-shadow: 3px 3px 0 #003E25;
+    box-shadow: 4px 4px 0 #FD6325;
   }
+}
+
+#about .about-journey-card:active {
+  background: #E6DABF;
+  box-shadow: 3px 3px 0 #FD6325;
 }
 
 #about .about-journey-main {
@@ -556,6 +581,12 @@
   }
 }
 
+#about .about-action-btn:active,
+#about .about-detail-btn:active,
+#about .about-cert-btn:active {
+  box-shadow: 2.5px 2.5px 0 #FD6325;
+}
+
 #about .about-stamp {
   display: inline-flex;
   align-items: center;
@@ -614,8 +645,13 @@
 @media (hover: hover) and (pointer: fine) {
   #about .about-cert-row:hover {
     background: #E7DEC6;
-    box-shadow: 3px 3px 0 #003E25;
+    box-shadow: 4px 4px 0 #FD6325;
   }
+}
+
+#about .about-cert-row:active {
+  background: #E6DABF;
+  box-shadow: 3px 3px 0 #FD6325;
 }
 
 /* FOCUSED JOURNEY DETAIL MODAL (DARKENED BACKDROP) */
@@ -1030,6 +1066,11 @@
     box-shadow: 5px 5px 0 #003E25;
   }
 
+  #about .about-folder:active .about-folder-body,
+  #about .about-folder-body:active {
+    box-shadow: 5px 5px 0 #FD6325;
+  }
+
   #about .about-journey-list {
     padding-left: 18px;
     gap: 11px;
@@ -1082,6 +1123,7 @@
 
   #about .about-journey-card:active {
     background: #E6DABF;
+    box-shadow: 3px 3px 0 #FD6325;
   }
 
   #about .about-journey-main,
@@ -1183,6 +1225,7 @@
 
   #about .about-cert-row:active {
     background: #E6DABF;
+    box-shadow: 3px 3px 0 #FD6325;
   }
 
   #about .about-cert-text {
