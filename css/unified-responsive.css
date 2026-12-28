@@ -279,28 +279,79 @@
     padding-top: 20px !important;
   }
 
-  /* FAQ: natural height (no giant dead space), proportional typography */
+  /* FAQ: Opsi 1 Split 2-Col (Heading Left + 5 Accordion Cards Right, no CTA button) */
   #faq,
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
-    padding: clamp(52px, 6vh, 84px) 0 clamp(60px, 6.5vh, 92px) !important;
+    padding: clamp(56px, 6.2vh, 88px) 0 clamp(62px, 6.8vh, 96px) !important;
   }
 
-  #faq .faq-heading {
-    margin-bottom: clamp(22px, 2.6vh, 34px) !important;
+  #faq.faq-slide .faq-wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr) !important;
+    gap: clamp(28px, 3.8vw, 68px) !important;
+    align-items: start !important;
   }
 
-  #faq .faq-heading h2 {
-    font-size: clamp(40px, 4.2vw, 74px) !important;
+  #faq.faq-slide .faq-heading {
+    margin: 0 !important;
+    padding-top: 6px !important;
+    text-align: left !important;
+    min-width: 0 !important;
   }
 
-  #faq .faq-question {
-    font-size: clamp(15px, 1.15vw, 19px) !important;
+  #faq.faq-slide .faq-heading h2 {
+    margin: 0 !important;
+    max-width: none !important;
+    text-align: left !important;
+    font-size: clamp(38px, 3.8vw, 66px) !important;
+    line-height: 0.96 !important;
+    letter-spacing: -0.03em !important;
   }
 
-  #faq .faq-answer p {
-    font-size: clamp(13.5px, 1vw, 16px) !important;
+  #faq.faq-slide .faq-heading h2 > span {
+    display: block !important;
+    white-space: normal !important;
+  }
+
+  #faq.faq-slide .faq-subtitle {
+    display: block !important;
+    margin: clamp(14px, 1.6vh, 20px) 0 0 !important;
+    max-width: 360px !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: clamp(14px, 1.02vw, 16.5px) !important;
+    font-weight: 600 !important;
+    line-height: 1.62 !important;
+    color: #35594B !important;
+    text-align: left !important;
+  }
+
+  #faq.faq-slide .faq-list {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    gap: clamp(10px, 1.1vh, 14px) !important;
+  }
+
+  #faq.faq-slide .faq-item {
+    --faq-outer-radius: 22px !important;
+    --faq-text-inset: clamp(18px, 1.6vw, 24px) !important;
+  }
+
+  #faq.faq-slide .faq-item > summary {
+    min-height: clamp(58px, 4.8vw, 68px) !important;
+    padding-block: 14px !important;
+  }
+
+  #faq.faq-slide .faq-question {
+    font-size: clamp(15px, 1.12vw, 18.5px) !important;
+    line-height: 1.35 !important;
+  }
+
+  #faq.faq-slide .faq-answer p {
+    font-size: clamp(14px, 1.02vw, 16.5px) !important;
+    line-height: 1.6 !important;
   }
 
   /* CONTACT: normal document flow (zero translateY(-60px) overlap!),
@@ -598,12 +649,77 @@
     gap: 10px !important;
   }
 
-  /* FAQ */
+  /* FAQ: Opsi 1 Split 2-Col for Tablet Portrait / Square (768px - 999px) */
   #faq,
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
     padding: 48px 0 56px !important;
+  }
+
+  #faq.faq-slide .faq-wrap {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.64fr) minmax(0, 1.36fr) !important;
+    gap: 24px !important;
+    align-items: start !important;
+  }
+
+  #faq.faq-slide .faq-heading {
+    margin: 0 !important;
+    padding-top: 4px !important;
+    text-align: left !important;
+    min-width: 0 !important;
+  }
+
+  #faq.faq-slide .faq-heading h2 {
+    margin: 0 !important;
+    max-width: none !important;
+    text-align: left !important;
+    font-size: clamp(30px, 4vw, 40px) !important;
+    line-height: 0.96 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  #faq.faq-slide .faq-heading h2 > span {
+    display: block !important;
+    white-space: normal !important;
+  }
+
+  #faq.faq-slide .faq-subtitle {
+    display: block !important;
+    margin: 12px 0 0 !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+    color: #35594B !important;
+    text-align: left !important;
+  }
+
+  #faq.faq-slide .faq-list {
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 10px !important;
+  }
+
+  #faq.faq-slide .faq-item {
+    --faq-outer-radius: 20px !important;
+    --faq-text-inset: 18px !important;
+  }
+
+  #faq.faq-slide .faq-item > summary {
+    min-height: 58px !important;
+    padding-block: 13px !important;
+  }
+
+  #faq.faq-slide .faq-question {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+  }
+
+  #faq.faq-slide .faq-answer p {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
   }
 
   /* CONTACT: tidy stacked top + side-by-side Compose & Comments on bottom */

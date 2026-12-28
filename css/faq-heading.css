@@ -219,4 +219,5 @@
 }
 @media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) {
   #faq.faq-slide { --faq-body-size: 12.5px; }
+  #faq.faq-slide .faq-subtitle { display: none !important; }
 }
