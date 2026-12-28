@@ -157,6 +157,8 @@
 }
 
 #about .about-profile-open .about-name span {
+  display: inline !important;
+  margin: 0 !important;
   font-family: inherit !important;
   color: #FD6325 !important;
   font-weight: inherit !important;
@@ -303,7 +305,7 @@
   display: none !important;
 }
 
-/* JOURNEY ROWS INSIDE FOLDER: Gaya A Minimal Solid Dots Vertical Timeline */
+/* JOURNEY ROWS INSIDE FOLDER: Gaya A Minimal Solid Dots (Exact dot-to-dot connector) */
 #about .about-journey-list {
   position: relative;
   display: flex;
@@ -313,15 +315,8 @@
 }
 
 #about .about-journey-list::before {
-  content: "";
-  position: absolute;
-  left: 9px;
-  transform: translateX(-50%);
-  top: 42px;
-  bottom: 42px;
-  width: 2px;
-  border-radius: 99px;
-  background: #003E25;
+  content: none;
+  display: none;
 }
 
 #about .about-journey-row {
@@ -329,6 +324,32 @@
   display: block;
   padding: 0;
   border: 0;
+}
+
+/* Upper half of vertical rail (all rows except first) */
+#about .about-journey-row:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  transform: translateX(-50%);
+  top: -12px;
+  bottom: 50%;
+  width: 2px;
+  background: #003E25;
+  z-index: 1;
+}
+
+/* Lower half of vertical rail (all rows except last) */
+#about .about-journey-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -19px;
+  transform: translateX(-50%);
+  top: 50%;
+  bottom: -12px;
+  width: 2px;
+  background: #003E25;
+  z-index: 1;
 }
 
 #about .about-timeline-dot {
@@ -352,8 +373,8 @@
 }
 
 #about .about-timeline-dot.is-orange {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   background: #FD6325;
   box-shadow: 0 0 0 4px #F4EBD7;
 }
@@ -365,15 +386,10 @@
   gap: clamp(12px, 1.2vw, 18px);
   padding: clamp(13px, 1.2vw, 16px) clamp(14px, 1.3vw, 18px);
   background: #EFE5CE;
-  border: 1.5px solid rgba(0, 62, 37, 0.16);
+  border: 1.5px solid rgba(0, 62, 37, 0.18);
   border-radius: 15px;
   cursor: pointer;
   transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
-}
-
-#about .about-journey-row.is-featured .about-journey-card {
-  background: #EFE3C7;
-  border-color: rgba(253, 99, 37, 0.36);
 }
 
 #about .about-journey-card:hover {
@@ -381,10 +397,6 @@
   border-color: #003E25;
   transform: translateX(2px);
   box-shadow: 3px 3px 0 rgba(0, 62, 37, 0.14);
-}
-
-#about .about-journey-row.is-featured .about-journey-card:hover {
-  border-color: #FD6325;
 }
 
 #about .about-journey-row:hover .about-timeline-dot {
@@ -473,36 +485,62 @@
   color: #B93F12;
 }
 
-#about .about-detail-btn {
+/* UNIFIED TACTILE RETRO ACTION BUTTON (VIEW DETAIL + PREVIEW) */
+#about .about-action-btn,
+#about .about-detail-btn,
+#about .about-cert-btn {
   appearance: none;
-  border: 0;
-  background: #003E25;
-  color: #F4EBD7;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(11px, 0.8vw, 12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #FBF5E8;
+  color: #003E25;
+  border: 1.6px solid #003E25;
+  border-radius: 10px;
+  box-shadow: 2.5px 2.5px 0 #003E25;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(11.5px, 0.84vw, 12.5px);
   font-weight: 800;
   line-height: 1;
-  padding: 7px 13px;
-  border-radius: 999px;
+  padding: 7px 12px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 160ms ease, color 160ms ease, transform 140ms ease;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 140ms ease;
 }
 
-#about .about-detail-btn.is-orange {
-  background: #FD6325;
-  color: #FFFFFF;
+#about .about-action-btn svg,
+#about .about-detail-btn svg,
+#about .about-cert-btn svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  color: #FD6325;
+  transition: transform 150ms ease, color 150ms ease;
 }
 
-#about .about-detail-btn:hover {
-  background: #FD6325;
-  color: #FFFFFF;
-  transform: translateY(-1px);
-}
-
-#about .about-detail-btn.is-orange:hover {
+#about .about-action-btn:hover,
+#about .about-detail-btn:hover,
+#about .about-cert-btn:hover {
   background: #003E25;
   color: #F4EBD7;
+  box-shadow: 3px 3px 0 #FD6325;
+  transform: translate(-1px, -1px);
+}
+
+#about .about-action-btn:hover svg,
+#about .about-detail-btn:hover svg,
+#about .about-cert-btn:hover svg {
+  color: #FD6325;
+  transform: translate(1.5px, -1.5px);
+}
+
+#about .about-action-btn:active,
+#about .about-detail-btn:active,
+#about .about-cert-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #003E25;
 }
 
 #about .about-stamp {
@@ -784,47 +822,39 @@
 
 #about .about-cert-text {
   min-width: 0;
+  flex: 1;
 }
 
 #about .about-cert-text h3 {
   margin: 0;
-  font-size: clamp(16px, 1.2vw, 18.5px);
+  font-size: clamp(15.5px, 1.2vw, 18.5px);
   font-weight: 800;
   color: #003E25;
+  line-height: 1.25;
 }
 
 #about .about-cert-text p {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   font-size: clamp(12.5px, 0.92vw, 14px);
   font-weight: 600;
   color: #35594B;
 }
 
-#about .about-cert-btn {
-  appearance: none;
-  border: 0;
-  background: #003E25;
-  color: #F4EBD7;
-  font-family: "Manrope", sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  padding: 9px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
+#about .about-cert-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
   flex-shrink: 0;
-  transition: background-color 160ms ease, transform 160ms ease;
 }
 
-#about .about-cert-btn.is-orange {
-  background: #FD6325;
-  color: #FFFFFF;
-}
-
-#about .about-cert-btn:hover {
-  background: #FD6325;
-  color: #FFFFFF;
-  transform: translateY(-1px);
+#about .about-cert-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: clamp(10.5px, 0.78vw, 11.5px);
+  font-weight: 700;
+  color: #476459;
+  white-space: nowrap;
 }
 
 /* BOTTOM SWITCH BAR INSIDE FOLDER */
@@ -898,14 +928,14 @@
 
   #about .about-polaroid-hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    padding-top: 6px;
+    gap: 20px;
+    padding-top: 2px;
   }
 
   #about .about-polaroid {
-    width: 214px;
+    width: 196px;
     margin: 0 auto;
-    padding: 9px 9px 14px;
+    padding: 9px 9px 13px;
     border-radius: 15px;
     box-shadow: 5px 5px 0 #003E25;
     transform: none;
@@ -913,15 +943,25 @@
 
   #about .about-profile-open {
     gap: 10px;
+    align-items: center;
+    text-align: center;
   }
 
   #about .about-profile-open .about-name {
-    font-size: 38px !important;
+    font-size: clamp(32px, 8.8vw, 38px) !important;
+    text-align: center;
+  }
+
+  #about .about-profile-open .about-name span {
+    display: inline !important;
+    margin: 0 !important;
   }
 
   #about .about-bio {
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.6;
+    text-align: center;
+    max-width: 340px;
   }
 
   #about .about-sticker {
@@ -947,25 +987,31 @@
   }
 
   #about .about-folder-body {
-    padding: 20px 16px;
+    padding: 18px 14px;
     border-radius: 0 18px 18px 18px;
     box-shadow: 5px 5px 0 #003E25;
   }
 
   #about .about-journey-list {
-    padding-left: 24px;
+    padding-left: 22px;
     gap: 11px;
   }
 
-  #about .about-journey-list::before {
-    left: 7px;
-    transform: translateX(-50%);
-    top: 58px;
-    bottom: 58px;
+  #about .about-journey-row:not(:first-child)::before,
+  #about .about-journey-row:not(:last-child)::after {
+    left: -15px;
+  }
+
+  #about .about-journey-row:not(:first-child)::before {
+    top: -11px;
+  }
+
+  #about .about-journey-row:not(:last-child)::after {
+    bottom: -11px;
   }
 
   #about .about-timeline-dot {
-    left: -17px;
+    left: -15px;
     top: 50%;
     transform: translate(-50%, -50%);
     width: 9px;
@@ -973,15 +1019,24 @@
   }
 
   #about .about-timeline-dot.is-orange {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
   }
 
   #about .about-journey-card {
     flex-direction: column;
     align-items: stretch;
     gap: 11px;
-    padding: 13px 14px;
+    padding: 13px 13px;
+  }
+
+  #about .about-journey-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  #about .about-journey-text h3 {
+    font-size: 15px;
   }
 
   #about .about-journey-actions {
@@ -1000,8 +1055,24 @@
 
   #about .about-cert-row {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 11px;
     padding: 14px;
+  }
+
+  #about .about-cert-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 9px;
+    border-top: 1px solid rgba(0, 62, 37, 0.12);
+  }
+
+  #about .about-action-btn,
+  #about .about-detail-btn,
+  #about .about-cert-btn {
+    padding: 6px 11px;
+    font-size: 11.5px;
   }
 
   .journey-modal-card {
