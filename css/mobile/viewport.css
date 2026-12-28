@@ -102,4 +102,59 @@
   #footer-root .site-footer {
     padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
   }
+
+  /* =====================================================
+     UNIFIED MOBILE SLIDE WIDTH & INTER-SLIDE SPACING
+     Every slide shares exact left/right edges AND exact
+     64px vertical rhythm from Home -> About -> Projects
+     -> FAQ -> Contact -> Footer.
+     ===================================================== */
+
+  .site-nav {
+    padding-inline: 0 !important;
+  }
+
+  .site-nav .nav-shell,
+  #main-root > #about > .about-layout,
+  #main-root > #projects > .shell,
+  #main-root > #faq > .faq-wrap,
+  #main-root > #contact > .contact-shell,
+  #footer-root .site-footer .footer-card {
+    width: var(--section-content-width) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+  }
+
+  #about.about-section {
+    padding-top: 64px !important;
+    padding-bottom: 32px !important;
+  }
+
+  #projects {
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  #faq,
+  #faq.slide,
+  #faq.faq-slide {
+    min-height: 0 !important;
+    padding-top: 32px !important;
+    padding-bottom: 64px !important;
+  }
+
+  #contact {
+    padding-top: 0 !important;
+    padding-bottom: 64px !important;
+  }
+
+  #contact .contact-end-marquee {
+    margin-top: 0 !important;
+    margin-bottom: 64px !important;
+  }
+
+  #contact .contact-title {
+    margin-top: 0 !important;
+  }
 }
