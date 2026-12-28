@@ -1,30 +1,156 @@
-document.addEventListener('click', event => {
-  // Interactive retro folder tabs in About section
-  const tabTrigger = event.target.closest('[data-folder-tab]');
-  if (tabTrigger) {
-    const folder = tabTrigger.closest('.about-folder');
-    const target = tabTrigger.dataset.folderTab;
-    if (folder && target) {
-      folder.querySelectorAll('.about-folder-tab').forEach(btn => {
-        const active = btn.dataset.folderTab === target;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      folder.querySelectorAll('[data-folder-panel]').forEach(panel => {
-        const active = panel.dataset.folderPanel === target;
-        panel.classList.toggle('is-active', active);
-        panel.hidden = !active;
+(() => {
+  const JOURNEY_DETAILS = {
+    telkom: {
+      org: 'Telkom University',
+      stamp: 'EDUCATION',
+      stampClass: 'stamp-edu',
+      role: 'Bachelor of Data Science',
+      isWork: false,
+      period: 'Sep 2023 – Present',
+      logo: 'logo/telkom.png',
+      summary:
+        'Final-year Data Science undergraduate focusing on analytical problem solving, relational databases, statistical reasoning, and business-oriented dashboard storytelling.',
+      bullets: [
+        'Coursework in SQL database management, statistical analysis, data visualization, and exploratory modeling.',
+        'Completed end-to-end portfolio analytics projects covering data cleaning, diagnostic root cause analysis, and executive reporting.',
+        'Focused on bridging raw datasets into actionable business recommendations for operations and BI decision making.'
+      ],
+      tags: ['SQL', 'Python', 'Statistics', 'Power BI', 'Excel', 'Data Storytelling']
+    },
+    'dibimbing-exp': {
+      org: 'Dibimbing',
+      stamp: 'EXPERIENCE',
+      stampClass: 'stamp-exp',
+      role: 'R&D Data Analyst',
+      isWork: true,
+      period: 'Nov 2025 – Feb 2026',
+      logo: 'logo/dibimbing.png',
+      summary:
+        'Supported the Research & Development team by preparing structured datasets, running exploratory & diagnostic analyses, and delivering clear KPI summaries for internal evaluation.',
+      bullets: [
+        'Cleaned, validated, and structured multi-source operational datasets to maintain consistent reporting accuracy.',
+        'Conducted diagnostic exploration to identify recurring patterns, anomalies, and practical improvement opportunities.',
+        'Translated analytical outputs into concise visual summaries and actionable recommendations for cross-functional stakeholders.'
+      ],
+      tags: ['Data Cleaning', 'Diagnostic Analysis', 'KPI Reporting', 'SQL', 'Excel', 'Business Insights']
+    },
+    'dibimbing-camp': {
+      org: 'Dibimbing',
+      stamp: 'BOOTCAMP',
+      stampClass: 'stamp-camp',
+      role: 'Data Science & Analyst',
+      isWork: false,
+      period: 'Mar 2025 – Oct 2025',
+      logo: 'logo/dibimbing.png',
+      summary:
+        'Intensive applied Data Science & Analytics program covering end-to-end analytical workflows from SQL extraction and Python exploration to interactive BI dashboards.',
+      bullets: [
+        'Built practical analytical workflows using PostgreSQL, Python (Pandas), Microsoft Excel, Power BI, and Looker Studio.',
+        'Trained in framing ambiguous business problems into measurable KPIs, diagnostic root cause investigations, and prioritized recommendations.',
+        'Delivered structured executive slide decks and interactive dashboards reviewed by industry practitioners.'
+      ],
+      tags: ['PostgreSQL', 'Python', 'Power BI', 'Looker Studio', 'Root Cause Analysis', 'Executive Deck']
+    }
+  };
+
+  function openJourneyModal(id) {
+    const data = JOURNEY_DETAILS[id];
+    const dialog = document.getElementById('journey-detail-dialog');
+    if (!data || !dialog) return;
+
+    const img = document.getElementById('journey-modal-img');
+    const title = document.getElementById('journey-modal-title');
+    const stamp = document.getElementById('journey-modal-stamp');
+    const role = document.getElementById('journey-modal-role');
+    const period = document.getElementById('journey-modal-period');
+    const summary = document.getElementById('journey-modal-summary');
+    const bullets = document.getElementById('journey-modal-bullets');
+    const tags = document.getElementById('journey-modal-tags');
+
+    if (img) { img.src = data.logo; img.alt = data.org; }
+    if (title) title.textContent = data.org;
+    if (stamp) {
+      stamp.textContent = data.stamp;
+      stamp.className = 'about-stamp ' + data.stampClass;
+    }
+    if (role) {
+      role.textContent = data.role;
+      role.className = 'journey-modal-role' + (data.isWork ? ' is-work' : '');
+    }
+    if (period) period.textContent = data.period;
+    if (summary) summary.textContent = data.summary;
+    if (bullets) {
+      bullets.innerHTML = '';
+      data.bullets.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        bullets.appendChild(li);
       });
     }
-    return;
+    if (tags) {
+      tags.innerHTML = '';
+      data.tags.forEach(tag => {
+        const span = document.createElement('span');
+        span.textContent = tag;
+        tags.appendChild(span);
+      });
+    }
+
+    if (!dialog.open) dialog.showModal();
   }
 
-  // Certificate modal preview
-  const button = event.target.closest('[data-certificate-preview]');
-  if (!button) return;
-  const section = button.closest('.certificates-section');
-  const dialog = section?.querySelector('.certificate-dialog');
-  if (!dialog) return;
-  dialog.setAttribute('aria-label', button.dataset.certificatePreview + ' preview');
-  dialog.showModal();
-});
+  document.addEventListener('click', event => {
+    // 1. Interactive retro folder tabs in About section
+    const tabTrigger = event.target.closest('[data-folder-tab]');
+    if (tabTrigger) {
+      const folder = tabTrigger.closest('.about-folder');
+      const target = tabTrigger.dataset.folderTab;
+      if (folder && target) {
+        folder.querySelectorAll('.about-folder-tab').forEach(btn => {
+          const active = btn.dataset.folderTab === target;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        folder.querySelectorAll('[data-folder-panel]').forEach(panel => {
+          const active = panel.dataset.folderPanel === target;
+          panel.classList.toggle('is-active', active);
+          panel.hidden = !active;
+        });
+      }
+      return;
+    }
+
+    // 2. Journey Detail Modal open (via button or clicking timeline card)
+    const detailBtn = event.target.closest('[data-journey-detail]');
+    if (detailBtn) {
+      openJourneyModal(detailBtn.dataset.journeyDetail);
+      return;
+    }
+    const journeyCard = event.target.closest('.about-journey-card');
+    if (journeyCard) {
+      const row = journeyCard.closest('[data-journey-id]');
+      if (row?.dataset.journeyId) openJourneyModal(row.dataset.journeyId);
+      return;
+    }
+
+    // 3. Journey Detail Modal close (via X button or clicking dark backdrop)
+    if (event.target.closest('[data-journey-close]')) {
+      const dialog = document.getElementById('journey-detail-dialog');
+      if (dialog?.open) dialog.close();
+      return;
+    }
+    if (event.target.id === 'journey-detail-dialog' && event.target.open) {
+      event.target.close();
+      return;
+    }
+
+    // 4. Certificate modal preview
+    const button = event.target.closest('[data-certificate-preview]');
+    if (!button) return;
+    const section = button.closest('.certificates-section');
+    const dialog = section?.querySelector('.certificate-dialog');
+    if (!dialog) return;
+    dialog.setAttribute('aria-label', button.dataset.certificatePreview + ' preview');
+    dialog.showModal();
+  });
+})();

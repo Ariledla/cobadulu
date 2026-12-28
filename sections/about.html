@@ -138,46 +138,91 @@
             </h2>
 
             <div class="about-journey-list">
-              <article class="about-journey-row">
-                <div class="about-journey-logo">
-                  <img src="logo/telkom.png" alt="Telkom University">
-                </div>
-                <div class="about-journey-text">
-                  <div class="about-journey-head">
-                    <h3>Telkom University</h3>
-                    <span class="about-stamp stamp-edu">EDUCATION</span>
+              <article class="about-journey-row" data-journey-id="telkom">
+                <span class="about-timeline-dot" aria-hidden="true"></span>
+                <div class="about-journey-card">
+                  <div class="about-journey-main">
+                    <div class="about-journey-logo">
+                      <img src="logo/telkom.png" alt="Telkom University">
+                    </div>
+                    <div class="about-journey-text">
+                      <div class="about-journey-head">
+                        <h3>Telkom University</h3>
+                        <span class="about-stamp stamp-edu">EDUCATION</span>
+                      </div>
+                      <p>Bachelor of Data Science</p>
+                    </div>
                   </div>
-                  <p>Bachelor of Data Science</p>
+                  <div class="about-journey-actions">
+                    <span class="about-journey-period">Sep 2023 – Present</span>
+                    <button
+                      type="button"
+                      class="about-detail-btn"
+                      data-journey-detail="telkom"
+                      aria-label="View detail for Telkom University"
+                    >
+                      View Detail ↗
+                    </button>
+                  </div>
                 </div>
-                <span class="about-journey-period">Sep 2023 – Present</span>
               </article>
 
-              <article class="about-journey-row">
-                <div class="about-journey-logo">
-                  <img src="logo/dibimbing.png" alt="Dibimbing">
-                </div>
-                <div class="about-journey-text">
-                  <div class="about-journey-head">
-                    <h3>Dibimbing</h3>
-                    <span class="about-stamp stamp-exp">EXPERIENCE</span>
+              <article class="about-journey-row is-featured" data-journey-id="dibimbing-exp">
+                <span class="about-timeline-dot is-orange" aria-hidden="true"></span>
+                <div class="about-journey-card">
+                  <div class="about-journey-main">
+                    <div class="about-journey-logo">
+                      <img src="logo/dibimbing.png" alt="Dibimbing">
+                    </div>
+                    <div class="about-journey-text">
+                      <div class="about-journey-head">
+                        <h3>Dibimbing</h3>
+                        <span class="about-stamp stamp-exp">EXPERIENCE</span>
+                      </div>
+                      <p class="is-work">R&amp;D Data Analyst</p>
+                    </div>
                   </div>
-                  <p class="is-work">R&amp;D Data Analyst</p>
+                  <div class="about-journey-actions">
+                    <span class="about-journey-period is-work">Nov 2025 – Feb 2026</span>
+                    <button
+                      type="button"
+                      class="about-detail-btn is-orange"
+                      data-journey-detail="dibimbing-exp"
+                      aria-label="View detail for Dibimbing R&amp;D Data Analyst"
+                    >
+                      View Detail ↗
+                    </button>
+                  </div>
                 </div>
-                <span class="about-journey-period is-work">Nov 2025 – Feb 2026</span>
               </article>
 
-              <article class="about-journey-row">
-                <div class="about-journey-logo">
-                  <img src="logo/dibimbing.png" alt="Dibimbing">
-                </div>
-                <div class="about-journey-text">
-                  <div class="about-journey-head">
-                    <h3>Dibimbing</h3>
-                    <span class="about-stamp stamp-camp">BOOTCAMP</span>
+              <article class="about-journey-row" data-journey-id="dibimbing-camp">
+                <span class="about-timeline-dot" aria-hidden="true"></span>
+                <div class="about-journey-card">
+                  <div class="about-journey-main">
+                    <div class="about-journey-logo">
+                      <img src="logo/dibimbing.png" alt="Dibimbing">
+                    </div>
+                    <div class="about-journey-text">
+                      <div class="about-journey-head">
+                        <h3>Dibimbing</h3>
+                        <span class="about-stamp stamp-camp">BOOTCAMP</span>
+                      </div>
+                      <p>Data Science &amp; Analyst</p>
+                    </div>
                   </div>
-                  <p>Data Science &amp; Analyst</p>
+                  <div class="about-journey-actions">
+                    <span class="about-journey-period">Mar 2025 – Oct 2025</span>
+                    <button
+                      type="button"
+                      class="about-detail-btn"
+                      data-journey-detail="dibimbing-camp"
+                      aria-label="View detail for Dibimbing Bootcamp"
+                    >
+                      View Detail ↗
+                    </button>
+                  </div>
                 </div>
-                <span class="about-journey-period">Mar 2025 – Oct 2025</span>
               </article>
             </div>
           </div>
@@ -192,4 +237,43 @@
     </div>
 
   </div>
+
+  <!-- FOCUSED JOURNEY DETAIL MODAL (DARKENED BACKDROP) -->
+  <dialog id="journey-detail-dialog" class="journey-dialog" aria-labelledby="journey-modal-title">
+    <div class="journey-modal-card">
+      <div class="journey-modal-head">
+        <div class="journey-modal-id">
+          <div class="journey-modal-logo">
+            <img id="journey-modal-img" src="logo/telkom.png" alt="">
+          </div>
+          <div class="journey-modal-titles">
+            <div class="journey-modal-org-row">
+              <h2 id="journey-modal-title">Telkom University</h2>
+              <span id="journey-modal-stamp" class="about-stamp stamp-edu">EDUCATION</span>
+            </div>
+            <p id="journey-modal-role" class="journey-modal-role">Bachelor of Data Science</p>
+          </div>
+        </div>
+        <button type="button" class="journey-modal-close" data-journey-close aria-label="Close detail">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="journey-modal-period-bar">
+        <span class="journey-modal-period-label">Period &amp; Focus</span>
+        <strong id="journey-modal-period">Sep 2023 – Present</strong>
+      </div>
+
+      <p id="journey-modal-summary" class="journey-modal-summary"></p>
+
+      <div class="journey-modal-section-label">Key Highlights</div>
+      <ul id="journey-modal-bullets" class="journey-modal-bullets"></ul>
+
+      <div class="journey-modal-section-label">Tools &amp; Competencies</div>
+      <div id="journey-modal-tags" class="journey-modal-tags"></div>
+    </div>
+  </dialog>
 </section>
