@@ -322,8 +322,8 @@
   #contact .contact-layout {
     display: grid !important;
     grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr) !important;
-    gap: clamp(22px, 2.5vw, 44px) !important;
-    align-items: start !important;
+    gap: clamp(24px, 2.8vw, 48px) !important;
+    align-items: center !important;
   }
 
   #contact .contact-title {
@@ -332,49 +332,76 @@
   }
 
   #contact .contact-intro {
-    font-size: clamp(12.5px, 0.92vw, 15.5px) !important;
-    max-width: none !important;
+    font-size: clamp(13.5px, 0.98vw, 16px) !important;
+    max-width: 440px !important;
   }
 
+  /* OPSI 5: Fit-Content Retro Stickers (0px dead space, bold desktop scale) */
   #contact .contact-list {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: clamp(12px, 1.1vw, 18px) !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: clamp(14px, 1.25vw, 18px) !important;
+    width: 100% !important;
+    margin: clamp(22px, 2.6vh, 30px) 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #contact .contact-list::before,
+  #contact .contact-list::after {
+    display: none !important;
+    content: none !important;
   }
 
   #contact .contact-list .contact-item {
     position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    justify-content: space-between !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
     min-width: 0 !important;
-    min-height: clamp(114px, 9.2vw, 140px) !important;
-    padding: clamp(15px, 1.3vw, 20px) !important;
-    border: 1.8px solid #003E25 !important;
-    border-radius: 14px !important;
-    transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease !important;
+    min-height: 0 !important;
+    height: auto !important;
+    gap: clamp(10px, 0.9vw, 13px) !important;
+    padding: clamp(14px, 1.15vw, 18px) clamp(20px, 1.75vw, 28px) !important;
+    background: #F4EBD7 !important;
+    border: 2.2px solid #003E25 !important;
+    border-radius: 16px !important;
+    box-shadow: 5px 5px 0 #003E25 !important;
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease !important;
   }
 
   #contact .contact-list .contact-item:hover {
-    transform: translateY(-2px) !important;
-    box-shadow: 4px 4px 0 #003E25 !important;
+    background: #FBF5E8 !important;
+    transform: translate(-1px, -2px) !important;
+    box-shadow: 7px 7px 0 #FD6325 !important;
   }
 
   #contact .contact-list .contact-item-main {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    justify-content: space-between !important;
-    gap: clamp(12px, 1.1vw, 18px) !important;
-    width: 100% !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(11px, 0.95vw, 14px) !important;
+    width: auto !important;
     padding-right: 0 !important;
   }
 
   #contact .contact-list .contact-item-logo {
-    width: clamp(38px, 2.8vw, 46px) !important;
-    height: clamp(38px, 2.8vw, 46px) !important;
+    flex: 0 0 clamp(30px, 2.45vw, 40px) !important;
+    width: clamp(30px, 2.45vw, 40px) !important;
+    height: clamp(30px, 2.45vw, 40px) !important;
     min-width: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
   }
 
   #contact .contact-list .contact-item-logo img {
@@ -384,44 +411,53 @@
   }
 
   #contact .contact-list .contact-item-text {
-    width: 100% !important;
-    gap: 3px !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: auto !important;
+    gap: 0 !important;
   }
 
   #contact .contact-list .contact-item-text h3 {
     font-family: "Manrope", Arial, sans-serif !important;
-    font-size: clamp(17.5px, 1.32vw, 22px) !important;
+    font-size: clamp(18.5px, 1.52vw, 24px) !important;
     font-weight: 800 !important;
-    line-height: 1.18 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.02em !important;
     color: #003E25 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
   }
 
   #contact .contact-list .contact-item-text p {
-    font-family: "Manrope", Arial, sans-serif !important;
-    font-size: clamp(12.5px, 0.94vw, 15px) !important;
-    font-weight: 600 !important;
-    line-height: 1.38 !important;
-    color: #35594B !important;
-    overflow-wrap: anywhere !important;
+    display: none !important;
   }
 
   #contact .contact-list .contact-item::after {
-    position: absolute !important;
-    top: clamp(14px, 1.2vw, 18px) !important;
-    right: clamp(14px, 1.2vw, 18px) !important;
+    content: "" !important;
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
     transform: none !important;
-    width: clamp(30px, 2.2vw, 34px) !important;
-    height: clamp(30px, 2.2vw, 34px) !important;
-    border: 1.6px solid #003E25 !important;
-    border-radius: 50% !important;
-    background-color: #F4EBD7 !important;
-    background-size: 14px 14px !important;
-    transition: background-color 160ms ease, border-color 160ms ease !important;
+    display: inline-block !important;
+    flex: 0 0 clamp(16px, 1.2vw, 19px) !important;
+    width: clamp(16px, 1.2vw, 19px) !important;
+    height: clamp(16px, 1.2vw, 19px) !important;
+    margin: 0 0 0 2px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FD6325' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    transition: transform 160ms ease !important;
   }
 
   #contact .contact-list .contact-item:hover::after {
-    background-color: #FD6325 !important;
-    border-color: #FD6325 !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    transform: translate(1.5px, -1.5px) !important;
   }
 
   #contact .contact-panel {
@@ -587,61 +623,80 @@
   }
 
   #contact .contact-list {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 18px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #contact .contact-list::before,
+  #contact .contact-list::after {
+    display: none !important;
+    content: none !important;
   }
 
   #contact .contact-list .contact-item {
     position: relative !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    justify-content: space-between !important;
-    min-height: 118px !important;
-    padding: 16px !important;
-    border: 1.8px solid #003E25 !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-height: 0 !important;
+    gap: 8px !important;
+    padding: 11px 16px !important;
+    background: #F4EBD7 !important;
+    border: 2px solid #003E25 !important;
     border-radius: 14px !important;
+    box-shadow: 4px 4px 0 #003E25 !important;
   }
 
   #contact .contact-list .contact-item-main {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 14px !important;
-    width: 100% !important;
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 9px !important;
+    width: auto !important;
     padding-right: 0 !important;
   }
 
   #contact .contact-list .contact-item-logo {
-    width: 40px !important;
-    height: 40px !important;
+    flex: 0 0 26px !important;
+    width: 26px !important;
+    height: 26px !important;
   }
 
   #contact .contact-list .contact-item-text h3 {
     font-family: "Manrope", Arial, sans-serif !important;
-    font-size: 18px !important;
+    font-size: 16px !important;
     font-weight: 800 !important;
+    line-height: 1 !important;
     color: #003E25 !important;
+    white-space: nowrap !important;
   }
 
   #contact .contact-list .contact-item-text p {
-    font-family: "Manrope", Arial, sans-serif !important;
-    font-size: 13.5px !important;
-    font-weight: 600 !important;
-    color: #35594B !important;
+    display: none !important;
   }
 
   #contact .contact-list .contact-item::after {
-    position: absolute !important;
-    top: 14px !important;
-    right: 14px !important;
+    content: "" !important;
+    position: static !important;
     transform: none !important;
-    width: 30px !important;
-    height: 30px !important;
-    border: 1.6px solid #003E25 !important;
-    border-radius: 50% !important;
-    background-color: #F4EBD7 !important;
+    display: inline-block !important;
+    width: 14px !important;
+    height: 14px !important;
+    margin-left: 2px !important;
+    border: 0 !important;
+    background-color: transparent !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FD6325' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
     background-size: 14px 14px !important;
   }
 
