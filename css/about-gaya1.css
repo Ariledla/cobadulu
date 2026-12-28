@@ -31,35 +31,40 @@
   padding-top: 0;
 }
 
-/* 1. RETRO MANILA PROFILE FOLDER (MATCHES RIGHT FOLDER 1:1) */
-#about .about-folder-tab.is-static {
-  cursor: default;
-  user-select: none;
+/* 1. OPSI 6: TILTED PHYSICAL POLAROID + FREE EDITORIAL BIO */
+#about .about-polaroid-hero {
+  display: grid;
+  grid-template-columns: clamp(182px, 14.5vw, 224px) minmax(0, 1fr);
+  gap: clamp(22px, 2.4vw, 36px);
+  align-items: center;
+  padding-top: 10px;
 }
 
-#about .about-profile-card {
+#about .about-polaroid {
+  margin: 0;
   background: #F4EBD7;
-  color: #003E25;
   border: 2px solid #003E25;
-  box-shadow: 7px 7px 0 #003E25;
-  border-radius: 0 24px 24px 24px;
-  padding: clamp(20px, 2vw, 28px);
-  display: grid;
-  grid-template-columns: clamp(145px, 13vw, 196px) minmax(0, 1fr);
-  gap: clamp(18px, 1.8vw, 26px);
-  align-items: stretch;
-  min-height: clamp(290px, 22vw, 350px);
-  position: relative;
-  z-index: 2;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #003E25;
+  padding: 10px 10px 16px;
+  transform: none;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+#about .about-polaroid:hover {
+  transform: translateY(-2px);
+  box-shadow: 8px 8px 0 #FD6325;
 }
 
 #about .about-photo-frame {
   position: relative;
-  border-radius: 16px;
+  border-radius: 10px;
   background: #E2D7B9;
-  border: 2px solid #003E25;
+  border: 1.6px solid #003E25;
   overflow: hidden;
-  min-height: 230px;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -94,8 +99,8 @@
 }
 
 #about .about-photo-placeholder svg {
-  width: 62px;
-  height: 62px;
+  width: 58px;
+  height: 58px;
 }
 
 #about .about-photo-placeholder strong {
@@ -110,100 +115,59 @@
   color: #476459;
 }
 
-#about .about-profile-body {
+#about .about-polaroid-caption {
+  margin-top: 12px;
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: clamp(11px, 0.84vw, 12.5px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #003E25;
+}
+
+#about .about-profile-open {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
+  align-items: flex-start;
+  gap: 12px;
   min-width: 0;
 }
 
-#about .about-role-label {
-  font-size: clamp(11.5px, 0.85vw, 13px);
+#about .about-role-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #003E25;
+  color: #F4EBD7;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: clamp(11.5px, 0.86vw, 13px);
   font-weight: 800;
-  color: #FD6325;
-  letter-spacing: 0.3px;
+  line-height: 1;
+  padding: 7px 14px;
+  border-radius: 999px;
 }
 
-#about .about-profile-card .about-name {
+#about .about-profile-open .about-name {
   margin: 0 !important;
   font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif !important;
-  font-size: clamp(32px, 3vw, 46px) !important;
+  font-size: clamp(36px, 3.3vw, 54px) !important;
   font-weight: 800 !important;
-  line-height: 1.02 !important;
+  line-height: 0.94 !important;
   letter-spacing: -0.03em !important;
   color: #003E25 !important;
 }
 
-#about .about-profile-card .about-name span {
+#about .about-profile-open .about-name span {
   font-family: inherit !important;
   color: #FD6325 !important;
   font-weight: inherit !important;
 }
 
 #about .about-bio {
-  margin: 10px 0 0;
-  font-size: clamp(13px, 0.94vw, 14.8px);
-  line-height: 1.58;
-  color: #264A3B;
+  margin: 0;
+  font-size: clamp(14px, 1.02vw, 16px);
+  line-height: 1.62;
+  color: #1F4435;
   font-weight: 600;
-}
-
-#about .about-profile-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  border: 0;
-  padding: 0;
-}
-
-#about .about-meta-box {
-  background: #EAE0C8;
-  border-radius: 12px;
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-#about .about-meta-box + .about-meta-box {
-  padding: 10px 14px;
-  border-left: 0;
-}
-
-#about .about-meta-box span {
-  font-size: clamp(10.5px, 0.76vw, 11.5px);
-  font-weight: 700;
-  color: #476459;
-}
-
-#about .about-meta-box strong {
-  font-size: clamp(13px, 0.96vw, 15px);
-  font-weight: 800;
-  color: #003E25;
-}
-
-#about .about-focus-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-#about .about-focus-pills span {
-  background: #E8DEC7;
-  border: 1.6px solid #003E25;
-  color: #003E25;
-  font-size: clamp(11.5px, 0.82vw, 12.8px);
-  font-weight: 800;
-  padding: 5px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-#about .about-focus-pills span.is-accent {
-  background: rgba(253, 99, 37, 0.14);
-  border-color: #FD6325;
-  color: #B93F12;
 }
 
 /* 2. RETRO-MODERN DISPLAY HEADING (Matches SELECTED WORK, FAQ & LET'S CONNECT) */
@@ -913,9 +877,9 @@
     gap: 32px !important;
   }
 
-  #about .about-profile-card {
-    grid-template-columns: 185px minmax(0, 1fr);
-    min-height: 290px;
+  #about .about-polaroid-hero {
+    grid-template-columns: 196px minmax(0, 1fr);
+    gap: 28px;
   }
 }
 
@@ -932,22 +896,32 @@
     gap: 28px !important;
   }
 
-  #about .about-profile-card {
+  #about .about-polaroid-hero {
     grid-template-columns: minmax(0, 1fr);
-    padding: 18px;
-    gap: 16px;
-    min-height: 0;
-    border-radius: 0 18px 18px 18px;
+    gap: 22px;
+    padding-top: 6px;
+  }
+
+  #about .about-polaroid {
+    width: 214px;
+    margin: 0 auto;
+    padding: 9px 9px 14px;
+    border-radius: 15px;
     box-shadow: 5px 5px 0 #003E25;
+    transform: none;
   }
 
-  #about .about-photo-frame {
-    height: 240px;
-    min-height: 240px;
+  #about .about-profile-open {
+    gap: 10px;
   }
 
-  #about .about-profile-card .about-name {
-    font-size: 32px !important;
+  #about .about-profile-open .about-name {
+    font-size: 38px !important;
+  }
+
+  #about .about-bio {
+    font-size: 14.5px;
+    line-height: 1.6;
   }
 
   #about .about-sticker {
