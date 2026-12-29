@@ -341,11 +341,12 @@
   #footer-root .site-footer .footer-mobile-ribbons {
     display: flex !important;
     flex-direction: column !important;
+    gap: 10px !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 0 min(env(safe-area-inset-bottom, 0px), 10px) !important;
     background: #003E25 !important;
-    border-top: 2px solid #FD6325 !important;
+    border: 0 !important;
     overflow: hidden !important;
   }
 
@@ -355,7 +356,8 @@
     height: 30px !important;
     overflow: hidden !important;
     background: #003E25 !important;
-    border-bottom: 2px solid #FD6325 !important;
+    border-top: 2px solid #FFFFFF !important;
+    border-bottom: 2px solid #FFFFFF !important;
   }
 
   #footer-root .site-footer .footer-star-track {
@@ -364,7 +366,7 @@
     left: 0 !important;
     width: calc(100% + 24px) !important;
     height: 100% !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3Cpath fill='%23FD6325' d='M12 6.5C12.7 11.4 14.6 13.3 19.5 15C14.6 16.7 12.7 18.6 12 23.5C11.3 18.6 9.4 16.7 4.5 15C9.4 13.3 11.3 11.4 12 6.5Z'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3Cpath fill='%23FFFFFF' d='M12 6.5C12.7 11.4 14.6 13.3 19.5 15C14.6 16.7 12.7 18.6 12 23.5C11.3 18.6 9.4 16.7 4.5 15C9.4 13.3 11.3 11.4 12 6.5Z'/%3E%3C/svg%3E") !important;
     background-repeat: repeat-x !important;
     background-position: 0 center !important;
     background-size: 24px 30px !important;
