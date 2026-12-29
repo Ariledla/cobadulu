@@ -30,10 +30,10 @@
   box-shadow: 4px 4px 0 rgba(0, 62, 37, 0.25) !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  #projects .projects-static > .project-tile.pc-active:hover {
-    box-shadow: 7px 7px 0 #FD6325 !important;
-  }
+#projects .projects-static > .project-tile.pc-active:hover,
+#projects .projects-static > .project-tile.pc-active:focus-within,
+#projects .projects-static > .project-tile.pc-active:active {
+  box-shadow: 6px 6px 0 #003E25 !important;
 }
 
 /* Hide legacy auto-prepended carousel header & old elements cleanly */
@@ -315,17 +315,33 @@
    MOBILE (< 768px) & SHORT PHONE LANDSCAPE
    ============================================================================ */
 @media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #projects .projects-carousel {
+    overflow: visible !important;
+  }
+
   #projects .projects-static {
     padding: 2px 6px 10px 0 !important;
+    gap: 14px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
   }
 
   #projects .projects-static > .project-tile {
-    flex: 0 0 calc(100% - 6px) !important;
-    width: calc(100% - 6px) !important;
-    max-width: calc(100% - 6px) !important;
+    container-type: normal !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
     border-radius: 18px !important;
     box-shadow: 5px 5px 0 #003E25 !important;
-    padding: 18px 16px !important;
+    padding: 18px 16px 20px !important;
+    overflow: visible !important;
+  }
+
+  #projects .projects-static > .project-tile.pc-active:hover,
+  #projects .projects-static > .project-tile.pc-active:focus-within,
+  #projects .projects-static > .project-tile.pc-active:active {
+    box-shadow: 5px 5px 0 #003E25 !important;
   }
 
   #projects .p6-grid {
