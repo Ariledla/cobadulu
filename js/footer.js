@@ -404,7 +404,7 @@
 
     function getForbiddenBoxes(footerRect) {
       const boxes = [];
-      const pad = 8;
+      const pad = 6;
 
       const selectors = [
         ".footer-name",
@@ -457,24 +457,24 @@
       const footerRect = footer.getBoundingClientRect();
       const W = footerRect.width;
       const H = footerRect.height;
-      const G = ghost.offsetWidth || 54;
+      const G = ghost.offsetWidth || 42;
 
       if (W < G + 24 || H < G + 24) {
-        return { x: 16, y: Math.max(10, H - G - 12) };
+        return { x: 16, y: Math.max(8, H - G - 8) };
       }
 
       const boxes = getForbiddenBoxes(footerRect);
       const minX = 14;
       const maxX = Math.max(minX, W - G - 14);
-      const minY = 14;
-      const maxY = Math.max(minY, H - G - 10);
+      const minY = 12;
+      const maxY = Math.max(minY, H - G - 6);
 
       /* Lower open area starts just below the status chips */
       const card = footer.querySelector(".footer-card");
       const cardRect = card ? card.getBoundingClientRect() : null;
       const lowerStartY = cardRect
-        ? Math.min(maxY, Math.max(minY, (cardRect.bottom - footerRect.top) + 6))
-        : Math.max(minY, H - 96);
+        ? Math.min(maxY, Math.max(minY, (cardRect.bottom - footerRect.top) + 4))
+        : Math.max(minY, H - 58);
 
       const candidates = [];
 
@@ -505,7 +505,7 @@
           const farAndStaggered = candidates.filter(p => {
             const dx = p.x - lastPos.x;
             const dy = p.y - lastPos.y;
-            return Math.hypot(dx, dy) >= minDist && Math.abs(dy) >= 12;
+            return Math.hypot(dx, dy) >= minDist && Math.abs(dy) >= 8;
           });
 
           if (farAndStaggered.length > 0) {
