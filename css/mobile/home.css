@@ -140,8 +140,8 @@
 
   #home .hero-mobile-wordmark {
     display: block !important;
-    width: clamp(220px, min(78vw, calc(var(--mobile-vh, 700px) * 0.39)), 325px);
-    max-width: 90%;
+    width: clamp(268px, min(92vw, calc(var(--mobile-vh, 700px) * 0.47)), 385px);
+    max-width: 100%;
     height: auto;
     margin: 0 auto;
     user-select: none;
@@ -349,7 +349,7 @@
 
   @media screen and (max-width: 359px) and (orientation: portrait) {
     #home .hero-mobile-wordmark {
-      width: clamp(200px, min(76vw, calc(var(--mobile-vh, 620px) * 0.36)), 255px);
+      width: clamp(222px, min(84vw, calc(var(--mobile-vh, 620px) * 0.41)), 285px);
     }
 
     #home .hero-main {
@@ -384,7 +384,7 @@
 
   @media screen and (min-width: 480px) and (orientation: portrait) {
     #home .hero-mobile-wordmark {
-      width: clamp(300px, min(70vw, calc(var(--mobile-vh, 780px) * 0.40)), 390px);
+      width: clamp(335px, min(78vw, calc(var(--mobile-vh, 780px) * 0.45)), 435px);
     }
 
     #home .hero-mobile-lead {
