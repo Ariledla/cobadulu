@@ -216,9 +216,10 @@
     align-items: center;
     gap: 4px;
     margin-top: 20px;
+    --cue-x: 0px;
     color: var(--orange, #FD6325);
     pointer-events: none;
-    animation: heroScrollCueFloat 3.4s ease-in-out infinite;
+    animation: heroScrollCueFloat 5.6s ease-in-out infinite;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
