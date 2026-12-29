@@ -205,13 +205,13 @@
   margin-bottom: 4px;
 }
 
-/* 3. PLAYFUL TILTED TOOL STICKERS (Real PNG Logos + 60fps GPU Float & Breathing Shadow) */
+/* 3. CRISP TOOL STICKERS (Real PNG Logos + 60fps GPU Float & Breathing Shadow, 0deg Straight Borders) */
 @keyframes aboutStickerFloat {
   0%, 100% {
-    transform: translate3d(0, -3px, 0) rotate(var(--rot, 0deg));
+    transform: translate3d(0, -3px, 0);
   }
   50% {
-    transform: translate3d(0, 1.5px, 0) rotate(var(--rot, 0deg));
+    transform: translate3d(0, 1.5px, 0);
   }
 }
 
@@ -231,6 +231,7 @@
   flex-wrap: wrap;
   gap: clamp(12px, 1.1vw, 16px) clamp(12px, 1.2vw, 18px);
   align-items: center;
+  padding: 4px 6px 6px 0;
   overflow: visible;
 }
 
@@ -245,7 +246,6 @@
   box-shadow: none;
   padding: clamp(10px, 0.85vw, 13px) clamp(16px, 1.35vw, 22px);
   border-radius: 14px;
-  --rot: 0deg;
   --anim-delay: 0s;
   animation: aboutStickerFloat 4.2s ease-in-out infinite;
   animation-delay: var(--anim-delay);
@@ -272,8 +272,10 @@
   content: "";
   position: absolute;
   inset: 0;
+  box-sizing: border-box;
   border-radius: inherit;
   background: #F4EBD7;
+  background-clip: padding-box;
   border: 2px solid #003E25;
   z-index: 1;
   pointer-events: none;
@@ -300,12 +302,12 @@
   transition: color 160ms ease;
 }
 
-#about .about-sticker.rot-a { --rot: -1.8deg; --anim-delay: 0s; }
-#about .about-sticker.rot-b { --rot: 1.4deg; --anim-delay: -0.7s; }
-#about .about-sticker.rot-c { --rot: -1.1deg; --anim-delay: -1.4s; }
-#about .about-sticker.rot-d { --rot: 1.6deg; --anim-delay: -2.1s; }
-#about .about-sticker.rot-e { --rot: -1.5deg; --anim-delay: -2.8s; }
-#about .about-sticker.rot-f { --rot: 1.1deg; --anim-delay: -3.5s; }
+#about .about-sticker.rot-a { --anim-delay: 0s; }
+#about .about-sticker.rot-b { --anim-delay: -0.7s; }
+#about .about-sticker.rot-c { --anim-delay: -1.4s; }
+#about .about-sticker.rot-d { --anim-delay: -2.1s; }
+#about .about-sticker.rot-e { --anim-delay: -2.8s; }
+#about .about-sticker.rot-f { --anim-delay: -3.5s; }
 
 #about.is-offscreen .about-sticker,
 #about.is-offscreen .about-sticker::before {
@@ -315,7 +317,7 @@
 @media (hover: hover) and (pointer: fine) {
   #about .about-sticker:hover {
     animation: none;
-    transform: translate3d(0, -2px, 0) rotate(0deg);
+    transform: translate3d(0, -2px, 0);
   }
 
   #about .about-sticker:hover::before {
@@ -336,7 +338,7 @@
 
 #about .about-sticker:active {
   animation: none;
-  transform: translate3d(0, 1px, 0) rotate(0deg);
+  transform: translate3d(0, 1px, 0);
 }
 
 #about .about-sticker:active::before {
@@ -357,7 +359,7 @@
 @media (prefers-reduced-motion: reduce) {
   #about .about-sticker {
     animation: none !important;
-    transform: rotate(var(--rot, 0deg));
+    transform: none;
   }
 
   #about .about-sticker::before {

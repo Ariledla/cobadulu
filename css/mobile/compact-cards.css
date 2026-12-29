@@ -79,13 +79,14 @@
     flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    padding: 0 !important;
+    padding: 4px 6px 6px 0 !important;
     margin: 4px 0 6px !important;
     gap: 10px !important;
     background: transparent !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+    overflow: visible !important;
   }
   #contact .contact-list::before,
   #contact .contact-list::after {
@@ -220,7 +221,17 @@
     background-repeat: no-repeat !important;
     background-size: 13px 13px !important;
   }
-  #contact .contact-panel { padding: 10px; border-radius: 10px; }
+  #contact .contact-right {
+    padding: 2px 5px 5px 0 !important;
+    overflow: visible !important;
+  }
+  #contact .contact-panel {
+    padding: 12px;
+    border: 2px solid #003E25 !important;
+    border-radius: 16px !important;
+    background-clip: padding-box !important;
+    overflow: visible !important;
+  }
   #contact .contact-panel-head { gap: 9px; min-height: 42px; margin-bottom: 10px; padding-bottom: 0; }
   #contact .contact-avatar { width: 32px; height: 32px; flex-basis: 32px; font-size: 11px; }
   #contact .contact-panel-head-text h3 { font-size: 18px; }
