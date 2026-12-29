@@ -48,13 +48,100 @@
 
   /* HERO: full viewport height with top clearance under floating transparent nav */
   .hero {
-    min-height: max(540px, 100svh) !important;
+    min-height: max(560px, 100svh) !important;
     padding-top: var(--nav-h) !important;
   }
 
+  #home .hero-main {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: clamp(12px, 2vh, 24px) 24px clamp(18px, 2.6vh, 30px) !important;
+  }
+
+  #home .hero-main::before,
+  #home .hero-main::after {
+    content: none !important;
+    display: none !important;
+  }
+
   .portfolio-title {
-    font-size: clamp(140px, min(25.5vw, 46svh), 500px) !important;
-    top: clamp(-24px, -2svh, -10px) !important;
+    font-size: clamp(132px, min(22.5vw, 37svh), 410px) !important;
+    top: 0 !important;
+  }
+
+  #home .hero-mobile-lead {
+    display: block !important;
+    margin: clamp(14px, 2.2vh, 24px) auto 0 !important;
+    max-width: clamp(540px, 56vw, 760px) !important;
+    color: #173B2D !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: clamp(15px, 1.16vw, 18.5px) !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+    text-align: center !important;
+    text-wrap: balance !important;
+  }
+
+  #home .hero-mobile-cta {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-top: clamp(16px, 2.4vh, 26px) !important;
+    padding: clamp(12px, 1.05vw, 15px) clamp(24px, 2vw, 32px) !important;
+    border-radius: 999px !important;
+    background: #003E25 !important;
+    border: 2px solid #003E25 !important;
+    color: #F4EBD7 !important;
+    text-decoration: none !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: clamp(14px, 1.02vw, 16px) !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.01em !important;
+    box-shadow: none !important;
+    transition: transform 160ms ease, color 160ms ease, background-color 160ms ease !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #home .hero-mobile-cta:hover {
+      background: #003E25 !important;
+      color: #FFFFFF !important;
+      transform: translate3d(0, -2px, 0) !important;
+    }
+  }
+
+  #home .hero-mobile-cta:active {
+    background: #003E25 !important;
+    color: #FFFFFF !important;
+    transform: translate3d(0, 1px, 0) !important;
+  }
+
+  #home .hero-scroll-cue {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin-top: clamp(20px, 3vh, 34px) !important;
+    color: #FD6325 !important;
+    pointer-events: none !important;
+    animation: heroScrollCueFloat 3.4s ease-in-out infinite !important;
+  }
+
+  #home .hero-scroll-label {
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: 2.8px !important;
+    text-transform: uppercase !important;
+  }
+
+  #home .hero-scroll-chevron {
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
   }
 
   /* ABOUT: clear top breathing room below floating transparent navbar */
@@ -411,6 +498,8 @@
 
   #contact .contact-list .contact-item {
     position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -420,45 +509,77 @@
     min-width: 0 !important;
     min-height: 0 !important;
     height: auto !important;
-    gap: clamp(10px, 0.9vw, 13px) !important;
-    padding: clamp(14px, 1.15vw, 18px) clamp(20px, 1.75vw, 28px) !important;
-    background: #F4EBD7 !important;
-    border: 2.2px solid #003E25 !important;
+    gap: 0 !important;
+    padding: clamp(16px, 1.3vw, 20px) clamp(22px, 1.9vw, 30px) !important;
+    background: transparent !important;
+    border: 0 !important;
     border-radius: 16px !important;
     --sh-size: 5px;
-    box-shadow: 5px 5px 0 #003E25;
+    box-shadow: none !important;
     animation: contactStickerFloat 4.2s ease-in-out infinite;
-    will-change: transform, box-shadow;
-    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease !important;
+    animation-delay: var(--anim-delay, 0s);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  #contact .contact-list .contact-item::after {
+    border-width: 2.2px !important;
   }
 
   @media (hover: hover) and (pointer: fine) {
     #contact .contact-list .contact-item:hover {
       animation: none !important;
-      background: #003E25 !important;
+      transform: translate3d(0, -2px, 0) !important;
+    }
+
+    #contact .contact-list .contact-item:hover::before {
+      animation: none !important;
+      opacity: 0 !important;
+      transform: translate3d(0, 0, 0) !important;
+    }
+
+    #contact .contact-list .contact-item:hover::after {
+      background-color: #003E25 !important;
       border-color: #003E25 !important;
-      transform: translate3d(-1px, -2px, 0) rotate(0deg) !important;
-      box-shadow: 0 0 0 #003E25 !important;
     }
 
     #contact .contact-list .contact-item:hover .contact-item-text h3 {
       color: #FFFFFF !important;
     }
+
+    #contact .contact-list .contact-item:hover .contact-item-main::after {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+      transform: translate3d(1.5px, -1.5px, 0) !important;
+    }
   }
 
   #contact .contact-list .contact-item:active {
     animation: none !important;
-    background: #003E25 !important;
+    transform: translate3d(0, 1px, 0) !important;
+  }
+
+  #contact .contact-list .contact-item:active::before {
+    animation: none !important;
+    opacity: 0 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  #contact .contact-list .contact-item:active::after {
+    background-color: #003E25 !important;
     border-color: #003E25 !important;
-    transform: translate3d(1px, 1px, 0) rotate(0deg) !important;
-    box-shadow: 0 0 0 #003E25 !important;
   }
 
   #contact .contact-list .contact-item:active .contact-item-text h3 {
     color: #FFFFFF !important;
   }
 
+  #contact .contact-list .contact-item:active .contact-item-main::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+  }
+
   #contact .contact-list .contact-item-main {
+    position: relative !important;
+    z-index: 2 !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -501,18 +622,15 @@
     color: #003E25 !important;
     white-space: nowrap !important;
     margin: 0 !important;
+    transition: color 160ms ease !important;
   }
 
   #contact .contact-list .contact-item-text p {
     display: none !important;
   }
 
-  #contact .contact-list .contact-item::after {
+  #contact .contact-list .contact-item-main::after {
     content: "" !important;
-    position: static !important;
-    top: auto !important;
-    right: auto !important;
-    transform: none !important;
     display: inline-block !important;
     flex: 0 0 clamp(16px, 1.2vw, 19px) !important;
     width: clamp(16px, 1.2vw, 19px) !important;
@@ -526,14 +644,6 @@
     background-repeat: no-repeat !important;
     background-size: 100% 100% !important;
     transition: transform 160ms ease !important;
-  }
-
-  #contact .contact-list .contact-item:hover::after,
-  #contact .contact-list .contact-item:active::after {
-    background-color: transparent !important;
-    border-color: transparent !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
-    transform: translate(1.5px, -1.5px) !important;
   }
 
   #contact .contact-panel {
@@ -595,12 +705,98 @@
 
   /* HERO */
   .hero {
-    min-height: max(520px, 100svh) !important;
+    min-height: max(540px, 100svh) !important;
     padding-top: var(--nav-h) !important;
   }
 
+  #home .hero-main {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 16px 24px 24px !important;
+  }
+
+  #home .hero-main::before,
+  #home .hero-main::after {
+    content: none !important;
+    display: none !important;
+  }
+
   .portfolio-title {
-    font-size: clamp(140px, min(25vw, 40svh), 260px) !important;
+    font-size: clamp(118px, min(22.5vw, 29svh), 235px) !important;
+    top: 0 !important;
+  }
+
+  #home .hero-mobile-lead {
+    display: block !important;
+    margin: 20px auto 0 !important;
+    max-width: 480px !important;
+    color: #173B2D !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+    text-align: center !important;
+  }
+
+  #home .hero-mobile-cta {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-top: 22px !important;
+    padding: 13px 28px !important;
+    border-radius: 999px !important;
+    background: #003E25 !important;
+    border: 2px solid #003E25 !important;
+    color: #F4EBD7 !important;
+    text-decoration: none !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    box-shadow: none !important;
+    transition: transform 160ms ease, color 160ms ease !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #home .hero-mobile-cta:hover {
+      background: #003E25 !important;
+      color: #FFFFFF !important;
+      transform: translate3d(0, -2px, 0) !important;
+    }
+  }
+
+  #home .hero-mobile-cta:active {
+    background: #003E25 !important;
+    color: #FFFFFF !important;
+    transform: translate3d(0, 1px, 0) !important;
+  }
+
+  #home .hero-scroll-cue {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 5px !important;
+    margin-top: 28px !important;
+    color: #FD6325 !important;
+    pointer-events: none !important;
+    animation: heroScrollCueFloat 3.4s ease-in-out infinite !important;
+  }
+
+  #home .hero-scroll-label {
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    letter-spacing: 2.6px !important;
+    text-transform: uppercase !important;
+  }
+
+  #home .hero-scroll-chevron {
+    width: 22px !important;
+    height: 22px !important;
+    display: block !important;
   }
 
   /* ABOUT: balanced 2-col top (Education/Exp | Certificates) + full-width 3x2 Skills! */
@@ -783,60 +979,81 @@
 
   #contact .contact-list .contact-item {
     position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
     flex: 0 0 auto !important;
     width: auto !important;
     min-height: 0 !important;
-    gap: 8px !important;
-    padding: 11px 16px !important;
-    background: #F4EBD7 !important;
-    border: 2px solid #003E25 !important;
+    gap: 0 !important;
+    padding: 13px 18px !important;
+    background: transparent !important;
+    border: 0 !important;
     border-radius: 14px !important;
     --sh-size: 4px;
-    box-shadow: 4px 4px 0 #003E25;
+    box-shadow: none !important;
     animation: contactStickerFloat 4.2s ease-in-out infinite;
-    will-change: transform, box-shadow;
-    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease !important;
+    animation-delay: var(--anim-delay, 0s);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
 
   @media (hover: hover) and (pointer: fine) {
     #contact .contact-list .contact-item:hover {
       animation: none !important;
-      background: #003E25 !important;
+      transform: translate3d(0, -2px, 0) !important;
+    }
+
+    #contact .contact-list .contact-item:hover::before {
+      animation: none !important;
+      opacity: 0 !important;
+      transform: translate3d(0, 0, 0) !important;
+    }
+
+    #contact .contact-list .contact-item:hover::after {
+      background-color: #003E25 !important;
       border-color: #003E25 !important;
-      transform: translate3d(-1px, -2px, 0) rotate(0deg) !important;
-      box-shadow: 0 0 0 #003E25 !important;
     }
 
     #contact .contact-list .contact-item:hover .contact-item-text h3 {
       color: #FFFFFF !important;
     }
 
-    #contact .contact-list .contact-item:hover::after {
+    #contact .contact-list .contact-item:hover .contact-item-main::after {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
-      transform: translate(1.5px, -1.5px) !important;
+      transform: translate3d(1.5px, -1.5px, 0) !important;
     }
   }
 
   #contact .contact-list .contact-item:active {
     animation: none !important;
-    background: #003E25 !important;
+    transform: translate3d(0, 1px, 0) !important;
+  }
+
+  #contact .contact-list .contact-item:active::before {
+    animation: none !important;
+    opacity: 0 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  #contact .contact-list .contact-item:active::after {
+    background-color: #003E25 !important;
     border-color: #003E25 !important;
-    transform: translate3d(1px, 1px, 0) rotate(0deg) !important;
-    box-shadow: 0 0 0 #003E25 !important;
   }
 
   #contact .contact-list .contact-item:active .contact-item-text h3 {
     color: #FFFFFF !important;
   }
 
-  #contact .contact-list .contact-item:active::after {
+  #contact .contact-list .contact-item:active .contact-item-main::after {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
   }
 
   #contact .contact-list .contact-item-main {
+    position: relative !important;
+    z-index: 2 !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -858,16 +1075,15 @@
     line-height: 1 !important;
     color: #003E25 !important;
     white-space: nowrap !important;
+    transition: color 160ms ease !important;
   }
 
   #contact .contact-list .contact-item-text p {
     display: none !important;
   }
 
-  #contact .contact-list .contact-item::after {
+  #contact .contact-list .contact-item-main::after {
     content: "" !important;
-    position: static !important;
-    transform: none !important;
     display: inline-block !important;
     width: 14px !important;
     height: 14px !important;
@@ -878,6 +1094,7 @@
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-size: 14px 14px !important;
+    transition: transform 160ms ease !important;
   }
 
   #contact .message-layout {
@@ -1196,18 +1413,50 @@
 }
 
 /* ============================================================================
-   3. CONTACT STICKER CONTINUOUS FLOAT & BREATHING SHADOW (ALL VIEWPORTS)
-      Slow staggered wave motion with #003E25 retro shadow smoothly breathing
-      ON and OFF across Desktop, Monitor, Laptop, Tablet, and Mobile.
+   3. CONTACT STICKER & HERO SCROLL CUE 60FPS GPU ANIMATIONS (ALL VIEWPORTS)
+      Zero box-shadow or rotation repaints: pure GPU-composited transform and
+      opacity layers for silky 60/120fps motion on Mobile, Tablet, and Desktop.
    ============================================================================ */
-@keyframes contactStickerFloat {
+@keyframes heroScrollCueFloat {
   0%, 100% {
-    transform: translate3d(-2px, -3px, 0) rotate(calc(var(--rot, 0deg) + var(--sway, 0.65deg)));
-    box-shadow: var(--sh-size, 5px) var(--sh-size, 5px) 0 rgba(0, 62, 37, 1);
+    opacity: 0.42;
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(2px, 2.5px, 0) rotate(calc(var(--rot, 0deg) - var(--sway, 0.65deg)));
-    box-shadow: 0px 0px 0 rgba(0, 62, 37, 0);
+    opacity: 1;
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+#home.is-offscreen .hero-scroll-cue {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #home .hero-scroll-cue {
+    animation: none !important;
+    opacity: 0.85 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes contactStickerFloat {
+  0%, 100% {
+    transform: translate3d(0, -3px, 0);
+  }
+  50% {
+    transform: translate3d(0, 1.5px, 0);
+  }
+}
+
+@keyframes contactShadowPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translate3d(var(--sh-size, 5px), var(--sh-size, 5px), 0);
+  }
+  50% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -1215,39 +1464,83 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+#contact .contact-list .contact-item::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  background: #003E25 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  animation: contactShadowPulse 4.2s ease-in-out infinite;
+  animation-delay: var(--anim-delay, 0s);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+#contact .contact-list .contact-item::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  border-radius: inherit !important;
+  background-color: #F4EBD7 !important;
+  background-image: none !important;
+  border: 2px solid #003E25 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  transition: background-color 160ms ease, border-color 160ms ease !important;
+}
+
 #contact .contact-list .contact-item-logo img {
   mix-blend-mode: normal !important;
 }
 
 #contact .contact-list .contact-item:nth-child(1) {
-  --rot: -0.5deg;
-  --sway: 0.7deg;
-  animation-delay: 0s;
+  --anim-delay: 0s;
 }
 
 #contact .contact-list .contact-item:nth-child(2) {
-  --rot: 0.5deg;
-  --sway: -0.7deg;
-  animation-delay: -1.05s;
+  --anim-delay: -1.05s;
 }
 
 #contact .contact-list .contact-item:nth-child(3) {
-  --rot: 0.45deg;
-  --sway: 0.65deg;
-  animation-delay: -2.1s;
+  --anim-delay: -2.1s;
 }
 
 #contact .contact-list .contact-item:nth-child(4) {
-  --rot: -0.45deg;
-  --sway: -0.65deg;
-  animation-delay: -3.15s;
+  --anim-delay: -3.15s;
+}
+
+#contact.is-offscreen .contact-list .contact-item,
+#contact.is-offscreen .contact-list .contact-item::before {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   #contact .contact-list .contact-item {
     animation: none !important;
     transform: none !important;
-    box-shadow: var(--sh-size, 5px) var(--sh-size, 5px) 0 #003E25 !important;
+  }
+
+  #contact .contact-list .contact-item::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translate3d(var(--sh-size, 5px), var(--sh-size, 5px), 0) !important;
   }
 }
 

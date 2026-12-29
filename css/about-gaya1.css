@@ -205,15 +205,24 @@
   margin-bottom: 4px;
 }
 
-/* 3. PLAYFUL TILTED TOOL STICKERS (Real PNG Logos + Continuous Float & Breathing Shadow) */
+/* 3. PLAYFUL TILTED TOOL STICKERS (Real PNG Logos + 60fps GPU Float & Breathing Shadow) */
 @keyframes aboutStickerFloat {
   0%, 100% {
-    transform: translate3d(-2px, -3px, 0) rotate(calc(var(--rot, 0deg) + var(--sway, 0.8deg)));
-    box-shadow: 4px 4px 0 rgba(0, 62, 37, 1);
+    transform: translate3d(0, -3px, 0) rotate(var(--rot, 0deg));
   }
   50% {
-    transform: translate3d(2px, 2.5px, 0) rotate(calc(var(--rot, 0deg) - var(--sway, 0.8deg)));
-    box-shadow: 0px 0px 0 rgba(0, 62, 37, 0);
+    transform: translate3d(0, 1.5px, 0) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes aboutShadowPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: translate3d(4px, 4px, 0);
+  }
+  50% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -226,23 +235,54 @@
 }
 
 #about .about-sticker {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: #F4EBD7;
-  border: 2px solid #003E25;
-  box-shadow: 4px 4px 0 #003E25;
-  padding: clamp(8px, 0.7vw, 11px) clamp(14px, 1.2vw, 20px);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: clamp(10px, 0.85vw, 13px) clamp(16px, 1.35vw, 22px);
   border-radius: 14px;
   --rot: 0deg;
-  --sway: 0.8deg;
+  --anim-delay: 0s;
   animation: aboutStickerFloat 4.2s ease-in-out infinite;
-  will-change: transform, box-shadow;
+  animation-delay: var(--anim-delay);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+#about .about-sticker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #003E25;
+  z-index: 0;
+  pointer-events: none;
+  animation: aboutShadowPulse 4.2s ease-in-out infinite;
+  animation-delay: var(--anim-delay);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+#about .about-sticker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #F4EBD7;
+  border: 2px solid #003E25;
+  z-index: 1;
+  pointer-events: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 #about .about-sticker img {
+  position: relative;
+  z-index: 2;
   width: clamp(24px, 1.8vw, 30px);
   height: clamp(24px, 1.8vw, 30px);
   object-fit: contain;
@@ -251,27 +291,42 @@
 }
 
 #about .about-sticker span {
+  position: relative;
+  z-index: 2;
   font-size: clamp(14px, 1.05vw, 16.5px);
   font-weight: 800;
   color: #003E25;
   white-space: nowrap;
-  transition: color 180ms ease;
+  transition: color 160ms ease;
 }
 
-#about .about-sticker.rot-a { --rot: -1.8deg; --sway: 0.85deg; animation-delay: 0s; }
-#about .about-sticker.rot-b { --rot: 1.4deg; --sway: -0.85deg; animation-delay: -0.7s; }
-#about .about-sticker.rot-c { --rot: -1.1deg; --sway: 0.8deg; animation-delay: -1.4s; }
-#about .about-sticker.rot-d { --rot: 1.6deg; --sway: -0.8deg; animation-delay: -2.1s; }
-#about .about-sticker.rot-e { --rot: -1.5deg; --sway: 0.85deg; animation-delay: -2.8s; }
-#about .about-sticker.rot-f { --rot: 1.1deg; --sway: -0.85deg; animation-delay: -3.5s; }
+#about .about-sticker.rot-a { --rot: -1.8deg; --anim-delay: 0s; }
+#about .about-sticker.rot-b { --rot: 1.4deg; --anim-delay: -0.7s; }
+#about .about-sticker.rot-c { --rot: -1.1deg; --anim-delay: -1.4s; }
+#about .about-sticker.rot-d { --rot: 1.6deg; --anim-delay: -2.1s; }
+#about .about-sticker.rot-e { --rot: -1.5deg; --anim-delay: -2.8s; }
+#about .about-sticker.rot-f { --rot: 1.1deg; --anim-delay: -3.5s; }
+
+#about.is-offscreen .about-sticker,
+#about.is-offscreen .about-sticker::before {
+  animation-play-state: paused !important;
+}
 
 @media (hover: hover) and (pointer: fine) {
   #about .about-sticker:hover {
     animation: none;
+    transform: translate3d(0, -2px, 0) rotate(0deg);
+  }
+
+  #about .about-sticker:hover::before {
+    animation: none;
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+
+  #about .about-sticker:hover::after {
     background: #003E25;
     border-color: #003E25;
-    transform: translate3d(-1px, -2px, 0) rotate(0deg);
-    box-shadow: 0 0 0 #003E25;
   }
 
   #about .about-sticker:hover span {
@@ -281,10 +336,18 @@
 
 #about .about-sticker:active {
   animation: none;
+  transform: translate3d(0, 1px, 0) rotate(0deg);
+}
+
+#about .about-sticker:active::before {
+  animation: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+#about .about-sticker:active::after {
   background: #003E25;
   border-color: #003E25;
-  transform: translate3d(1px, 1px, 0) rotate(0deg);
-  box-shadow: 0 0 0 #003E25;
 }
 
 #about .about-sticker:active span {
@@ -295,7 +358,12 @@
   #about .about-sticker {
     animation: none !important;
     transform: rotate(var(--rot, 0deg));
-    box-shadow: 4px 4px 0 #003E25;
+  }
+
+  #about .about-sticker::before {
+    animation: none !important;
+    opacity: 1;
+    transform: translate3d(4px, 4px, 0);
   }
 }
 
@@ -1163,7 +1231,7 @@
   }
 
   #about .about-sticker {
-    padding: 8px 13px;
+    padding: 10px 15px;
   }
 
   #about .about-sticker img {

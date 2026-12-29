@@ -80,7 +80,7 @@
     max-height: none !important;
 
     margin: 0 !important;
-    padding: 16px 22px 74px !important;
+    padding: 16px 22px 24px !important;
 
     text-align: center !important;
     background: transparent !important;
@@ -179,6 +179,7 @@
     border-radius: 999px;
 
     background: var(--portfolio-green);
+    border: 2px solid var(--portfolio-green);
     color: #F4EBD7;
     text-decoration: none;
 
@@ -188,30 +189,41 @@
     line-height: 1;
     letter-spacing: 0.1px;
 
-    box-shadow: 4px 4px 0 var(--orange, #FD6325);
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    box-shadow: none;
+    transition: transform 0.14s ease, color 0.14s ease;
     -webkit-tap-highlight-color: transparent;
   }
 
   #home .hero-mobile-cta:active {
-    transform: translate(2px, 2px);
-    box-shadow: 2px 2px 0 var(--orange, #FD6325);
+    transform: translate3d(0, 1px, 0);
+    color: #FFFFFF;
   }
 
 
   /* =====================================================
-     07. SCROLL INDICATOR TEXT & ARROW
+     07. SCROLL INDICATOR DIRECTLY BELOW EXPLORE CTA
      ===================================================== */
 
-  #home .hero-main::before {
-    content: "SCROLL";
+  #home .hero-main::before,
+  #home .hero-main::after {
+    content: none !important;
+    display: none !important;
+  }
 
-    position: absolute;
-    left: 50%;
-    bottom: 42px;
-    z-index: 5;
-
+  #home .hero-scroll-cue {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 20px;
     color: var(--orange, #FD6325);
+    pointer-events: none;
+    animation: heroScrollCueFloat 3.4s ease-in-out infinite;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  #home .hero-scroll-label {
     font-family: "Manrope", Arial, sans-serif;
     font-size: 9.5px;
     font-weight: 800;
@@ -219,51 +231,16 @@
     letter-spacing: 2.5px;
     text-transform: uppercase;
     white-space: nowrap;
-
-    pointer-events: none;
-    opacity: 0;
-    transform: translateX(-50%) translateY(6px);
-    animation: scrollTextHintMobile 7s linear infinite;
   }
 
-  #home .hero-main::after {
-    content: "";
-
-    position: absolute;
-    left: 50%;
-    bottom: 14px;
-    z-index: 5;
-
-    width: 22px;
-    height: 22px;
-
-    background: no-repeat center / contain
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FD6325' stroke-width='2.4' stroke-linecap='square'%3E%3Cpolyline points='5 5 12 12 19 5'/%3E%3Cpolyline points='5 12 12 19 19 12'/%3E%3C/svg%3E");
-
-    opacity: 0;
-    pointer-events: none;
-
-    transform: translate3d(-50%, 5px, 0);
-    animation: scrollArrowHintMobile 7s linear infinite;
+  #home .hero-scroll-chevron {
+    width: 21px;
+    height: 21px;
+    display: block;
   }
 
-  #home.is-offscreen .hero-main::before,
-  #home.is-offscreen .hero-main::after {
+  #home.is-offscreen .hero-scroll-cue {
     animation-play-state: paused !important;
-  }
-
-  @keyframes scrollTextHintMobile {
-    0%     { opacity: 0; transform: translate3d(-50%, 6px, 0); }
-    21.43% { opacity: 1; transform: translate3d(-50%, 0, 0); }
-    42.86% { opacity: 0; transform: translate3d(-50%, -4px, 0); }
-    100%   { opacity: 0; transform: translate3d(-50%, -4px, 0); }
-  }
-
-  @keyframes scrollArrowHintMobile {
-    0%     { opacity: 0; transform: translate3d(-50%, 5px, 0); }
-    21.43% { opacity: 1; transform: translate3d(-50%, 0, 0); }
-    42.86% { opacity: 0; transform: translate3d(-50%, 6px, 0); }
-    100%   { opacity: 0; transform: translate3d(-50%, 6px, 0); }
   }
 
 
@@ -368,7 +345,7 @@
     }
 
     #home .hero-main {
-      padding: 12px 16px 66px !important;
+      padding: 12px 16px 20px !important;
     }
 
     #home .hero-mobile-lead {
@@ -436,8 +413,8 @@
 
     #home .hero-main {
       flex: 0 0 auto !important;
-      min-height: 240px !important;
-      padding: 28px 24px 72px !important;
+      min-height: 220px !important;
+      padding: 22px 24px 20px !important;
       overflow: visible !important;
     }
 
@@ -473,15 +450,8 @@
       margin-top: 0 !important;
     }
 
-    #home .hero-main::before {
-      bottom: 42px;
-      font-size: 10px;
-    }
-
-    #home .hero-main::after {
-      bottom: 14px;
-      width: 20px;
-      height: 20px;
+    #home .hero-scroll-cue {
+      margin-top: 12px;
     }
 
     #home .ticker-track {

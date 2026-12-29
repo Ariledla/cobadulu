@@ -56,14 +56,17 @@
       reduced.addEventListener('change', build);
     }
 
-    /* Pause Hero decorative scroll arrow animation while #home is offscreen */
-    const home = document.getElementById('home');
-    if (home && !home.dataset.visObserved && typeof IntersectionObserver !== 'undefined') {
-      home.dataset.visObserved = 'true';
-      new IntersectionObserver(entries => {
-        const visible = entries[0]?.isIntersecting ?? true;
-        home.classList.toggle('is-offscreen', !visible);
-      }, { rootMargin: '80px 0px' }).observe(home);
+    /* Pause decorative CSS animations while each section is offscreen */
+    if (typeof IntersectionObserver !== 'undefined') {
+      for (const secId of ['home', 'about', 'contact']) {
+        const sec = document.getElementById(secId);
+        if (!sec || sec.dataset.visObserved) continue;
+        sec.dataset.visObserved = 'true';
+        new IntersectionObserver(entries => {
+          const visible = entries[0]?.isIntersecting ?? true;
+          sec.classList.toggle('is-offscreen', !visible);
+        }, { rootMargin: '120px 0px' }).observe(sec);
+      }
     }
   };
 })();
