@@ -5,81 +5,30 @@
 <section class="about-section" id="about">
   <div class="about-layout about-g1-layout">
 
-    <!-- LEFT COLUMN: Tilted Polaroid Profile + Free Editorial Bio + Tilted Tool Stickers -->
-    <div class="about-g1-left">
-
-      <!-- OPSI 6: PHYSICAL POLAROID + OPEN BIO (ZERO OUTER BOX CLUTTER) -->
-      <div class="about-polaroid-hero">
-        <figure class="about-polaroid">
-          <div class="about-photo-frame">
-            <img
-              class="about-photo-img"
-              src="assets/profile.jpg"
-              alt="Udin Saipudin"
-              onload="this.classList.add('is-loaded')"
-              onerror="this.remove()"
-            >
-            <div class="about-photo-placeholder" aria-hidden="true">
-              <svg viewBox="0 0 84 84" fill="none">
-                <circle cx="42" cy="30" r="16" fill="#003E25" fill-opacity="0.22"/>
-                <path d="M16 74C16 59.6 27.6 50 42 50C56.4 50 68 59.6 68 74" fill="#003E25" fill-opacity="0.22"/>
-              </svg>
-              <strong>Foto Kamu</strong>
-              <span>Potret 3:4</span>
-            </div>
-          </div>
-          <figcaption class="about-polaroid-caption">UDIN · BATAM</figcaption>
-        </figure>
-
-        <div class="about-profile-open">
-          <span class="about-role-pill">Data &amp; BI Analyst</span>
-          <h1 class="about-name">
-            Udin <span>Saipudin</span>
-          </h1>
-          <p class="about-bio">
-            Final-year Data Science student who loves digging past surface metrics to find why problems happen, then turning findings into clear SQL models and interactive BI dashboards.
-          </p>
-        </div>
-      </div>
-
-      <!-- PLAYFUL TILTED TOOL STICKERS (REAL PNG LOGOS) -->
-      <div class="about-toolkit">
-        <h2 class="about-display-heading">
-          MY <span>TOOLKIT</span>
-        </h2>
-
-        <div class="about-sticker-list">
-          <div class="about-sticker rot-a">
-            <img src="logo/excel.png" alt="Excel">
-            <span>Excel</span>
-          </div>
-          <div class="about-sticker rot-b">
-            <img src="logo/powerbi.png" alt="Power BI">
-            <span>Power BI</span>
-          </div>
-          <div class="about-sticker rot-c">
-            <img src="logo/postgresql.png" alt="PostgreSQL">
-            <span>PostgreSQL</span>
-          </div>
-          <div class="about-sticker rot-d">
-            <img src="logo/googlecolab.png" alt="Google Colab">
-            <span>Google Colab</span>
-          </div>
-          <div class="about-sticker rot-e">
-            <img src="logo/tableau.png" alt="Tableau">
-            <span>Tableau</span>
-          </div>
-          <div class="about-sticker rot-f">
-            <img src="logo/vscode.png" alt="VS Code">
-            <span>VS Code</span>
+    <!-- LEFT (Desktop Tight C): Unified Merged Card [Foto 3:4 | Journey & Certificates] -->
+    <!-- On Mobile (<768px): display:contents splits back into 1. Polaroid -> 2. Bio+Toolkit -> 3. Rounded Folder -->
+    <div class="about-merged-group">
+      <figure class="about-polaroid">
+        <div class="about-photo-frame">
+          <img
+            class="about-photo-img"
+            src="assets/profile.jpg"
+            alt="Udin Saipudin"
+            onload="this.classList.add('is-loaded')"
+            onerror="this.remove()"
+          >
+          <div class="about-photo-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 84 84" fill="none">
+              <circle cx="42" cy="30" r="16" fill="#003E25" fill-opacity="0.22"/>
+              <path d="M16 74C16 59.6 27.6 50 42 50C56.4 50 68 59.6 68 74" fill="#003E25" fill-opacity="0.22"/>
+            </svg>
+            <strong>Foto Kamu</strong>
+            <span>Potret 3:4</span>
           </div>
         </div>
-      </div>
+        <figcaption class="about-polaroid-caption">UDIN · BATAM</figcaption>
+      </figure>
 
-    </div>
-
-    <!-- RIGHT COLUMN: Physical Retro Manila Folder with Interactive Tabs -->
-    <div class="about-g1-right">
       <div class="about-folder">
 
         <!-- PHYSICAL FOLDER TABS -->
@@ -209,6 +158,52 @@
             <!-- CERTIFICATES -->
           </div>
 
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT (Desktop Tight C): Open Bio + Playful Tilted Tool Stickers -->
+    <div class="about-g1-side">
+      <div class="about-profile-open">
+        <span class="about-role-pill">Data &amp; BI Analyst</span>
+        <h1 class="about-name">
+          Udin <span>Saipudin</span>
+        </h1>
+        <p class="about-bio">
+          Final-year Data Science student who loves digging past surface metrics to find why problems happen, then turning findings into clear SQL models and interactive BI dashboards.
+        </p>
+      </div>
+
+      <div class="about-toolkit">
+        <h2 class="about-display-heading">
+          MY <span>TOOLKIT</span>
+        </h2>
+
+        <div class="about-sticker-list">
+          <div class="about-sticker rot-a">
+            <img src="logo/excel.png" alt="Excel">
+            <span>Excel</span>
+          </div>
+          <div class="about-sticker rot-b">
+            <img src="logo/powerbi.png" alt="Power BI">
+            <span>Power BI</span>
+          </div>
+          <div class="about-sticker rot-c">
+            <img src="logo/postgresql.png" alt="PostgreSQL">
+            <span>PostgreSQL</span>
+          </div>
+          <div class="about-sticker rot-d">
+            <img src="logo/googlecolab.png" alt="Google Colab">
+            <span>Google Colab</span>
+          </div>
+          <div class="about-sticker rot-e">
+            <img src="logo/tableau.png" alt="Tableau">
+            <span>Tableau</span>
+          </div>
+          <div class="about-sticker rot-f">
+            <img src="logo/vscode.png" alt="VS Code">
+            <span>VS Code</span>
+          </div>
         </div>
       </div>
     </div>

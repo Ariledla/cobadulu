@@ -14,52 +14,57 @@
 
 #about .about-g1-layout {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr) !important;
-  gap: clamp(28px, 3.6vw, 60px) !important;
-  align-items: start !important;
+  grid-template-columns: auto minmax(0, 1fr) !important;
+  gap: clamp(28px, 3.2vw, 52px) !important;
+  align-items: center !important;
 }
 
-#about .about-g1-left {
+/* TIGHT C: UNIFIED MERGED CARD [Foto 3:4 | Journey & Certs] (ZERO EMPTY MIDDLE VOID) */
+#about .about-merged-group {
+  --m-photo-w: clamp(192px, 13.8vw, 214px);
+  --m-journey-w: clamp(496px, 34.5vw, 528px);
+  display: grid;
+  grid-template-columns: var(--m-photo-w) var(--m-journey-w);
+  grid-template-rows: auto auto;
+  align-items: stretch;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#about .about-g1-side {
   display: flex;
   flex-direction: column;
-  gap: clamp(24px, 2.8vw, 38px);
+  gap: clamp(22px, 2.4vw, 32px);
   min-width: 0;
 }
 
-#about .about-g1-right {
-  min-width: 0;
-  padding-top: 0;
-}
-
-/* 1. OPSI 6: TILTED PHYSICAL POLAROID + FREE EDITORIAL BIO */
-#about .about-polaroid-hero {
-  display: grid;
-  grid-template-columns: clamp(182px, 14.5vw, 224px) minmax(0, 1fr);
-  gap: clamp(22px, 2.4vw, 36px);
-  align-items: center;
-  padding-top: 10px;
+#about .about-merged-group > .about-folder {
+  display: contents;
 }
 
 #about .about-polaroid {
+  grid-column: 1;
+  grid-row: 2;
   margin: 0;
-  background: #F4EBD7;
+  background: #EFE5CE;
   border: 2px solid #003E25;
-  border-radius: 16px;
-  box-shadow: 6px 6px 0 #003E25;
-  padding: 10px 10px 16px;
+  border-right: 0;
+  border-radius: 24px 0 0 24px;
+  box-shadow: 7px 7px 0 #003E25;
+  padding: 20px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
   transform: none;
-  transition: transform 200ms ease, box-shadow 200ms ease;
+  transition: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  #about .about-polaroid:hover {
-    transform: translateY(-2px);
-    box-shadow: 8px 8px 0 #FD6325;
-  }
-}
-
+#about .about-polaroid:hover,
 #about .about-polaroid:active {
-  box-shadow: 6px 6px 0 #FD6325;
+  transform: none;
+  box-shadow: 7px 7px 0 #003E25;
 }
 
 #about .about-photo-frame {
@@ -260,21 +265,23 @@
 }
 
 #about .about-folder-tabs {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   align-items: flex-end;
   gap: 6px;
-  padding-left: 26px;
+  padding-left: 22px;
 }
 
 #about .about-folder-tab {
   appearance: none;
   font-family: "Manrope", sans-serif;
-  font-size: clamp(13.5px, 1vw, 15.5px);
+  font-size: clamp(13px, 0.96vw, 14.5px);
   font-weight: 800;
-  padding: 11px 22px;
+  padding: 10px 20px;
   border: 2px solid #003E25;
   border-bottom: none;
-  border-radius: 15px 15px 0 0;
+  border-radius: 14px 14px 0 0;
   background: #D6CBAF;
   color: #003E25;
   cursor: pointer;
@@ -292,35 +299,35 @@
 #about .about-folder-tab.is-active {
   background: #F4EBD7;
   color: #003E25;
-  padding-top: 13px;
-  padding-bottom: 13px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   margin-bottom: -2px;
   z-index: 3;
 }
 
 #about .about-folder-body {
-  --folder-pad: clamp(22px, 2.2vw, 34px);
-  --rail-pad: 26px;
+  grid-column: 2;
+  grid-row: 2;
+  --folder-pad: 20px;
+  --rail-pad: 22px;
   --rail-x: calc(-0.5 * (var(--folder-pad) + var(--rail-pad)));
   background: #F4EBD7;
   border: 2px solid #003E25;
   box-shadow: 7px 7px 0 #003E25;
-  border-radius: 24px;
-  padding: var(--folder-pad);
+  border-radius: 0 24px 24px 0;
+  padding: 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   position: relative;
   z-index: 2;
   transition: box-shadow 180ms ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  #about .about-folder:hover:not(:has(.about-journey-card:hover, .about-cert-row:hover)) .about-folder-body {
-    box-shadow: 7px 7px 0 #FD6325;
-  }
-}
-
-#about .about-folder:active:not(:has(.about-journey-card:active, .about-cert-row:active)) .about-folder-body,
-#about .about-folder-body:active:not(:has(.about-journey-card:active, .about-cert-row:active)) {
-  box-shadow: 7px 7px 0 #FD6325;
+#about .about-folder:hover .about-folder-body,
+#about .about-folder:active .about-folder-body,
+#about .about-folder-body:active {
+  box-shadow: 7px 7px 0 #003E25;
 }
 
 #about .about-folder-panel {
@@ -411,8 +418,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(12px, 1.2vw, 18px);
-  padding: clamp(13px, 1.2vw, 16px) clamp(14px, 1.3vw, 18px);
+  gap: 12px;
+  padding: 12px 14px;
   background: #EFE5CE;
   border: 2px solid #003E25;
   border-radius: 15px;
@@ -421,7 +428,7 @@
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -473,21 +480,22 @@
 #about .about-journey-head {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 7px;
 }
 
 #about .about-journey-text h3 {
   margin: 0;
-  font-size: clamp(15.5px, 1.2vw, 18.5px);
+  font-size: clamp(14.5px, 1.04vw, 16px);
   font-weight: 800;
   color: #003E25;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 #about .about-journey-text p {
   margin: 3px 0 0;
-  font-size: clamp(12.5px, 0.9vw, 14px);
+  font-size: clamp(12px, 0.86vw, 13px);
   font-weight: 600;
   color: #35594B;
   line-height: 1.35;
@@ -970,22 +978,56 @@
 }
 
 /* ============================================================================
+   RESPONSIVE: SMALL LAPTOP (1000px - 1180px)
+   Keep Tight C merged card crisp with zero overflow.
+   ============================================================================ */
+@media screen and (max-width: 1180px) and (min-width: 1000px) {
+  #about .about-merged-group {
+    --m-photo-w: 170px;
+    --m-journey-w: 468px;
+  }
+
+  #about .about-g1-layout {
+    gap: 22px !important;
+  }
+
+  #about .about-journey-card {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  #about .about-journey-text h3 {
+    font-size: 14px;
+  }
+}
+
+/* ============================================================================
    RESPONSIVE: TABLET PORTRAIT / SQUARE (768px - 999px)
+   Clean stacked Tight C: Merged Card snug on top, Bio + MY TOOLKIT below.
    ============================================================================ */
 @media screen and (max-width: 999px) and (min-width: 768px) {
   #about .about-g1-layout {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 32px !important;
+    gap: 30px !important;
+    justify-items: center;
   }
 
-  #about .about-polaroid-hero {
-    grid-template-columns: 196px minmax(0, 1fr);
-    gap: 28px;
+  #about .about-merged-group {
+    --m-photo-w: 196px;
+    --m-journey-w: minmax(0, 480px);
+    width: min(100%, 676px);
+  }
+
+  #about .about-g1-side {
+    width: 100%;
+    gap: 24px;
   }
 }
 
 /* ============================================================================
    RESPONSIVE: MOBILE (< 768px) & SHORT PHONE LANDSCAPE
+   Preserves exact original Mobile vertical flow (Polaroid -> Bio+Toolkit -> Folder)
+   with ALL 4 corners of the folder cleanly rounded (18px, zero sharp corner).
    ============================================================================ */
 @media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
   #about.about-section {
@@ -993,23 +1035,43 @@
   }
 
   #about .about-g1-layout {
-    grid-template-columns: minmax(0, 1fr) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     gap: 28px !important;
   }
 
-  #about .about-polaroid-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding-top: 2px;
+  #about .about-merged-group {
+    display: contents !important;
+  }
+
+  #about .about-merged-group > .about-folder {
+    display: block !important;
+    order: 3 !important;
+    width: 100%;
+  }
+
+  #about .about-g1-side {
+    order: 2 !important;
+    gap: 24px;
   }
 
   #about .about-polaroid {
+    order: 1 !important;
+    grid-column: auto;
+    grid-row: auto;
     width: 196px;
     margin: 0 auto;
     padding: 9px 9px 13px;
+    background: #F4EBD7;
+    border: 2px solid #003E25;
     border-radius: 15px;
     box-shadow: 5px 5px 0 #003E25;
     transform: none;
+  }
+
+  #about .about-polaroid:active {
+    box-shadow: 5px 5px 0 #FD6325;
   }
 
   #about .about-profile-open {
@@ -1049,6 +1111,8 @@
   }
 
   #about .about-folder-tabs {
+    grid-column: auto;
+    grid-row: auto;
     padding-left: 20px;
   }
 
@@ -1058,11 +1122,21 @@
   }
 
   #about .about-folder-body {
+    grid-column: auto;
+    grid-row: auto;
+    display: block;
     --folder-pad: 12px;
     --rail-pad: 18px;
     --rail-x: -15px;
     padding: 16px 12px;
+    border: 2px solid #003E25;
     border-radius: 18px;
+    box-shadow: 5px 5px 0 #003E25;
+  }
+
+  #about .about-folder:hover .about-folder-body,
+  #about .about-folder:active .about-folder-body,
+  #about .about-folder-body:active {
     box-shadow: 5px 5px 0 #003E25;
   }
 
