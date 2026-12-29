@@ -341,7 +341,7 @@
   #footer-root .site-footer .footer-mobile-ribbons {
     display: flex !important;
     flex-direction: column !important;
-    gap: 10px !important;
+    gap: 20px !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 0 min(env(safe-area-inset-bottom, 0px), 10px) !important;
