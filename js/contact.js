@@ -486,7 +486,7 @@
        ===================================================== */
 
     let currentColor =
-      "#004636";
+      "#003E25";
 
 
     const initialRgb =
@@ -753,6 +753,12 @@
       avatarPreview.style.backgroundColor =
         currentColor;
 
+      const editorEl = avatarPreview.closest('.avatar-circle-editor');
+      if (editorEl) {
+        const lum = 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b;
+        editorEl.classList.toggle('is-light-bg', lum > 175);
+      }
+
 
       if (hexPreview) {
 
@@ -866,6 +872,13 @@
 
       avatarPreview.style.backgroundColor =
         hex;
+
+      const editorEl = avatarPreview.closest('.avatar-circle-editor');
+      const liveRgb = hexToRgb(hex);
+      if (editorEl && liveRgb) {
+        const lum = 0.299 * liveRgb.r + 0.587 * liveRgb.g + 0.114 * liveRgb.b;
+        editorEl.classList.toggle('is-light-bg', lum > 175);
+      }
 
 
       if (hexPreview) {
@@ -1436,100 +1449,70 @@
       applyHexInput();
     });
 
-    function applyHexInput() {
+    const hexField = contact.querySelector('.hex-value-field');
+    hexField?.addEventListener('click', (e) => {
+      if (e.target !== hexInput) hexInput?.focus();
+    });
 
-      if (!hexInput) {
+    function applyHexInput({ commitShorthand = false } = {}) {
+      if (!hexInput) return;
 
-        return;
+      const raw = hexInput.value
+        .replace(/[^0-9a-fA-F]/g, "")
+        .slice(0, 6)
+        .toUpperCase();
 
+      let fullHex = null;
+      if (raw.length === 6) {
+        fullHex = raw;
+      } else if (raw.length === 3) {
+        fullHex = raw[0] + raw[0] + raw[1] + raw[1] + raw[2] + raw[2];
       }
 
+      hexInput.value = (commitShorthand && fullHex) ? fullHex : raw;
 
-      const raw =
-        hexInput.value
-          .replace(
-            /[^0-9a-fA-F]/g,
-            ""
-          )
-          .slice(
-            0,
-            6
-          );
+      if (!fullHex) return;
 
+      const rgb = hexToRgb(fullHex);
+      if (!rgb) return;
 
-      hexInput.value =
-        raw.toUpperCase();
-
-
-      if (
-        raw.length !==
-        6
-      ) {
-
-        return;
-
-      }
-
-
-      const rgb =
-        hexToRgb(
-          raw
+      hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+      presetButtons.forEach(button => {
+        button.classList.toggle(
+          "is-active",
+          (button.dataset.color || "").toUpperCase() === "#" + fullHex
         );
-
-
-      if (!rgb) {
-
-        return;
-
-      }
-
-
-      hsv =
-        rgbToHsv(
-          rgb.r,
-          rgb.g,
-          rgb.b
-        );
-
-
-      presetButtons.forEach(
-        button => {
-
-          button.classList.remove(
-            "is-active"
-          );
-
-        }
-      );
-
+      });
 
       updatePickerUI();
-
     }
 
+    hexInput?.addEventListener("input", () => applyHexInput());
 
-    hexInput?.addEventListener(
-      "input",
-      applyHexInput
-    );
+    hexInput?.addEventListener("paste", (event) => {
+      const text = event.clipboardData?.getData("text");
+      if (!text) return;
+      event.preventDefault();
+      hexInput.value = text.replace(/[^0-9a-fA-F]/g, "").slice(0, 6).toUpperCase();
+      applyHexInput({ commitShorthand: true });
+    });
 
-
-    hexInput?.addEventListener(
-      "blur",
-      () => {
-
-        if (
-          hexInput.value.length !==
-          6
-        ) {
-
-          hexInput.value =
-            currentColor.slice(1);
-
-        }
-
+    hexInput?.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        applyHexInput({ commitShorthand: true });
+        hexInput.blur();
       }
-    );
+    });
+
+    hexInput?.addEventListener("blur", () => {
+      const raw = hexInput.value.replace(/[^0-9a-fA-F]/g, "");
+      if (raw.length === 3 || raw.length === 6) {
+        applyHexInput({ commitShorthand: true });
+      } else {
+        hexInput.value = currentColor.slice(1);
+      }
+    });
 
 
     /* =====================================================

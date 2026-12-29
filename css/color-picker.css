@@ -5,7 +5,7 @@
   bottom: auto;
   width: min(320px, calc(100vw - 40px));
   padding: 12px;
-  border: 1.5px solid var(--green);
+  border: 2px solid #003E25;
   border-radius: 16px;
   box-shadow: 0 10px 35px #0002;
   background: #fff;
@@ -28,12 +28,12 @@
 #contact .hue-picker input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%; background: transparent; box-shadow: 0 1px 3px #0005; }
 #contact .hue-picker input::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid #fff; border-radius: 50%; background: transparent; box-shadow: 0 1px 3px #0005; }
 #contact .hex-picker-row { display: flex; gap: 8px; margin-top: 12px; }
-#contact .hex-value-field { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 40px; padding: 6px 8px; border: 1px solid #d7d9df; border-radius: 12px; }
-#contact .hex-color-preview { flex: 0 0 24px; width: 24px; height: 24px; border: 1px solid #0001; border-radius: 50%; }
-#contact .hex-input-wrap { display: flex; align-items: center; min-width: 0; font: 500 15px/1 Arial,sans-serif; }
-#contact .hex-input-wrap span { margin: 0; color: inherit; font: inherit; }
-#contact .hex-input-wrap input { min-width: 0; width: 100%; height: auto; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; }
-#contact .hex-value-field:focus-within { border-color: var(--orange); }
+#contact .hex-value-field { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 40px; padding: 6px 10px; border: 1.6px solid #003E25; border-radius: 12px; cursor: text; transition: border-color 150ms ease, box-shadow 150ms ease; }
+#contact .hex-color-preview { flex: 0 0 24px; width: 24px; height: 24px; border: 1.5px solid rgba(0, 62, 37, 0.28); border-radius: 50%; }
+#contact .hex-input-wrap { display: flex; align-items: center; flex: 1; min-width: 0; font: 600 15px/1 "Manrope", Arial, sans-serif; color: #003E25; }
+#contact .hex-input-wrap span { margin: 0 1px 0 0; color: inherit; font: inherit; }
+#contact .hex-input-wrap input { min-width: 0; width: 100%; height: auto; padding: 0; border: 0 !important; border-radius: 0; background: transparent; color: inherit; font: inherit; outline: none !important; box-shadow: none !important; }
+#contact .hex-value-field:focus-within { border-color: #003E25 !important; box-shadow: 0 0 0 2px rgba(0, 62, 37, 0.14) !important; }
 #contact .color-eyedropper {
   display: grid;
   place-items: center;
@@ -41,10 +41,10 @@
   height: 40px;
   padding: 0;
   flex: 0 0 40px;
-  border: 1.6px solid var(--green);
+  border: 1.6px solid #003E25;
   border-radius: 12px;
   background: #fff;
-  color: var(--green);
+  color: #003E25;
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease;
 }
@@ -74,7 +74,8 @@
   background: transparent;
   color: var(--green);
 }
-#contact .custom-color-plus svg { display: block; width: 13px; height: 13px; }
+#contact .custom-color-plus svg { display: block; width: 12px; height: 12px; fill: currentColor; stroke: none; }
+#contact .custom-color-plus svg path { vector-effect: none !important; }
 #contact .custom-color-plus::before,
 #contact .custom-color-plus::after { content: none; display: none; }
 #contact .avatar-color.is-active {
@@ -178,8 +179,17 @@
   box-shadow: none !important;
 }
 
+#contact .avatar-circle-editor.is-light-bg .avatar-circle-input {
+  color: #003E25 !important;
+  caret-color: #003E25 !important;
+}
+
+#contact .avatar-circle-editor.is-light-bg .avatar-circle-input::placeholder {
+  color: rgba(0, 62, 37, 0.5) !important;
+}
+
 #contact .avatar-circle-editor:focus-within {
-  box-shadow: 0 0 0 2px #E9D8BC, 0 0 0 4px #FD6325 !important;
+  box-shadow: 0 0 0 2px #E9D8BC, 0 0 0 4px #003E25 !important;
 }
 
 @keyframes avatarCircleRedBlink {
@@ -279,28 +289,44 @@
 }
 
 #contact .avatar-colors {
-  display: flex !important;
+  display: grid !important;
+  grid-template-columns: repeat(7, 28px) !important;
   align-items: center !important;
   justify-content: space-between !important;
-  flex-wrap: nowrap !important;
   width: 100% !important;
-  gap: 6px !important;
+  gap: 0 !important;
   margin: 0 !important;
-  padding: 0 !important;
+  padding: 2px 0 !important;
 }
 
 #contact .avatar-color,
+#contact .custom-color-wrap,
 #contact .custom-color-button {
-  width: 26px !important;
-  height: 26px !important;
-  min-width: 26px !important;
-  min-height: 26px !important;
-  flex: 0 0 26px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  flex: none !important;
 }
 
 #contact .avatar-color.is-active {
-  border: 2px solid #FBF5E8 !important;
-  box-shadow: 0 0 0 1.8px #003E25 !important;
+  border: 0 !important;
+  box-shadow: inset 0 0 0 2.2px #003E25, inset 0 0 0 4.4px #FBF5E8 !important;
+}
+
+@media screen and (max-width: 370px) {
+  #contact .avatar-colors {
+    grid-template-columns: repeat(7, 25px) !important;
+  }
+
+  #contact .avatar-color,
+  #contact .custom-color-wrap,
+  #contact .custom-color-button {
+    width: 25px !important;
+    height: 25px !important;
+    min-width: 25px !important;
+    min-height: 25px !important;
+  }
 }
 
 @media screen and (width < 768px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {

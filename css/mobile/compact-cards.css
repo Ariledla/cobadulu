@@ -222,13 +222,14 @@
     background-size: 13px 13px !important;
   }
   #contact .contact-right {
-    padding: 2px 5px 5px 0 !important;
+    padding: 3px 6px 6px 0 !important;
     overflow: visible !important;
   }
   #contact .contact-panel {
     padding: 12px;
-    border: 2px solid #003E25 !important;
-    border-radius: 16px !important;
+    border: 2.4px solid #003E25 !important;
+    border-radius: 18px !important;
+    box-shadow: 5px 5px 0 #003E25 !important;
     background-clip: padding-box !important;
     overflow: visible !important;
   }

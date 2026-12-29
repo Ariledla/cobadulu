@@ -172,7 +172,7 @@
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
 
     margin-top: 18px;
     padding: 12px 24px;
@@ -192,6 +192,13 @@
     box-shadow: none;
     transition: transform 0.14s ease, color 0.14s ease;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  #home .hero-mobile-cta .hero-cta-arrow {
+    width: 11.5px;
+    height: 11.5px;
+    flex: 0 0 11.5px;
+    display: block;
   }
 
   #home .hero-mobile-cta:active {

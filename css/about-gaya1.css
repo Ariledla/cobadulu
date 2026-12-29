@@ -47,7 +47,8 @@
   grid-row: 2;
   margin: 0;
   background: #EFE5CE;
-  border: 2px solid #003E25;
+  background-clip: padding-box;
+  border: 2.4px solid #003E25;
   border-right: 0;
   border-radius: 24px 0 0 24px;
   box-shadow: 7px 7px 0 #003E25;
@@ -390,7 +391,7 @@
   font-size: clamp(13px, 0.96vw, 14.5px);
   font-weight: 800;
   padding: 10px 20px;
-  border: 2px solid #003E25;
+  border: 2.4px solid #003E25;
   border-bottom: none;
   border-radius: 14px 14px 0 0;
   background: #D6CBAF;
@@ -398,6 +399,7 @@
   cursor: pointer;
   position: relative;
   z-index: 1;
+  margin-bottom: 0;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background-color 160ms ease, color 160ms ease;
@@ -411,19 +413,19 @@
   background: #F4EBD7;
   color: #003E25;
   padding-top: 12px;
-  padding-bottom: 12px;
-  margin-bottom: -2px;
+  padding-bottom: 10px;
+  margin-bottom: 0;
   z-index: 3;
 }
 
-/* Cover fractional-DPI subpixel seam where active tab meets folder top border */
+/* Bridge folder top border cleanly ONLY inside the active tab's inner width (0px vertical overhang, 0px seam) */
 #about .about-folder-tab.is-active::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -4px;
-  height: 6px;
+  bottom: -5px;
+  height: 7px;
   background: #F4EBD7;
   pointer-events: none;
 }
@@ -435,7 +437,8 @@
   --rail-pad: 22px;
   --rail-x: calc(-0.5 * (var(--folder-pad) + var(--rail-pad)));
   background: #F4EBD7;
-  border: 2px solid #003E25;
+  background-clip: padding-box;
+  border: 2.4px solid #003E25;
   box-shadow: 7px 7px 0 #003E25;
   border-radius: 0 24px 24px 0;
   padding: 20px 20px;
@@ -1256,6 +1259,12 @@
     font-size: 13px;
   }
 
+  #about .about-folder-tab.is-active {
+    padding-top: 11px;
+    padding-bottom: 9px;
+    margin-bottom: 0;
+  }
+
   #about .about-folder-body {
     grid-column: auto;
     grid-row: auto;
@@ -1267,7 +1276,8 @@
     --rail-x: -15px;
     padding: 16px 12px;
     min-height: var(--about-folder-lock-h, auto);
-    border: 2px solid #003E25;
+    background-clip: padding-box;
+    border: 2.4px solid #003E25;
     border-radius: 18px;
     box-shadow: 5px 5px 0 #003E25;
   }

@@ -618,8 +618,9 @@
 
   #contact .contact-panel {
     width: 100% !important;
-    border: 2px solid #003E25 !important;
-    border-radius: 16px !important;
+    border: 2.4px solid #003E25 !important;
+    border-radius: 18px !important;
+    box-shadow: 7px 7px 0 #003E25 !important;
     background-clip: padding-box !important;
     overflow: visible !important;
   }
@@ -630,8 +631,9 @@
   }
 
   #contact .contact-panel {
-    border: 2px solid #003E25 !important;
-    border-radius: 16px !important;
+    border: 2.4px solid #003E25 !important;
+    border-radius: 18px !important;
+    box-shadow: 5px 5px 0 #003E25 !important;
     background-clip: padding-box !important;
     overflow: visible !important;
   }
@@ -1056,8 +1058,9 @@
   }
 
   #contact .contact-panel {
-    border: 2px solid #003E25 !important;
-    border-radius: 16px !important;
+    border: 2.4px solid #003E25 !important;
+    border-radius: 18px !important;
+    box-shadow: 5px 5px 0 #003E25 !important;
     background-clip: padding-box !important;
     overflow: visible !important;
   }
