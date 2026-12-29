@@ -238,7 +238,8 @@
   --sway: 0.8deg;
   animation: aboutStickerFloat 4.2s ease-in-out infinite;
   will-change: transform, box-shadow;
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
 #about .about-sticker img {
@@ -254,6 +255,7 @@
   font-weight: 800;
   color: #003E25;
   white-space: nowrap;
+  transition: color 180ms ease;
 }
 
 #about .about-sticker.rot-a { --rot: -1.8deg; --sway: 0.85deg; animation-delay: 0s; }
@@ -266,15 +268,27 @@
 @media (hover: hover) and (pointer: fine) {
   #about .about-sticker:hover {
     animation: none;
+    background: #003E25;
+    border-color: #003E25;
     transform: translate3d(-1px, -2px, 0) rotate(0deg);
-    box-shadow: 6px 6px 0 #FD6325;
+    box-shadow: 0 0 0 #003E25;
+  }
+
+  #about .about-sticker:hover span {
+    color: #FFFFFF;
   }
 }
 
 #about .about-sticker:active {
   animation: none;
+  background: #003E25;
+  border-color: #003E25;
   transform: translate3d(1px, 1px, 0) rotate(0deg);
-  box-shadow: 4px 4px 0 #FD6325;
+  box-shadow: 0 0 0 #003E25;
+}
+
+#about .about-sticker:active span {
+  color: #FFFFFF;
 }
 
 @media (prefers-reduced-motion: reduce) {
