@@ -17,15 +17,15 @@
      Solid green html/body base + top cream strip guarantee ZERO cream/white
      ever peeks underneath the green footer on iOS safe-area or bounce. */
   html {
-    background-color: #003E25 !important;
-    background-image: linear-gradient(to bottom, #E2D7B9 0%, #E2D7B9 18%, #003E25 18%, #003E25 100%) !important;
+    background-color: #002617 !important;
+    background-image: linear-gradient(to bottom, #E2D7B9 0%, #E2D7B9 18%, #002617 18%, #002617 100%) !important;
     overflow-x: visible;
     overflow-y: visible;
     scroll-behavior: auto;
   }
 
   body {
-    background-color: #003E25 !important;
+    background-color: #002617 !important;
     background-image: none !important;
     overflow-x: visible;
     overflow-y: visible;
@@ -100,7 +100,7 @@
   }
 
   #footer-root {
-    box-shadow: 0 500px 0 #003E25 !important;
+    box-shadow: 0 500px 0 #002617 !important;
   }
 
   #footer-root .site-footer {

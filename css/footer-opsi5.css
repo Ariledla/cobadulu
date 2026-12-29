@@ -282,15 +282,15 @@
 
 /* ============================================================================
    MOBILE (< 768px) & SHORT PHONE LANDSCAPE
-   100% full-width #003E25 sheet extending cleanly all the way to the very
-   bottom edge (zero darker strip underneath, zero bottom rounding) with larger
-   36px top rounded corners rising smoothly out of the #E2D7B9 cream canvas.
+   100% full-width #003E25 sheet with larger 36px top corners and flat bottom
+   (0px bottom radius) resting over a low, subtle #002617 deeper-green base
+   strip that grounds the very bottom edge cleanly during Chrome toolbar toggle.
    ============================================================================ */
 @media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
   #footer-root {
-    background: linear-gradient(to bottom, #E2D7B9 0, #E2D7B9 44px, #003E25 44px, #003E25 100%) !important;
-    box-shadow: 0 500px 0 #003E25 !important;
-    padding: 0 !important;
+    background: linear-gradient(to bottom, #E2D7B9 0, #E2D7B9 44px, #002617 44px, #002617 100%) !important;
+    box-shadow: 0 500px 0 #002617 !important;
+    padding: 0 0 calc(16px + min(env(safe-area-inset-bottom, 0px), 10px)) !important;
     margin: 0 !important;
   }
 
@@ -300,7 +300,7 @@
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 32px 20px calc(70px + min(env(safe-area-inset-bottom, 0px), 10px)) !important;
+    padding: 32px 20px 56px !important;
     background: #003E25 !important;
     border-radius: 36px 36px 0 0 !important;
     overflow: hidden !important;
