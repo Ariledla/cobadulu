@@ -1429,7 +1429,17 @@
        ===================================================== */
 
     const eyedropper = contact.querySelector('.color-eyedropper');
+    const confirmColorBtn = contact.querySelector('#customColorConfirm');
     const nativeColor = contact.querySelector('.native-color-fallback');
+    confirmColorBtn?.addEventListener('click', () => {
+      const raw = (hexInput?.value || '').replace(/[^0-9a-fA-F]/g, '');
+      if (raw.length === 3 || raw.length === 6) {
+        applyHexInput({ commitShorthand: true });
+      } else if (hexInput) {
+        hexInput.value = currentColor.slice(1);
+      }
+      closePicker();
+    });
     eyedropper?.addEventListener('click', async () => {
       if (!window.EyeDropper) {
         nativeColor.value = currentColor;

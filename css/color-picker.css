@@ -61,6 +61,37 @@
 #contact .color-eyedropper:hover {
   background: #f4ebd7;
 }
+#contact .color-confirm-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex: 0 0 40px;
+  border: 1.6px solid #003E25;
+  border-radius: 12px;
+  background: #003E25;
+  color: #FFFFFF;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 150ms ease, transform 140ms ease;
+}
+#contact .color-confirm-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  fill: currentColor;
+  stroke: none;
+}
+#contact .color-confirm-btn svg path {
+  vector-effect: none !important;
+}
+#contact .color-confirm-btn:hover {
+  opacity: 0.92;
+}
+#contact .color-confirm-btn:active {
+  transform: translateY(1px);
+}
 #contact .custom-color-button { position: relative; }
 #contact .custom-color-plus {
   position: absolute;
