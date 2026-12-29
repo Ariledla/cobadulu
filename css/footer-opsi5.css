@@ -280,23 +280,23 @@
   }
 }
 
-/* Hidden on Desktop & Tablet; shown strictly at the base of the Mobile footer */
-#footer-root .site-footer .footer-mobile-ribbons {
+/* Hidden on Desktop & Tablet; shown strictly inside the Mobile footer */
+#footer-root .site-footer .footer-mobile-ghost-layer {
   display: none !important;
 }
 
 /* ============================================================================
    MOBILE (< 768px) & SHORT PHONE LANDSCAPE
-   100% full-width #003E25 sheet (36px top corners, flat bottom) finished with
-   two stacked continuous orange-star ribbons separated by crisp 2px orange
-   lines all the way to the very bottom edge (mathematically zero loop seam).
+   100% full-width #003E25 sheet (36px top corners, flat bottom) with a single
+   roaming hantu.gif mascot that slowly appears, waves, slowly fades away,
+   waits 3s, and reappears at non-aligned open spots inside the footer.
    ============================================================================ */
-@keyframes footerStarTileScroll {
-  from {
-    transform: translate3d(0, 0, 0);
+@keyframes footerGhostGentleBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
   }
-  to {
-    transform: translate3d(-24px, 0, 0);
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(2deg);
   }
 }
 
@@ -314,7 +314,7 @@
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 32px 0 0 !important;
+    padding: 32px 0 calc(96px + min(env(safe-area-inset-bottom, 0px), 10px)) !important;
     background: #003E25 !important;
     border-radius: 36px 36px 0 0 !important;
     overflow: hidden !important;
@@ -327,7 +327,7 @@
 
   #footer-root .site-footer .footer-card {
     position: relative !important;
-    z-index: 1 !important;
+    z-index: 2 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -335,65 +335,89 @@
     gap: 18px !important;
     width: calc(100% - 40px) !important;
     max-width: 440px !important;
-    margin: 0 auto 26px !important;
+    margin: 0 auto !important;
   }
 
-  #footer-root .site-footer .footer-mobile-ribbons {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 20px !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 0 0 min(env(safe-area-inset-bottom, 0px), 10px) !important;
-    background: #003E25 !important;
-    border: 0 !important;
-    overflow: hidden !important;
-  }
-
-  #footer-root .site-footer .footer-star-band {
-    position: relative !important;
-    width: 100% !important;
-    height: 30px !important;
-    overflow: hidden !important;
-    background: #003E25 !important;
-    border-top: 2px solid #FFFFFF !important;
-    border-bottom: 2px solid #FFFFFF !important;
-  }
-
-  #footer-root .site-footer .footer-star-track {
+  #footer-root .site-footer .footer-mobile-ghost-layer {
+    display: block !important;
     position: absolute !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: calc(100% + 24px) !important;
-    height: 100% !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3Cpath fill='%23FFFFFF' d='M12 6.5C12.7 11.4 14.6 13.3 19.5 15C14.6 16.7 12.7 18.6 12 23.5C11.3 18.6 9.4 16.7 4.5 15C9.4 13.3 11.3 11.4 12 6.5Z'/%3E%3C/svg%3E") !important;
-    background-repeat: repeat-x !important;
-    background-position: 0 center !important;
-    background-size: 24px 30px !important;
-    animation: footerStarTileScroll 0.85s linear infinite !important;
-    will-change: transform !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+  }
+
+  #footer-root .site-footer .footer-mobile-ghost {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 54px !important;
+    height: 54px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.84);
+    transform-origin: center bottom !important;
+    transition:
+      opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: opacity, transform !important;
     backface-visibility: hidden !important;
     -webkit-backface-visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #footer-root .site-footer .footer-mobile-ghost.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  #footer-root .site-footer .footer-mobile-ghost.is-exiting {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.86);
+    transition:
+      opacity 1.15s cubic-bezier(0.55, 0.06, 0.68, 0.19),
+      transform 1.15s cubic-bezier(0.55, 0.06, 0.68, 0.19) !important;
+  }
+
+  #footer-root .site-footer .footer-mobile-ghost.is-resetting {
+    transition: none !important;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.84);
+  }
+
+  #footer-root .site-footer .footer-mobile-ghost img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    user-select: none !important;
+    -webkit-user-drag: none !important;
+    animation: footerGhostGentleBob 2.6s ease-in-out infinite !important;
+    will-change: transform !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    #footer-root .site-footer .footer-star-track {
+    #footer-root .site-footer .footer-mobile-ghost img {
       animation: none !important;
     }
   }
 
   #footer-root .site-footer .footer-identity {
+    width: auto !important;
     align-items: center !important;
     text-align: center !important;
     gap: 4px !important;
   }
 
   #footer-root .site-footer .footer-name {
+    width: auto !important;
     font-size: 23px !important;
     text-align: center !important;
   }
 
   #footer-root .site-footer .footer-rights {
+    width: auto !important;
     font-size: 11px !important;
     text-align: center !important;
   }
