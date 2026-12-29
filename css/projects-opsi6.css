@@ -34,7 +34,7 @@
 #projects .projects-static > .project-tile.pc-active:hover,
 #projects .projects-static > .project-tile.pc-active:focus-within,
 #projects .projects-static > .project-tile.pc-active:active {
-  box-shadow: 6px 6px 0 #003E25 !important;
+  box-shadow: none !important;
 }
 
 /* Hide legacy auto-prepended carousel header & old elements cleanly */
@@ -356,7 +356,7 @@
   #projects .projects-static > .project-tile.pc-active:hover,
   #projects .projects-static > .project-tile.pc-active:focus-within,
   #projects .projects-static > .project-tile.pc-active:active {
-    box-shadow: 5px 5px 0 #003E25 !important;
+    box-shadow: none !important;
   }
 
   #projects .p6-grid {

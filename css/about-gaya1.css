@@ -391,15 +391,16 @@
 #about .about-folder-tab {
   appearance: none;
   box-sizing: border-box;
+  isolation: isolate;
   font-family: "Manrope", sans-serif;
   font-size: clamp(13px, 0.96vw, 14.5px);
   font-weight: 800;
   line-height: 1.2;
-  padding: 12.6px 22.6px 14px;
+  padding: 13px 22px 14px;
   border: 0;
   border-radius: 14px 14px 0 0;
-  background: linear-gradient(#D6CBAF, #D6CBAF) 1px 1px / calc(100% - 2px) calc(100% - 2px) no-repeat;
-  box-shadow: inset 0 0 0 2.6px #003E25;
+  background: transparent;
+  box-shadow: none;
   color: #003E25;
   cursor: pointer;
   position: relative;
@@ -407,7 +408,38 @@
   margin-bottom: -4px;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: color 160ms ease;
+}
+
+/* Tab face & active bottom bridge painted BEHIND ::before U-border (z-index: -1)
+   so the bridge can NEVER shave even 0.1px off the left or right vertical legs! */
+#about .about-folder-tab::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  right: 1px;
+  bottom: 0;
+  border-radius: 13px 13px 0 0;
+  background: #D6CBAF;
+  z-index: -1;
+  pointer-events: none;
+  transition: background-color 160ms ease;
+}
+
+/* Unified open-bottom vector U-border painted ON TOP (z-index: 1) */
+#about .about-folder-tab::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  border-radius: 14px 14px 0 0;
+  box-shadow: inset 0 0 0 2.6px #003E25;
+  clip-path: inset(0 0 4px 0);
+  z-index: 1;
+  pointer-events: none;
 }
 
 #about .about-folder-tab:focus:not(:focus-visible) {
@@ -415,51 +447,45 @@
 }
 
 #about .about-folder-tab.is-active {
-  background: linear-gradient(#F4EBD7, #F4EBD7) 1px 1px / calc(100% - 2px) calc(100% - 2px) no-repeat;
   color: #003E25;
-  padding-top: 14.6px;
+  padding-top: 13px;
   padding-bottom: 12.4px;
   margin-bottom: -2.4px;
   z-index: 3;
 }
 
-/* Bridge folder top border cleanly ONLY inside active tab's inner width (0px gap, 0px overhang, 0px seam) */
 #about .about-folder-tab.is-active::after {
-  content: "";
-  position: absolute;
-  left: 2.5px;
-  right: 2.5px;
-  bottom: -2px;
-  height: 6px;
+  left: 2.2px;
+  right: 2.2px;
+  bottom: -1.5px;
   background: #F4EBD7;
-  pointer-events: none;
 }
 
 #about .about-folder-body {
   grid-column: 2;
   grid-row: 2;
-  --folder-pad: 20px;
+  --folder-pad: 22px;
   --rail-pad: 22px;
   --rail-x: calc(-0.5 * (var(--folder-pad) + var(--rail-pad)));
   background: #F4EBD7;
   background-clip: padding-box;
-  border: 2.5px solid #003E25;
-  box-shadow: 7px 7px 0 #003E25;
+  border: 0;
+  box-shadow: none;
   border-radius: 0 24px 24px 0;
-  padding: 20px 20px;
+  padding: 22px 22px;
   min-height: var(--about-folder-lock-h, auto);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   position: relative;
   z-index: 2;
-  transition: box-shadow 180ms ease;
+  transition: none;
 }
 
 #about .about-folder:hover .about-folder-body,
 #about .about-folder:active .about-folder-body,
 #about .about-folder-body:active {
-  box-shadow: 7px 7px 0 #003E25;
+  box-shadow: none;
 }
 
 #about .about-folder-panel {
@@ -1205,19 +1231,19 @@
     grid-row: auto;
     width: 196px;
     margin: 0 auto;
-    padding: 9px 9px 13px;
+    padding: 11px 11px 15px;
     background: #F4EBD7;
     background-clip: padding-box;
-    border: 2.4px solid #003E25;
+    border: 0;
     border-radius: 16px;
-    box-shadow: 6px 6px 0 #003E25;
+    box-shadow: none;
     transform: none;
   }
 
   #about .about-polaroid:hover,
   #about .about-polaroid:active {
     transform: none;
-    box-shadow: 6px 6px 0 #003E25;
+    box-shadow: none;
   }
 
   #about .about-profile-open {
@@ -1263,16 +1289,26 @@
   }
 
   #about .about-folder-tab {
-    padding: 11.6px 18.6px 13px;
+    padding: 12px 18px 13px;
     font-size: 13px;
     line-height: 1.2;
     margin-bottom: -4px;
   }
 
+  #about .about-folder-tab::before {
+    box-shadow: inset 0 0 0 2.8px #003E25;
+  }
+
   #about .about-folder-tab.is-active {
-    padding-top: 13.6px;
-    padding-bottom: 11.4px;
-    margin-bottom: -2.4px;
+    padding-top: 12px;
+    padding-bottom: 11.8px;
+    margin-bottom: -2.8px;
+  }
+
+  #about .about-folder-tab.is-active::after {
+    left: 2.4px;
+    right: 2.4px;
+    bottom: -1.5px;
   }
 
   #about .about-folder-body {
@@ -1281,21 +1317,21 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    --folder-pad: 12px;
+    --folder-pad: 14px;
     --rail-pad: 18px;
-    --rail-x: -15px;
-    padding: 16px 12px;
+    --rail-x: -16px;
+    padding: 18px 14px;
     min-height: var(--about-folder-lock-h, auto);
     background-clip: padding-box;
-    border: 2.5px solid #003E25;
+    border: 0;
     border-radius: 18px;
-    box-shadow: 5px 5px 0 #003E25;
+    box-shadow: none;
   }
 
   #about .about-folder:hover .about-folder-body,
   #about .about-folder:active .about-folder-body,
   #about .about-folder-body:active {
-    box-shadow: 5px 5px 0 #003E25;
+    box-shadow: none;
   }
 
   #about .about-journey-list {
