@@ -488,6 +488,9 @@
     let currentColor =
       "#003E25";
 
+    let draftColor =
+      currentColor;
+
 
     const initialRgb =
       hexToRgb(
@@ -789,19 +792,14 @@
 
 
       if (clearPreset) {
-
-        presetButtons.forEach(
-          button => {
-
-            button.classList.remove(
-              "is-active"
-            );
-
-          }
-        );
-
+        const upper = currentColor.toUpperCase();
+        presetButtons.forEach(button => {
+          button.classList.toggle(
+            "is-active",
+            (button.dataset.color || "").toUpperCase() === upper
+          );
+        });
       }
-
 
       updatePickerUI();
 
@@ -809,10 +807,10 @@
 
 
     /* =====================================================
-       06. PICKER UI
+       06. PICKER UI (DRAFT PREVIEW ONLY — AVATAR CHANGES ON ✓)
        ===================================================== */
 
-    function updatePickerUI() {
+    function updatePickerUI(exactHex) {
 
       if (!svPicker) {
 
@@ -858,28 +856,13 @@
       }
 
 
-      const hex =
-        hsvToHex(
-          hsv.h,
-          hsv.s,
-          hsv.v
-        );
+      const hex = exactHex || hsvToHex(
+        hsv.h,
+        hsv.s,
+        hsv.v
+      );
 
-
-      currentColor =
-        hex;
-
-
-      avatarPreview.style.backgroundColor =
-        hex;
-
-      const editorEl = avatarPreview.closest('.avatar-circle-editor');
-      const liveRgb = hexToRgb(hex);
-      if (editorEl && liveRgb) {
-        const lum = 0.299 * liveRgb.r + 0.587 * liveRgb.g + 0.114 * liveRgb.b;
-        editorEl.classList.toggle('is-light-bg', lum > 175);
-      }
-
+      draftColor = hex;
 
       if (hexPreview) {
 
@@ -1026,7 +1009,15 @@
       );
 
 
-      updatePickerUI();
+      const committedRgb = hexToRgb(currentColor);
+      if (committedRgb) {
+        hsv = rgbToHsv(committedRgb.r, committedRgb.g, committedRgb.b);
+      }
+      draftColor = currentColor;
+      if (hexInput) {
+        hexInput.value = currentColor.slice(1);
+      }
+      updatePickerUI(currentColor);
       if (popover.showPopover) {
         popover.setAttribute('popover', 'manual');
         if (!popover.matches(':popover-open')) popover.showPopover();
@@ -1226,17 +1217,6 @@
             ) * 100;
 
 
-      presetButtons.forEach(
-        button => {
-
-          button.classList.remove(
-            "is-active"
-          );
-
-        }
-      );
-
-
       updatePickerUI();
 
     }
@@ -1374,17 +1354,6 @@
             );
 
 
-          presetButtons.forEach(
-            button => {
-
-              button.classList.remove(
-                "is-active"
-              );
-
-            }
-          );
-
-
           updatePickerUI();
 
         }
@@ -1407,17 +1376,6 @@
           );
 
 
-        presetButtons.forEach(
-          button => {
-
-            button.classList.remove(
-              "is-active"
-            );
-
-          }
-        );
-
-
         updatePickerUI();
 
       }
@@ -1431,18 +1389,23 @@
     const eyedropper = contact.querySelector('.color-eyedropper');
     const confirmColorBtn = contact.querySelector('#customColorConfirm');
     const nativeColor = contact.querySelector('.native-color-fallback');
-    confirmColorBtn?.addEventListener('click', () => {
-      const raw = (hexInput?.value || '').replace(/[^0-9a-fA-F]/g, '');
-      if (raw.length === 3 || raw.length === 6) {
-        applyHexInput({ commitShorthand: true });
-      } else if (hexInput) {
-        hexInput.value = currentColor.slice(1);
+
+    function commitCustomColor() {
+      const raw = (hexInput?.value || '').replace(/[^0-9a-fA-F]/g, '').slice(0, 6).toUpperCase();
+      let committed = draftColor || currentColor;
+      if (raw.length === 6) {
+        committed = '#' + raw;
+      } else if (raw.length === 3) {
+        committed = '#' + raw[0] + raw[0] + raw[1] + raw[1] + raw[2] + raw[2];
       }
+      applyAvatarColor(committed, { updateHSV: true, clearPreset: true });
       closePicker();
-    });
+    }
+
+    confirmColorBtn?.addEventListener('click', commitCustomColor);
     eyedropper?.addEventListener('click', async () => {
       if (!window.EyeDropper) {
-        nativeColor.value = currentColor;
+        nativeColor.value = draftColor || currentColor;
         nativeColor.click();
         return;
       }
@@ -1487,14 +1450,7 @@
       if (!rgb) return;
 
       hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
-      presetButtons.forEach(button => {
-        button.classList.toggle(
-          "is-active",
-          (button.dataset.color || "").toUpperCase() === "#" + fullHex
-        );
-      });
-
-      updatePickerUI();
+      updatePickerUI("#" + fullHex);
     }
 
     hexInput?.addEventListener("input", () => applyHexInput());
@@ -1510,8 +1466,7 @@
     hexInput?.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         event.preventDefault();
-        applyHexInput({ commitShorthand: true });
-        hexInput.blur();
+        commitCustomColor();
       }
     });
 
@@ -1520,7 +1475,7 @@
       if (raw.length === 3 || raw.length === 6) {
         applyHexInput({ commitShorthand: true });
       } else {
-        hexInput.value = currentColor.slice(1);
+        hexInput.value = (draftColor || currentColor).slice(1);
       }
     });
 
