@@ -12,7 +12,7 @@
   );
 
   const names = [
-    "Sales Performance",
+    "Olist Root Cause",
     "Campaign Performance",
     "Delivery Performance"
   ];

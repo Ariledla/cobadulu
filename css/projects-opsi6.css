@@ -1,0 +1,428 @@
+/* ============================================================================
+   PROJECTS — OPSI 6: EDITORIAL LIGHT PAPER CARD
+   Matches About & Contact tactile retro-paper DNA (#F4EBD7 / #EFE5CE / #003E25).
+   Preserves bottom carousel tabs (Gambar 1), drag/swipe, & modal triggers 100%.
+   ============================================================================ */
+
+#projects,
+#projects.slide {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+#projects .projects-static {
+  padding-top: 4px !important;
+  padding-bottom: 14px !important;
+}
+
+#projects .projects-static > .project-tile {
+  background: #F4EBD7 !important;
+  border: 2px solid #003E25 !important;
+  border-radius: 22px !important;
+  box-shadow: 6px 6px 0 #003E25 !important;
+  padding: clamp(22px, 2.2vw, 34px) clamp(24px, 2.4vw, 36px) !important;
+  color: #003E25 !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  transition: box-shadow 180ms ease, opacity 220ms ease !important;
+}
+
+#projects .projects-static > .project-tile:not(.pc-active) {
+  box-shadow: 4px 4px 0 rgba(0, 62, 37, 0.25) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #projects .projects-static > .project-tile.pc-active:hover {
+    box-shadow: 7px 7px 0 #FD6325 !important;
+  }
+}
+
+/* Hide legacy auto-prepended carousel header & old elements cleanly */
+#projects .project-tile > .pc-slide-header,
+#projects .project-tile > .project-art,
+#projects .project-tile > .project-kicker,
+#projects .project-tile > h3.p6-sr-title {
+  display: none !important;
+}
+
+/* OPSI 6: 2-COLUMN DESKTOP / TABLET LAYOUT */
+#projects .p6-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr) !important;
+  gap: clamp(20px, 2.2vw, 34px) !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#projects .p6-left {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: clamp(14px, 1.5vw, 20px) !important;
+  min-width: 0 !important;
+}
+
+#projects .p6-top {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(10px, 1vw, 14px) !important;
+  min-width: 0 !important;
+}
+
+#projects .p6-kicker-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+#projects .p6-num {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif !important;
+  font-size: clamp(26px, 2.2vw, 34px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  color: #FD6325 !important;
+  letter-spacing: -0.02em !important;
+}
+
+#projects .p6-stamp {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: clamp(9.5px, 0.72vw, 11px) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  padding: 3px 8px !important;
+  border: 1.8px solid #003E25 !important;
+  border-radius: 5px !important;
+  color: #003E25 !important;
+  background: transparent !important;
+  white-space: nowrap !important;
+  transform: none !important;
+}
+
+#projects .p6-title {
+  margin: 0 !important;
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif !important;
+  font-size: clamp(22px, 2.05vw, 33px) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  color: #003E25 !important;
+  text-transform: none !important;
+}
+
+#projects .p6-bullets {
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(8px, 0.8vw, 11px) !important;
+}
+
+#projects .p6-bullets li {
+  position: relative !important;
+  padding-left: 18px !important;
+  font-size: clamp(13.5px, 1vw, 15.5px) !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  color: #163A2C !important;
+}
+
+#projects .p6-bullets li strong {
+  color: #003E25 !important;
+  font-weight: 800 !important;
+}
+
+#projects .p6-bullets li::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 1.5px !important;
+  background: #003E25 !important;
+  transform: rotate(45deg) !important;
+}
+
+#projects .p6-tools {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#projects .p6-tool {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: clamp(11.5px, 0.86vw, 13px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  padding: 7px 12px !important;
+  border-radius: 9px !important;
+  border: 1.6px solid #003E25 !important;
+  background: #EFE5CE !important;
+  color: #003E25 !important;
+  white-space: nowrap !important;
+}
+
+/* RIGHT COLUMN: STACKED KPI TILES + FULL-WIDTH RETRO CTA */
+#projects .p6-right {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: clamp(14px, 1.4vw, 20px) !important;
+  min-width: 0 !important;
+}
+
+#projects .p6-kpis {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(9px, 0.85vw, 12px) !important;
+}
+
+#projects .p6-kpi {
+  background: #EFE5CE !important;
+  border: 1.8px solid #003E25 !important;
+  border-radius: 14px !important;
+  padding: clamp(11px, 1vw, 15px) clamp(14px, 1.2vw, 18px) !important;
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+#projects .p6-kpi strong {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif !important;
+  font-size: clamp(20px, 1.75vw, 27px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  color: #003E25 !important;
+  white-space: nowrap !important;
+}
+
+#projects .p6-kpi strong.is-accent {
+  color: #FD6325 !important;
+}
+
+#projects .p6-kpi span {
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: clamp(11.5px, 0.86vw, 13px) !important;
+  font-weight: 700 !important;
+  color: #35594B !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+#projects .p6-cta.project-link {
+  appearance: none !important;
+  width: 100% !important;
+  min-height: clamp(44px, 3.6vw, 50px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  background: #FBF5E8 !important;
+  color: #003E25 !important;
+  border: 2px solid #003E25 !important;
+  border-radius: 13px !important;
+  box-shadow: 4px 4px 0 #003E25 !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: clamp(13px, 0.96vw, 15px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  padding: 10px 16px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation !important;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease !important;
+}
+
+#projects .p6-cta.project-link svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+  color: #FD6325 !important;
+  display: block !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #projects .project-tile.pc-active .p6-cta.project-link:hover {
+    background: #003E25 !important;
+    color: #F4EBD7 !important;
+    box-shadow: 4px 4px 0 #FD6325 !important;
+  }
+}
+
+#projects .p6-cta.project-link:active {
+  box-shadow: 3px 3px 0 #FD6325 !important;
+}
+
+#projects .p6-cta.project-link:focus,
+#projects .p6-cta.project-link:focus-visible {
+  outline: none !important;
+}
+
+/* ============================================================================
+   TABLET PORTRAIT / SQUARE (768px - 999px)
+   Compact vertical spacing + visible peeking next slide for left/right drag.
+   ============================================================================ */
+@media screen and (768px <= width < 1000px) and (height > 500px) {
+  #projects,
+  #projects.slide {
+    min-height: 0 !important;
+    padding: 40px 0 44px !important;
+    --slide-w: 84% !important;
+    --slide-gap: 18px !important;
+  }
+
+  #projects .projects-static {
+    padding: 4px max(10px, calc(100% - var(--slide-w))) 14px 0 !important;
+    gap: var(--slide-gap) !important;
+  }
+
+  #projects .projects-static > .project-tile {
+    flex: 0 0 var(--slide-w) !important;
+    width: var(--slide-w) !important;
+    max-width: var(--slide-w) !important;
+    scroll-snap-align: center !important;
+  }
+
+  #projects .projects-static > .project-tile:first-child {
+    scroll-snap-align: start !important;
+  }
+
+  #projects .p6-grid {
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr) !important;
+    gap: 18px !important;
+  }
+
+  #projects .p6-title {
+    font-size: 22px !important;
+  }
+}
+
+/* ============================================================================
+   MOBILE (< 768px) & SHORT PHONE LANDSCAPE
+   ============================================================================ */
+@media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #projects .projects-static {
+    padding: 2px 6px 10px 0 !important;
+  }
+
+  #projects .projects-static > .project-tile {
+    flex: 0 0 calc(100% - 6px) !important;
+    width: calc(100% - 6px) !important;
+    max-width: calc(100% - 6px) !important;
+    border-radius: 18px !important;
+    box-shadow: 5px 5px 0 #003E25 !important;
+    padding: 18px 16px !important;
+  }
+
+  #projects .p6-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+  }
+
+  #projects .p6-left {
+    display: contents !important;
+  }
+
+  #projects .p6-top {
+    display: contents !important;
+  }
+
+  #projects .p6-kicker-row {
+    order: 1 !important;
+    gap: 8px !important;
+  }
+
+  #projects .p6-num {
+    font-size: 24px !important;
+  }
+
+  #projects .p6-stamp {
+    font-size: 9px !important;
+    padding: 2.5px 7px !important;
+    border-width: 1.5px !important;
+  }
+
+  #projects .p6-title {
+    order: 1 !important;
+    font-size: clamp(20px, 5.6vw, 24px) !important;
+    margin-top: 0 !important;
+  }
+
+  #projects .p6-right {
+    display: contents !important;
+  }
+
+  #projects .p6-kpis {
+    order: 3 !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  #projects .p6-kpi {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 10px 9px !important;
+    border-radius: 12px !important;
+  }
+
+  #projects .p6-kpi strong {
+    font-size: clamp(16px, 4.5vw, 19px) !important;
+  }
+
+  #projects .p6-kpi span {
+    font-size: 10.5px !important;
+    text-align: left !important;
+  }
+
+  #projects .p6-bullets {
+    order: 4 !important;
+    gap: 7px !important;
+  }
+
+  #projects .p6-bullets li {
+    padding-left: 16px !important;
+    font-size: 13px !important;
+    line-height: 1.46 !important;
+  }
+
+  #projects .p6-bullets li::before {
+    top: 6px !important;
+    width: 6px !important;
+    height: 6px !important;
+  }
+
+  #projects .p6-tools {
+    order: 5 !important;
+    gap: 6px !important;
+  }
+
+  #projects .p6-tool {
+    font-size: 11px !important;
+    padding: 6px 10px !important;
+  }
+
+  #projects .p6-cta.project-link {
+    order: 6 !important;
+    min-height: 44px !important;
+    font-size: 13.5px !important;
+    box-shadow: 3.5px 3.5px 0 #003E25 !important;
+  }
+}
