@@ -51,7 +51,7 @@
   border: 2.4px solid #003E25;
   border-right: 0;
   border-radius: 24px 0 0 24px;
-  box-shadow: 7px 7px 0 #003E25;
+  box-shadow: 7px 7px 0 #003E25, 14px 7px 0 #003E25;
   padding: 20px 18px 16px;
   display: flex;
   flex-direction: column;
@@ -62,10 +62,12 @@
   transition: none;
 }
 
-#about .about-polaroid:hover,
-#about .about-polaroid:active {
-  transform: none;
-  box-shadow: 7px 7px 0 #003E25;
+@media screen and (min-width: 768px) {
+  #about .about-polaroid:hover,
+  #about .about-polaroid:active {
+    transform: none;
+    box-shadow: 7px 7px 0 #003E25, 14px 7px 0 #003E25;
+  }
 }
 
 #about .about-photo-frame {
@@ -1202,14 +1204,17 @@
     margin: 0 auto;
     padding: 9px 9px 13px;
     background: #F4EBD7;
-    border: 2px solid #003E25;
-    border-radius: 15px;
-    box-shadow: 5px 5px 0 #003E25;
+    background-clip: padding-box;
+    border: 2.4px solid #003E25;
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 #003E25;
     transform: none;
   }
 
+  #about .about-polaroid:hover,
   #about .about-polaroid:active {
-    box-shadow: 5px 5px 0 #FD6325;
+    transform: none;
+    box-shadow: 6px 6px 0 #003E25;
   }
 
   #about .about-profile-open {
