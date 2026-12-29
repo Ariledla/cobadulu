@@ -280,17 +280,31 @@
   }
 }
 
+/* Hidden on Desktop & Tablet; shown strictly at the base of the Mobile footer */
+#footer-root .site-footer .footer-mobile-ribbons {
+  display: none !important;
+}
+
 /* ============================================================================
    MOBILE (< 768px) & SHORT PHONE LANDSCAPE
-   100% full-width #003E25 sheet with larger 36px top corners and flat bottom
-   (0px bottom radius) resting over a low, subtle #002617 deeper-green base
-   strip that grounds the very bottom edge cleanly during Chrome toolbar toggle.
+   100% full-width #003E25 sheet (36px top corners, flat bottom) finished with
+   two stacked continuous orange-star ribbons separated by crisp 2px orange
+   lines all the way to the very bottom edge (mathematically zero loop seam).
    ============================================================================ */
+@keyframes footerStarTileScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-24px, 0, 0);
+  }
+}
+
 @media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
   #footer-root {
-    background: linear-gradient(to bottom, #E2D7B9 0, #E2D7B9 44px, #002617 44px, #002617 100%) !important;
-    box-shadow: 0 500px 0 #002617 !important;
-    padding: 0 0 calc(16px + min(env(safe-area-inset-bottom, 0px), 10px)) !important;
+    background: linear-gradient(to bottom, #E2D7B9 0, #E2D7B9 44px, #003E25 44px, #003E25 100%) !important;
+    box-shadow: 0 500px 0 #003E25 !important;
+    padding: 0 !important;
     margin: 0 !important;
   }
 
@@ -300,7 +314,7 @@
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 32px 20px 56px !important;
+    padding: 32px 0 0 !important;
     background: #003E25 !important;
     border-radius: 36px 36px 0 0 !important;
     overflow: hidden !important;
@@ -319,9 +333,51 @@
     align-items: center !important;
     justify-content: center !important;
     gap: 18px !important;
-    width: 100% !important;
+    width: calc(100% - 40px) !important;
     max-width: 440px !important;
-    margin: 0 auto !important;
+    margin: 0 auto 26px !important;
+  }
+
+  #footer-root .site-footer .footer-mobile-ribbons {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 min(env(safe-area-inset-bottom, 0px), 10px) !important;
+    background: #003E25 !important;
+    border-top: 2px solid #FD6325 !important;
+    overflow: hidden !important;
+  }
+
+  #footer-root .site-footer .footer-star-band {
+    position: relative !important;
+    width: 100% !important;
+    height: 30px !important;
+    overflow: hidden !important;
+    background: #003E25 !important;
+    border-bottom: 2px solid #FD6325 !important;
+  }
+
+  #footer-root .site-footer .footer-star-track {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: calc(100% + 24px) !important;
+    height: 100% !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='30' viewBox='0 0 24 30'%3E%3Cpath fill='%23FD6325' d='M12 6.5C12.7 11.4 14.6 13.3 19.5 15C14.6 16.7 12.7 18.6 12 23.5C11.3 18.6 9.4 16.7 4.5 15C9.4 13.3 11.3 11.4 12 6.5Z'/%3E%3C/svg%3E") !important;
+    background-repeat: repeat-x !important;
+    background-position: 0 center !important;
+    background-size: 24px 30px !important;
+    animation: footerStarTileScroll 0.85s linear infinite !important;
+    will-change: transform !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #footer-root .site-footer .footer-star-track {
+      animation: none !important;
+    }
   }
 
   #footer-root .site-footer .footer-identity {

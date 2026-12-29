@@ -1,6 +1,7 @@
 #home .ticker-track,
 #contact .contact-end-track {
   display: flex;
+  align-items: center;
   width: max-content;
   min-width: max-content;
   gap: 0;
@@ -19,3 +20,97 @@
 #home .ticker-item { flex: 0 0 auto; white-space: nowrap; }
 #home .hero-main::before { font-weight: 900; -webkit-text-stroke: .25px currentColor; }
 #home .hero-main::after { border-right-width: 3.5px; border-bottom-width: 3.5px; }
+
+/* ============================================================================
+   EXACT HEIGHT & TYPOGRAPHY PARITY: CONTACT MARQUEE === HOME TICKER
+   Matches #home .ticker height, border, padding, and font scale to 0.0px
+   across Desktop, Tablet, Mobile Portrait (all sizes), and Phone Landscape.
+   ============================================================================ */
+#contact .contact-end-marquee {
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background: var(--green) !important;
+  border-top: var(--border, 2px) solid var(--orange) !important;
+  border-bottom: var(--border, 2px) solid var(--orange) !important;
+}
+
+#contact .contact-end-track {
+  padding: 22px 0 !important;
+}
+
+#contact .contact-end-sequence {
+  gap: 32px !important;
+  padding-right: 32px !important;
+  color: var(--cream) !important;
+  font: 900 17px / 1 Impact, "Arial Black", sans-serif !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+}
+
+#contact .contact-end-sequence b {
+  font-size: 17px !important;
+  line-height: 1 !important;
+  color: var(--orange) !important;
+}
+
+@media screen and (width < 768px),
+       screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #contact .contact-end-marquee {
+    border-top: 2px solid var(--orange) !important;
+    border-bottom: 2px solid var(--orange) !important;
+  }
+
+  #contact .contact-end-track {
+    padding: 14px 0 !important;
+  }
+
+  #contact .contact-end-sequence {
+    gap: 22px !important;
+    padding-right: 22px !important;
+    font: 900 11.5px / 1 Impact, "Arial Black", sans-serif !important;
+    letter-spacing: 1.3px !important;
+  }
+
+  #contact .contact-end-sequence b {
+    font-size: 15px !important;
+    line-height: 1 !important;
+  }
+
+  @media screen and (max-width: 359px) and (orientation: portrait) {
+    #contact .contact-end-track {
+      padding: 12px 0 !important;
+    }
+
+    #contact .contact-end-sequence {
+      font-size: 10px !important;
+      letter-spacing: 1px !important;
+    }
+  }
+
+  @media screen and (min-width: 480px) and (orientation: portrait) {
+    #contact .contact-end-track {
+      padding: 17px 0 !important;
+    }
+
+    #contact .contact-end-sequence {
+      font-size: 14px !important;
+    }
+  }
+
+  @media screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+    #contact .contact-end-track {
+      padding: 12px 0 !important;
+    }
+
+    #contact .contact-end-sequence {
+      font-size: 11px !important;
+      letter-spacing: 1px !important;
+    }
+
+    #contact .contact-end-sequence b {
+      font-size: 13px !important;
+      line-height: 1 !important;
+    }
+  }
+}
