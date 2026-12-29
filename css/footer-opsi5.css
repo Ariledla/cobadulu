@@ -1,0 +1,392 @@
+/* ============================================================================
+   FOOTER — OPSI 5: CURVED EDITORIAL SHEET
+   Rounded dark-green sheet (#003E25) rising cleanly out of the cream canvas
+   (#E2D7B9) with Bricolage Grotesque + Manrope typography, soft emerald quote
+   pill, and side-by-side cream live status chips (#visitorCount + #footerTime).
+   - Desktop/Tablet: aligned to --section-content-width with top 28px curves
+     and clean clearance from the floating Back Home pill.
+   - Mobile: 100% full width with top 24px curves and solid #003E25 all the
+     way to the bottom edge (zero cream gap below).
+   ============================================================================ */
+
+#footer-root {
+  background: #E2D7B9 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+#footer-root .site-footer {
+  width: var(--section-content-width, min(1380px, calc(100% - 80px))) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: clamp(24px, 2.5vh, 30px) clamp(32px, 3vw, 46px) !important;
+  background: #003E25 !important;
+  color: #F4EBD7 !important;
+  border: 0 !important;
+  border-radius: 28px 28px 0 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+#footer-root .site-footer .footer-card {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: clamp(22px, 2.6vw, 40px) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* LEFT: BRAND IDENTITY */
+#footer-root .site-footer .footer-identity {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+}
+
+#footer-root .site-footer .footer-name {
+  margin: 0 !important;
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif !important;
+  font-size: clamp(21px, 1.75vw, 27px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.025em !important;
+  text-transform: uppercase !important;
+  color: #F4EBD7 !important;
+  white-space: nowrap !important;
+}
+
+#footer-root .site-footer .footer-rights {
+  margin: 0 !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: clamp(10.5px, 0.78vw, 11.5px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: none !important;
+  color: rgba(244, 235, 215, 0.66) !important;
+  white-space: nowrap !important;
+}
+
+/* CENTER: Q8 OPEN QUOTE + SOFT AUTHOR PILL (ZERO BOX CLUTTER) */
+#footer-root .site-footer .footer-quote {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  text-align: center !important;
+  min-width: 0 !important;
+  max-width: 580px !important;
+  justify-self: center !important;
+  width: 100% !important;
+}
+
+#footer-root .site-footer .footer-quote::before,
+#footer-root .site-footer .footer-quote::after {
+  content: none !important;
+  display: none !important;
+}
+
+#footer-root .site-footer .footer-quote p {
+  margin: 0 !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-style: normal !important;
+  font-size: clamp(13px, 0.98vw, 14.5px) !important;
+  font-weight: 700 !important;
+  line-height: 1.42 !important;
+  letter-spacing: -0.005em !important;
+  color: #F4EBD7 !important;
+  text-align: center !important;
+  white-space: normal !important;
+}
+
+#footer-root .site-footer .footer-quote cite {
+  display: inline-block !important;
+  margin: 7px 0 0 !important;
+  padding: 3px 11px !important;
+  border-radius: 999px !important;
+  background: rgba(244, 235, 215, 0.12) !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-style: normal !important;
+  font-size: clamp(9.5px, 0.72vw, 10.5px) !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #F4EBD7 !important;
+  text-align: center !important;
+}
+
+/* RIGHT: SIDE-BY-SIDE CREAM LIVE STATUS CHIPS */
+#footer-root .site-footer .footer-status {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+#footer-root .site-footer .footer-stat {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 36px !important;
+  padding: 8px 15px !important;
+  background: #F4EBD7 !important;
+  color: #003E25 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+}
+
+#footer-root .site-footer .footer-stat-icon {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 15px !important;
+  height: 15px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #003E25 !important;
+  flex-shrink: 0 !important;
+}
+
+#footer-root .site-footer .footer-eye svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block !important;
+}
+
+/* Crisp perfect-circle live indicator dot alternating continuously green <-> orange
+   (crisp holds on pure #003E25 and #FD6325 with quick smooth transitions so it never lingers in brown) */
+@keyframes footerLiveDotCycle {
+  0%, 38%, 100% {
+    background-color: #003E25;
+  }
+  48%, 86% {
+    background-color: #FD6325;
+  }
+}
+
+#footer-root .site-footer .footer-clock-icon {
+  flex: 0 0 8px !important;
+  width: 8px !important;
+  min-width: 8px !important;
+  max-width: 8px !important;
+  height: 8px !important;
+  min-height: 8px !important;
+  max-height: 8px !important;
+  border-radius: 50% !important;
+  background-color: #003E25;
+  animation: footerLiveDotCycle 2.4s ease-in-out infinite !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+  color: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #footer-root .site-footer .footer-clock-icon {
+    animation: none !important;
+    background-color: #FD6325;
+  }
+}
+
+#footer-root .site-footer .footer-stat-value {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+}
+
+#footer-root .site-footer #visitorCount,
+#footer-root .site-footer #visitorLabel,
+#footer-root .site-footer #footerTime {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: clamp(11.5px, 0.84vw, 12.5px) !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.01em !important;
+  color: #003E25 !important;
+  white-space: nowrap !important;
+}
+
+/* Clear floating Back Home button cleanly on narrower laptop widths (1000px-1380px) */
+@media screen and (min-width: 1000px) and (max-width: 1420px) {
+  #footer-root .site-footer {
+    padding: 24px 104px 24px 32px !important;
+  }
+}
+
+/* ============================================================================
+   TABLET PORTRAIT / SQUARE (768px - 999px)
+   Balanced 2-row curved sheet: Top = Brand + Status chips, Bottom = Quote
+   symmetrically centered horizontally & vertically at every tablet width.
+   ============================================================================ */
+@media screen and (768px <= width < 1000px) and (height > 500px), screen and (932px < width < 1000px) {
+  #footer-root .site-footer {
+    width: var(--section-content-width, calc(100% - 48px)) !important;
+    padding: 26px 28px 34px !important;
+    border-radius: 26px 26px 0 0 !important;
+  }
+
+  #footer-root .site-footer .footer-card {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    row-gap: 32px !important;
+    column-gap: 20px !important;
+    align-items: center !important;
+  }
+
+  #footer-root .site-footer .footer-identity {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  #footer-root .site-footer .footer-status {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  #footer-root .site-footer .footer-quote {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    max-width: min(560px, calc(100% - 140px)) !important;
+    justify-self: center !important;
+    align-self: center !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+}
+
+/* ============================================================================
+   MOBILE (< 768px) & SHORT PHONE LANDSCAPE
+   100% full-width curved sheet (#003E25) with deeper dark-green bottom dock
+   (#002617) grounded all the way to the very bottom edge (zero cream gap).
+   ============================================================================ */
+@media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #footer-root {
+    background: linear-gradient(to bottom, #E2D7B9 0, #E2D7B9 36px, #002617 36px, #002617 100%) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #footer-root .site-footer {
+    position: relative !important;
+    isolation: isolate !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 28px 20px calc(86px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #003E25 !important;
+    border-radius: 26px 26px 0 0 !important;
+    overflow: hidden !important;
+  }
+
+  #footer-root .site-footer::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+    background: #002617 !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #footer-root .site-footer .footer-card {
+    position: relative !important;
+    z-index: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: 0 auto !important;
+  }
+
+  #footer-root .site-footer .footer-identity {
+    align-items: center !important;
+    text-align: center !important;
+    gap: 4px !important;
+  }
+
+  #footer-root .site-footer .footer-name {
+    font-size: 23px !important;
+    text-align: center !important;
+  }
+
+  #footer-root .site-footer .footer-rights {
+    font-size: 11px !important;
+    text-align: center !important;
+  }
+
+  #footer-root .site-footer .footer-quote {
+    width: 100% !important;
+    max-width: 340px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    text-align: center !important;
+  }
+
+  #footer-root .site-footer .footer-quote p {
+    font-size: 13px !important;
+    line-height: 1.48 !important;
+    text-align: center !important;
+  }
+
+  #footer-root .site-footer .footer-quote cite {
+    font-size: 9.5px !important;
+    margin-top: 7px !important;
+    padding: 3px 10px !important;
+    text-align: center !important;
+  }
+
+  #footer-root .site-footer .footer-status {
+    width: 100% !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  #footer-root .site-footer .footer-stat {
+    min-height: 36px !important;
+    padding: 8px 15px !important;
+  }
+
+  #footer-root .site-footer #visitorCount,
+  #footer-root .site-footer #visitorLabel,
+  #footer-root .site-footer #footerTime {
+    font-size: 11.5px !important;
+  }
+}
