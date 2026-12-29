@@ -113,6 +113,7 @@
     border-radius: 13px !important;
     background: transparent !important;
     --sh-size: 4px;
+    --sh-r: 13px;
     box-shadow: none !important;
     animation: contactStickerFloat 4.2s ease-in-out infinite;
     animation-delay: var(--anim-delay, 0s);

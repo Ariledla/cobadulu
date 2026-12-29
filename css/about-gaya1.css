@@ -221,11 +221,11 @@
 @keyframes aboutShadowPulse {
   0%, 100% {
     opacity: 1;
-    transform: translate3d(4px, 4px, 0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
     opacity: 0;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(-4px, -4px, 0);
   }
 }
 
@@ -260,8 +260,11 @@
 #about .about-sticker::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  top: 4px;
+  left: 4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 14px 14px 18px 14px;
   background: #003E25;
   z-index: 0;
   pointer-events: none;
@@ -368,7 +371,7 @@
   #about .about-sticker::before {
     animation: none !important;
     opacity: 1;
-    transform: translate3d(4px, 4px, 0);
+    transform: translate3d(0, 0, 0);
   }
 }
 

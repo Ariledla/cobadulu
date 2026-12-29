@@ -480,6 +480,7 @@
     border: 0 !important;
     border-radius: 16px !important;
     --sh-size: 5px;
+    --sh-r: 16px;
     box-shadow: none !important;
     animation: contactStickerFloat 4.2s ease-in-out infinite;
     animation-delay: var(--anim-delay, 0s);
@@ -621,19 +622,6 @@
     border: 2.4px solid #003E25 !important;
     border-radius: 18px !important;
     box-shadow: 7px 7px 0 #003E25 !important;
-    background-clip: padding-box !important;
-    overflow: visible !important;
-  }
-
-  #contact .contact-right {
-    padding: 2px 6px 6px 0 !important;
-    overflow: visible !important;
-  }
-
-  #contact .contact-panel {
-    border: 2.4px solid #003E25 !important;
-    border-radius: 18px !important;
-    box-shadow: 5px 5px 0 #003E25 !important;
     background-clip: padding-box !important;
     overflow: visible !important;
   }
@@ -948,6 +936,7 @@
     border: 0 !important;
     border-radius: 14px !important;
     --sh-size: 4px;
+    --sh-r: 14px;
     box-shadow: none !important;
     animation: contactStickerFloat 4.2s ease-in-out infinite;
     animation-delay: var(--anim-delay, 0s);
@@ -1429,11 +1418,11 @@
 @keyframes contactShadowPulse {
   0%, 100% {
     opacity: 1;
-    transform: translate3d(var(--sh-size, 5px), var(--sh-size, 5px), 0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
     opacity: 0;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(calc(-1 * var(--sh-size, 5px)), calc(-1 * var(--sh-size, 5px)), 0);
   }
 }
 
@@ -1445,12 +1434,15 @@
   content: "" !important;
   display: block !important;
   position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  inset: 0 !important;
-  border-radius: inherit !important;
+  top: var(--sh-size, 5px) !important;
+  right: calc(-1 * var(--sh-size, 5px)) !important;
+  bottom: calc(-1 * var(--sh-size, 5px)) !important;
+  left: var(--sh-size, 5px) !important;
+  border-radius:
+    var(--sh-r, 16px)
+    var(--sh-r, 16px)
+    calc(var(--sh-r, 16px) + var(--sh-size, 5px))
+    var(--sh-r, 16px) !important;
   background: #003E25 !important;
   z-index: 0 !important;
   pointer-events: none !important;
@@ -1519,7 +1511,7 @@
   #contact .contact-list .contact-item::before {
     animation: none !important;
     opacity: 1 !important;
-    transform: translate3d(var(--sh-size, 5px), var(--sh-size, 5px), 0) !important;
+    transform: translate3d(0, 0, 0) !important;
   }
 }
 

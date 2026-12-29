@@ -1,0 +1,311 @@
+/* ============================================================================
+   CONCENTRIC RETRO OFFSET SHADOWS (EXACT EQUAL THICKNESS ON RIGHT, BOTTOM & CORNER)
+   Standard `box-shadow: d d 0 #003E25` bulges to d * sqrt(2) (1.414x thicker)
+   at rounded bottom-right corners. Drawing the shadow on `::before` (z-index:-2)
+   with outer bottom-right radius (R + d) centered on the card corner arc, and
+   the face/border on `::after` (z-index:-1) inside `isolation: isolate`, keeps
+   exact thickness `d` at EVERY angle (0deg right, 45deg corner, 90deg bottom)
+   without altering box layout, text wrapping, or inline text nodes.
+   ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+   1. SHARED ENGINE (explicit reset prevents custom property inheritance leaks
+      into nested buttons like View Detail / Preview / View Case Study!)
+   ---------------------------------------------------------------------------- */
+#home .hero-mobile-stamp,
+#about .about-folder-body,
+#about .about-action-btn,
+#about .about-detail-btn,
+#about .about-cert-btn,
+#projects .projects-static > .project-tile,
+#projects .p6-cta.project-link,
+#contact .contact-panel {
+  isolation: isolate !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  --sh-rtl: var(--sh-r);
+  --sh-rtr: var(--sh-r);
+  --sh-rbr: var(--sh-r);
+  --sh-rbl: var(--sh-r);
+  --sh-l: calc(var(--sh-d) - var(--sh-b));
+  --sh-b: 2px;
+  --sh-face-b: 2.4px;
+  --sh-border: #003E25;
+  --sh-color: #003E25;
+}
+
+#home .hero-mobile-stamp::before,
+#about .about-folder-body::before,
+#about .about-action-btn::before,
+#about .about-detail-btn::before,
+#about .about-cert-btn::before,
+#projects .projects-static > .project-tile::before,
+#projects .p6-cta.project-link::before,
+#contact .contact-panel::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: calc(var(--sh-d) - var(--sh-b)) !important;
+  right: calc(-1 * (var(--sh-b) + var(--sh-d))) !important;
+  bottom: calc(-1 * (var(--sh-b) + var(--sh-d))) !important;
+  left: var(--sh-l) !important;
+  border: 0 !important;
+  border-radius:
+    var(--sh-rtl)
+    var(--sh-rtr)
+    calc(var(--sh-rbr) + var(--sh-d))
+    var(--sh-rbl) !important;
+  background: var(--sh-color) !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+  transition: opacity 150ms ease, background-color 180ms ease !important;
+}
+
+#home .hero-mobile-stamp::after,
+#about .about-folder-body::after,
+#about .about-action-btn::after,
+#about .about-detail-btn::after,
+#about .about-cert-btn::after,
+#projects .projects-static > .project-tile::after,
+#projects .p6-cta.project-link::after,
+#contact .contact-panel::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: calc(-1 * var(--sh-b)) !important;
+  right: calc(-1 * var(--sh-b)) !important;
+  bottom: calc(-1 * var(--sh-b)) !important;
+  left: calc(-1 * var(--sh-b)) !important;
+  box-sizing: border-box !important;
+  border: var(--sh-face-b) solid var(--sh-border) !important;
+  border-radius:
+    var(--sh-rtl)
+    var(--sh-rtr)
+    var(--sh-rbr)
+    var(--sh-rbl) !important;
+  background: var(--sh-bg) !important;
+  background-clip: padding-box !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+
+/* ----------------------------------------------------------------------------
+   2. ABOUT FOLDER BODY (Desktop/Tablet merged right card | Mobile 4-rounded)
+      Asymmetric radii applied DIRECTLY on folder pseudo-elements so child
+      buttons never inherit square left corners!
+   ---------------------------------------------------------------------------- */
+#about .about-folder-body {
+  --sh-d: 7px;
+  --sh-b: 2px;
+  --sh-face-b: 2.4px;
+  --sh-r: 24px;
+  --sh-bg: #F4EBD7;
+}
+
+@media screen and (min-width: 768px) and (height > 500px), screen and (width > 932px) {
+  #about .about-folder-body::before {
+    left: calc(-1 * var(--sh-b)) !important;
+    border-radius: 0 24px 31px 0 !important;
+  }
+
+  #about .about-folder-body::after {
+    border-radius: 0 24px 24px 0 !important;
+  }
+}
+
+@media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #about .about-folder-body {
+    --sh-d: 5px;
+    --sh-r: 18px;
+  }
+
+  /* MOBILE POLAROID PHOTO (separate card on mobile; desktop left half has no BR corner) */
+  #about .about-polaroid {
+    position: relative !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    --sh-d: 6px;
+    --sh-b: 2px;
+    --sh-face-b: 2.4px;
+    --sh-r: 16px;
+    --sh-bg: #F4EBD7;
+    --sh-border: #003E25;
+    --sh-color: #003E25;
+  }
+
+  #about .about-polaroid::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: calc(var(--sh-d) - var(--sh-b)) !important;
+    right: calc(-1 * (var(--sh-b) + var(--sh-d))) !important;
+    bottom: calc(-1 * (var(--sh-b) + var(--sh-d))) !important;
+    left: calc(var(--sh-d) - var(--sh-b)) !important;
+    border-radius: 16px 16px 22px 16px !important;
+    background: var(--sh-color) !important;
+    z-index: -2 !important;
+    pointer-events: none !important;
+  }
+
+  #about .about-polaroid::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    inset: calc(-1 * var(--sh-b)) !important;
+    box-sizing: border-box !important;
+    border: var(--sh-face-b) solid var(--sh-border) !important;
+    border-radius: 16px !important;
+    background: var(--sh-bg) !important;
+    background-clip: padding-box !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   3. ABOUT ACTION BUTTONS (View Detail & Preview)
+   ---------------------------------------------------------------------------- */
+#about .about-action-btn,
+#about .about-detail-btn,
+#about .about-cert-btn {
+  position: relative !important;
+  --sh-d: 2.5px;
+  --sh-b: 1.6px;
+  --sh-face-b: 1.6px;
+  --sh-r: 10px;
+  --sh-bg: #FBF5E8;
+  --sh-border: #003E25;
+  --sh-color: #003E25;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #about .about-action-btn:hover,
+  #about .about-detail-btn:hover,
+  #about .about-cert-btn:hover {
+    --sh-bg: #003E25;
+  }
+
+  #about .about-action-btn:hover::before,
+  #about .about-detail-btn:hover::before,
+  #about .about-cert-btn:hover::before {
+    opacity: 0 !important;
+  }
+}
+
+#about .about-action-btn:active,
+#about .about-detail-btn:active,
+#about .about-cert-btn:active {
+  --sh-bg: #003E25;
+}
+
+#about .about-action-btn:active::before,
+#about .about-detail-btn:active::before,
+#about .about-cert-btn:active::before {
+  opacity: 0 !important;
+}
+
+/* ----------------------------------------------------------------------------
+   4. PROJECTS CARDS (Active & Inactive peeking cards) + VIEW CASE STUDY CTA
+   ---------------------------------------------------------------------------- */
+#projects .projects-static > .project-tile {
+  position: relative !important;
+  --sh-d: 6px;
+  --sh-b: 2px;
+  --sh-face-b: 2.4px;
+  --sh-r: 22px;
+  --sh-bg: #F4EBD7;
+  --sh-border: #003E25;
+  --sh-color: #003E25;
+}
+
+#projects .projects-static > .project-tile:not(.pc-active) {
+  box-shadow: none !important;
+  --sh-d: 4px;
+  --sh-color: rgba(0, 62, 37, 0.25);
+}
+
+#projects .p6-cta.project-link {
+  position: relative !important;
+  --sh-d: 4px;
+  --sh-b: 2px;
+  --sh-face-b: 2px;
+  --sh-r: 13px;
+  --sh-bg: #FBF5E8;
+  --sh-border: #003E25;
+  --sh-color: #003E25;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #projects .project-tile.pc-active .p6-cta.project-link:hover {
+    --sh-bg: #003E25;
+  }
+
+  #projects .project-tile.pc-active .p6-cta.project-link:hover::before {
+    opacity: 0 !important;
+  }
+}
+
+#projects .p6-cta.project-link:active {
+  --sh-bg: #003E25;
+}
+
+#projects .p6-cta.project-link:active::before {
+  opacity: 0 !important;
+}
+
+@media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #projects .projects-static > .project-tile {
+    --sh-d: 5px;
+    --sh-r: 18px;
+  }
+
+  #projects .projects-static > .project-tile:not(.pc-active) {
+    --sh-d: 4px;
+  }
+
+  #projects .p6-cta.project-link {
+    --sh-d: 3.5px;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   5. CONTACT PANEL ("Leave a message")
+   ---------------------------------------------------------------------------- */
+#contact .contact-panel {
+  position: relative !important;
+  --sh-d: 7px;
+  --sh-b: 2px;
+  --sh-face-b: 2.4px;
+  --sh-r: 18px;
+  --sh-bg: #F5ECD8;
+  --sh-border: #003E25;
+  --sh-color: #003E25;
+}
+
+@media screen and (max-width: 999px) {
+  #contact .contact-panel {
+    --sh-d: 5px;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   6. MOBILE HERO STAMP ("DATA & BI ANALYST")
+   ---------------------------------------------------------------------------- */
+@media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
+  #home .hero-mobile-stamp {
+    position: relative !important;
+    --sh-d: 3px;
+    --sh-b: 2px;
+    --sh-face-b: 2px;
+    --sh-r: 8px;
+    --sh-bg: #F4EBD7;
+    --sh-border: #003E25;
+    --sh-color: #003E25;
+  }
+}
