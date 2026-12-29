@@ -45,14 +45,12 @@
 #about .about-polaroid {
   grid-column: 1;
   grid-row: 2;
-  margin: 0;
+  margin: 0 -2.6px 0 0;
   background: #EFE5CE;
-  background-clip: padding-box;
-  border: 2.4px solid #003E25;
-  border-right: 0;
+  border: 0;
   border-radius: 24px 0 0 24px;
-  box-shadow: 7px 7px 0 #003E25, 14px 7px 0 #003E25;
-  padding: 20px 18px 16px;
+  box-shadow: inset 0 0 0 2.6px #003E25, 7px 7px 0 #003E25, 14px 7px 0 #003E25;
+  padding: 22.6px 20.6px 18.6px 20.6px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -66,7 +64,7 @@
   #about .about-polaroid:hover,
   #about .about-polaroid:active {
     transform: none;
-    box-shadow: 7px 7px 0 #003E25, 14px 7px 0 #003E25;
+    box-shadow: inset 0 0 0 2.6px #003E25, 7px 7px 0 #003E25, 14px 7px 0 #003E25;
   }
 }
 
@@ -397,17 +395,16 @@
   font-size: clamp(13px, 0.96vw, 14.5px);
   font-weight: 800;
   line-height: 1.2;
-  padding: 10px 20px;
-  border: 2.5px solid #003E25;
-  border-bottom: none;
+  padding: 12.6px 22.6px 14px;
+  border: 0;
   border-radius: 14px 14px 0 0;
-  background: #D6CBAF;
-  background-clip: padding-box;
+  background: linear-gradient(#D6CBAF, #D6CBAF) 1px 1px / calc(100% - 2px) calc(100% - 2px) no-repeat;
+  box-shadow: inset 0 0 0 2.6px #003E25;
   color: #003E25;
   cursor: pointer;
   position: relative;
   z-index: 1;
-  margin-bottom: -1.2px;
+  margin-bottom: -4px;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background-color 160ms ease, color 160ms ease;
@@ -418,11 +415,11 @@
 }
 
 #about .about-folder-tab.is-active {
-  background: #F4EBD7;
+  background: linear-gradient(#F4EBD7, #F4EBD7) 1px 1px / calc(100% - 2px) calc(100% - 2px) no-repeat;
   color: #003E25;
-  padding-top: 12px;
-  padding-bottom: 10px;
-  margin-bottom: -1.2px;
+  padding-top: 14.6px;
+  padding-bottom: 12.4px;
+  margin-bottom: -2.4px;
   z-index: 3;
 }
 
@@ -430,10 +427,10 @@
 #about .about-folder-tab.is-active::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 7px;
+  left: 2.5px;
+  right: 2.5px;
+  bottom: -2px;
+  height: 6px;
   background: #F4EBD7;
   pointer-events: none;
 }
@@ -1266,16 +1263,16 @@
   }
 
   #about .about-folder-tab {
-    padding: 9px 16px;
+    padding: 11.6px 18.6px 13px;
     font-size: 13px;
     line-height: 1.2;
-    margin-bottom: -1.2px;
+    margin-bottom: -4px;
   }
 
   #about .about-folder-tab.is-active {
-    padding-top: 11px;
-    padding-bottom: 9px;
-    margin-bottom: -1.2px;
+    padding-top: 13.6px;
+    padding-bottom: 11.4px;
+    margin-bottom: -2.4px;
   }
 
   #about .about-folder-body {

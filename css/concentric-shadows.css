@@ -23,6 +23,7 @@
   isolation: isolate !important;
   overflow: visible !important;
   background: transparent !important;
+  border-width: var(--sh-b) !important;
   border-color: transparent !important;
   box-shadow: none !important;
   --sh-rtl: var(--sh-r);
@@ -31,7 +32,7 @@
   --sh-rbl: var(--sh-r);
   --sh-l: calc(var(--sh-d) - var(--sh-b));
   --sh-b: 2px;
-  --sh-face-b: 2.4px;
+  --sh-face-b: 2.6px;
   --sh-border: #003E25;
   --sh-color: #003E25;
 }
@@ -79,17 +80,19 @@
   bottom: calc(-1 * var(--sh-b)) !important;
   left: calc(-1 * var(--sh-b)) !important;
   box-sizing: border-box !important;
-  border: var(--sh-face-b) solid var(--sh-border) !important;
+  border: 0 !important;
+  padding: 1px !important;
   border-radius:
     var(--sh-rtl)
     var(--sh-rtr)
     var(--sh-rbr)
     var(--sh-rbl) !important;
   background: var(--sh-bg) !important;
-  background-clip: padding-box !important;
+  background-clip: content-box !important;
+  box-shadow: inset 0 0 0 var(--sh-face-b) var(--sh-border) !important;
   z-index: -1 !important;
   pointer-events: none !important;
-  transition: background-color 150ms ease, border-color 150ms ease !important;
+  transition: background-color 150ms ease, box-shadow 150ms ease !important;
 }
 
 /* ----------------------------------------------------------------------------
@@ -100,7 +103,7 @@
 #about .about-folder-body {
   --sh-d: 7px;
   --sh-b: 2px;
-  --sh-face-b: 2.4px;
+  --sh-face-b: 2.6px;
   --sh-r: 24px;
   --sh-bg: #F4EBD7;
 }
@@ -128,11 +131,12 @@
     isolation: isolate !important;
     overflow: visible !important;
     background: transparent !important;
+    border-width: var(--sh-b) !important;
     border-color: transparent !important;
     box-shadow: none !important;
     --sh-d: 6px;
     --sh-b: 2px;
-    --sh-face-b: 2.4px;
+    --sh-face-b: 2.6px;
     --sh-r: 16px;
     --sh-bg: #F4EBD7;
     --sh-border: #003E25;
@@ -159,10 +163,12 @@
     position: absolute !important;
     inset: calc(-1 * var(--sh-b)) !important;
     box-sizing: border-box !important;
-    border: var(--sh-face-b) solid var(--sh-border) !important;
+    border: 0 !important;
+    padding: 1px !important;
     border-radius: 16px !important;
     background: var(--sh-bg) !important;
-    background-clip: padding-box !important;
+    background-clip: content-box !important;
+    box-shadow: inset 0 0 0 var(--sh-face-b) var(--sh-border) !important;
     z-index: -1 !important;
     pointer-events: none !important;
   }
@@ -177,7 +183,7 @@
   position: relative !important;
   --sh-d: 2.5px;
   --sh-b: 1.6px;
-  --sh-face-b: 1.6px;
+  --sh-face-b: 1.8px;
   --sh-r: 10px;
   --sh-bg: #FBF5E8;
   --sh-border: #003E25;
@@ -217,7 +223,7 @@
   position: relative !important;
   --sh-d: 6px;
   --sh-b: 2px;
-  --sh-face-b: 2.4px;
+  --sh-face-b: 2.6px;
   --sh-r: 22px;
   --sh-bg: #F4EBD7;
   --sh-border: #003E25;
@@ -234,7 +240,7 @@
   position: relative !important;
   --sh-d: 4px;
   --sh-b: 2px;
-  --sh-face-b: 2px;
+  --sh-face-b: 2.2px;
   --sh-r: 13px;
   --sh-bg: #FBF5E8;
   --sh-border: #003E25;
@@ -281,7 +287,7 @@
   position: relative !important;
   --sh-d: 7px;
   --sh-b: 2px;
-  --sh-face-b: 2.4px;
+  --sh-face-b: 2.6px;
   --sh-r: 18px;
   --sh-bg: #F5ECD8;
   --sh-border: #003E25;
@@ -302,7 +308,7 @@
     position: relative !important;
     --sh-d: 3px;
     --sh-b: 2px;
-    --sh-face-b: 2px;
+    --sh-face-b: 2.2px;
     --sh-r: 8px;
     --sh-bg: #F4EBD7;
     --sh-border: #003E25;
