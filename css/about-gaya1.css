@@ -263,7 +263,7 @@
   display: flex;
   align-items: flex-end;
   gap: 6px;
-  padding-left: 18px;
+  padding-left: 26px;
 }
 
 #about .about-folder-tab {
@@ -305,7 +305,7 @@
   background: #F4EBD7;
   border: 2px solid #003E25;
   box-shadow: 7px 7px 0 #003E25;
-  border-radius: 0 24px 24px 24px;
+  border-radius: 24px;
   padding: var(--folder-pad);
   position: relative;
   z-index: 2;
@@ -1049,7 +1049,7 @@
   }
 
   #about .about-folder-tabs {
-    padding-left: 10px;
+    padding-left: 20px;
   }
 
   #about .about-folder-tab {
@@ -1062,7 +1062,7 @@
     --rail-pad: 18px;
     --rail-x: -15px;
     padding: 16px 12px;
-    border-radius: 0 18px 18px 18px;
+    border-radius: 18px;
     box-shadow: 5px 5px 0 #003E25;
   }
 
