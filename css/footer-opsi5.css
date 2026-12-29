@@ -24,7 +24,7 @@
   background: #003E25 !important;
   color: #F4EBD7 !important;
   border: 0 !important;
-  border-radius: 28px 28px 0 0 !important;
+  border-radius: 36px 36px 0 0 !important;
   box-shadow: none !important;
   box-sizing: border-box !important;
   overflow: visible !important;
@@ -247,7 +247,7 @@
   #footer-root .site-footer {
     width: var(--section-content-width, calc(100% - 48px)) !important;
     padding: 26px 28px 34px !important;
-    border-radius: 26px 26px 0 0 !important;
+    border-radius: 34px 34px 0 0 !important;
   }
 
   #footer-root .site-footer .footer-card {
@@ -282,16 +282,15 @@
 
 /* ============================================================================
    MOBILE (< 768px) & SHORT PHONE LANDSCAPE
-   Rounded #003E25 sheet (26px ALL 4 corners: curved top against #E2D7B9 cream
-   AND curved bottom against deeper #002617 base) so both Chrome toolbar open
-   and toolbar collapsed states show a crisp two-tone rounded footer with zero
-   cream peeking below.
+   100% full-width #003E25 sheet extending cleanly all the way to the very
+   bottom edge (zero darker strip underneath, zero bottom rounding) with larger
+   36px top rounded corners rising smoothly out of the #E2D7B9 cream canvas.
    ============================================================================ */
 @media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
   #footer-root {
-    background: linear-gradient(to bottom, #E2D7B9 0, #E2D7B9 36px, #002617 36px, #002617 100%) !important;
-    box-shadow: 0 500px 0 #002617 !important;
-    padding: 0 0 calc(60px + min(env(safe-area-inset-bottom, 0px), 10px)) !important;
+    background: linear-gradient(to bottom, #E2D7B9 0, #E2D7B9 44px, #003E25 44px, #003E25 100%) !important;
+    box-shadow: 0 500px 0 #003E25 !important;
+    padding: 0 !important;
     margin: 0 !important;
   }
 
@@ -301,9 +300,9 @@
     width: 100% !important;
     max-width: 100% !important;
     margin: 0 !important;
-    padding: 28px 20px 28px !important;
+    padding: 32px 20px calc(70px + min(env(safe-area-inset-bottom, 0px), 10px)) !important;
     background: #003E25 !important;
-    border-radius: 26px !important;
+    border-radius: 36px 36px 0 0 !important;
     overflow: hidden !important;
   }
 
