@@ -584,6 +584,7 @@
   .back-home:hover,
   .back-home:active {
     background: #003E25;
+    border-color: #FFFFFF;
     color: #FFFFFF;
   }
 
