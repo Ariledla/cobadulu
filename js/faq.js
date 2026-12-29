@@ -3,11 +3,52 @@
   function initFaq() {
     const root = document.getElementById('faq');
     if (!root || root.dataset.faqInitialized === 'true') return;
+    const list = root.querySelector('.faq-list');
     const items = [...root.querySelectorAll('.faq-item')];
     const desired = new WeakMap();
     const animations = new WeakMap();
     const answerAnimations = new WeakMap();
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function reserveListHeight() {
+      if (!list || !items.length) return;
+      const width = list.getBoundingClientRect().width;
+      if (width < 40) return;
+
+      const probeList = list.cloneNode(true);
+      probeList.removeAttribute('id');
+      probeList.style.cssText =
+        'position:fixed !important;visibility:hidden !important;pointer-events:none !important;' +
+        `left:-9999px !important;top:0 !important;width:${width}px !important;max-width:${width}px !important;` +
+        'min-height:0 !important;height:auto !important;';
+      const probeItems = [...probeList.querySelectorAll('.faq-item')];
+      probeItems.forEach(el => {
+        el.open = false;
+        el.style.removeProperty('height');
+        el.style.removeProperty('--faq-row-height');
+        const ans = el.querySelector('.faq-answer');
+        ans?.style.removeProperty('height');
+      });
+      root.querySelector('.faq-wrap')?.append(probeList);
+
+      let maxHeight = probeList.getBoundingClientRect().height;
+      for (const el of probeItems) {
+        el.open = true;
+        const summary = el.querySelector('summary');
+        const ans = el.querySelector('.faq-answer');
+        if (summary && ans) {
+          const sh = Math.ceil(summary.getBoundingClientRect().height);
+          el.style.setProperty('--faq-row-height', sh + 'px');
+          ans.style.height = Math.ceil(ans.getBoundingClientRect().height) + 'px';
+        }
+        maxHeight = Math.max(maxHeight, probeList.getBoundingClientRect().height);
+        el.open = false;
+        el.style.removeProperty('--faq-row-height');
+        ans?.style.removeProperty('height');
+      }
+      probeList.remove();
+      list.style.minHeight = Math.ceil(maxHeight + 2) + 'px';
+    }
 
     function equalizeRows(item) {
       item.style.removeProperty('--faq-row-height');
@@ -127,12 +168,18 @@
     });
     root.dataset.faqInitialized = 'true';
     let previousWidth = root.clientWidth;
+    reserveListHeight();
     new ResizeObserver(() => {
       if (root.clientWidth === previousWidth) return;
       previousWidth = root.clientWidth;
       items.forEach(equalizeRows);
+      reserveListHeight();
     }).observe(root);
-    document.fonts?.ready.then(() => items.forEach(equalizeRows));
+    document.fonts?.ready.then(() => {
+      items.forEach(equalizeRows);
+      reserveListHeight();
+    });
+    window.addEventListener('load', reserveListHeight, { once: true });
   }
   window.initFaq = initFaq;
 })();
