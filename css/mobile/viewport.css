@@ -146,7 +146,7 @@
   #faq.faq-slide {
     min-height: 0 !important;
     padding-top: 32px !important;
-    padding-bottom: 64px !important;
+    padding-bottom: 26px !important;
   }
 
   #contact {
@@ -156,7 +156,7 @@
 
   #contact .contact-end-marquee {
     margin-top: 0 !important;
-    margin-bottom: 64px !important;
+    margin-bottom: 26px !important;
   }
 
   #contact .contact-title {

@@ -284,7 +284,7 @@
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
-    padding: clamp(56px, 6.2vh, 88px) 0 clamp(62px, 6.8vh, 96px) !important;
+    padding: clamp(56px, 6.2vh, 88px) 0 clamp(24px, 2.8vh, 32px) !important;
   }
 
   #faq.faq-slide .faq-wrap {
@@ -362,7 +362,7 @@
 
   #contact .contact-end-marquee {
     transform: none !important;
-    margin: 0 0 clamp(32px, 4vh, 52px) 0 !important;
+    margin: 0 0 clamp(24px, 2.8vh, 32px) 0 !important;
   }
 
   #contact .contact-shell {
@@ -654,7 +654,7 @@
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
-    padding: 48px 0 56px !important;
+    padding: 48px 0 26px !important;
   }
 
   #faq.faq-slide .faq-wrap {
@@ -725,7 +725,7 @@
   /* CONTACT: tidy stacked top + side-by-side Compose & Comments on bottom */
   #contact .contact-end-marquee {
     transform: none !important;
-    margin: 0 0 32px 0 !important;
+    margin: 0 0 26px 0 !important;
   }
 
   #contact .contact-shell {
