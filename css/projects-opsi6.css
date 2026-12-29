@@ -46,6 +46,7 @@
 
 /* OPSI 6: 2-COLUMN DESKTOP / TABLET LAYOUT */
 #projects .p6-grid {
+  flex: 1 1 auto !important;
   display: grid !important;
   grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr) !important;
   gap: clamp(20px, 2.2vw, 34px) !important;
@@ -259,12 +260,24 @@
   #projects .project-tile.pc-active .p6-cta.project-link:hover {
     background: #003E25 !important;
     color: #F4EBD7 !important;
-    box-shadow: 4px 4px 0 #FD6325 !important;
+    border-color: #003E25 !important;
+    box-shadow: 0 0 0 #003E25 !important;
+  }
+
+  #projects .project-tile.pc-active .p6-cta.project-link:hover svg {
+    color: #F4EBD7 !important;
   }
 }
 
 #projects .p6-cta.project-link:active {
-  box-shadow: 3px 3px 0 #FD6325 !important;
+  background: #003E25 !important;
+  color: #F4EBD7 !important;
+  border-color: #003E25 !important;
+  box-shadow: 0 0 0 #003E25 !important;
+}
+
+#projects .p6-cta.project-link:active svg {
+  color: #F4EBD7 !important;
 }
 
 #projects .p6-cta.project-link:focus,
@@ -345,9 +358,11 @@
   }
 
   #projects .p6-grid {
+    flex: 1 1 auto !important;
     display: flex !important;
     flex-direction: column !important;
     gap: 14px !important;
+    height: 100% !important;
   }
 
   #projects .p6-left {
@@ -428,6 +443,8 @@
   #projects .p6-tools {
     order: 5 !important;
     gap: 6px !important;
+    margin-top: auto !important;
+    padding-top: 2px !important;
   }
 
   #projects .p6-tool {
@@ -440,5 +457,12 @@
     min-height: 44px !important;
     font-size: 13.5px !important;
     box-shadow: 3.5px 3.5px 0 #003E25 !important;
+  }
+
+  #projects .p6-cta.project-link:active {
+    background: #003E25 !important;
+    color: #F4EBD7 !important;
+    border-color: #003E25 !important;
+    box-shadow: 0 0 0 #003E25 !important;
   }
 }
