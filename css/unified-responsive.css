@@ -425,14 +425,26 @@
     background: #F4EBD7 !important;
     border: 2.2px solid #003E25 !important;
     border-radius: 16px !important;
-    box-shadow: 5px 5px 0 #003E25 !important;
+    --sh-size: 5px;
+    box-shadow: 5px 5px 0 #003E25;
+    animation: contactStickerFloat 4.2s ease-in-out infinite;
+    will-change: transform, box-shadow;
     transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease !important;
   }
 
-  #contact .contact-list .contact-item:hover {
-    background: #FBF5E8 !important;
-    transform: translate(-1px, -2px) !important;
-    box-shadow: 7px 7px 0 #FD6325 !important;
+  @media (hover: hover) and (pointer: fine) {
+    #contact .contact-list .contact-item:hover {
+      animation: none !important;
+      background: #FBF5E8 !important;
+      transform: translate3d(-2px, -3px, 0) rotate(0deg) !important;
+      box-shadow: 7px 7px 0 #FD6325 !important;
+    }
+  }
+
+  #contact .contact-list .contact-item:active {
+    animation: none !important;
+    transform: translate3d(2px, 2px, 0) rotate(0deg) !important;
+    box-shadow: 2px 2px 0 #FD6325 !important;
   }
 
   #contact .contact-list .contact-item-main {
@@ -769,7 +781,26 @@
     background: #F4EBD7 !important;
     border: 2px solid #003E25 !important;
     border-radius: 14px !important;
-    box-shadow: 4px 4px 0 #003E25 !important;
+    --sh-size: 4px;
+    box-shadow: 4px 4px 0 #003E25;
+    animation: contactStickerFloat 4.2s ease-in-out infinite;
+    will-change: transform, box-shadow;
+    transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #contact .contact-list .contact-item:hover {
+      animation: none !important;
+      background: #FBF5E8 !important;
+      transform: translate3d(-2px, -3px, 0) rotate(0deg) !important;
+      box-shadow: 6px 6px 0 #FD6325 !important;
+    }
+  }
+
+  #contact .contact-list .contact-item:active {
+    animation: none !important;
+    transform: translate3d(2px, 2px, 0) rotate(0deg) !important;
+    box-shadow: 2px 2px 0 #FD6325 !important;
   }
 
   #contact .contact-list .contact-item-main {
@@ -1132,7 +1163,55 @@
 }
 
 /* ============================================================================
-   3. UNIFIED SECTION DISPLAY FONT (ALL VIEWPORTS: DESKTOP, TABLET, MOBILE)
+   3. CONTACT STICKER CONTINUOUS FLOAT & BREATHING SHADOW (ALL VIEWPORTS)
+      Slow staggered wave motion with #003E25 retro shadow smoothly breathing
+      ON and OFF across Desktop, Monitor, Laptop, Tablet, and Mobile.
+   ============================================================================ */
+@keyframes contactStickerFloat {
+  0%, 100% {
+    transform: translate3d(-2px, -3px, 0) rotate(calc(var(--rot, 0deg) + var(--sway, 0.65deg)));
+    box-shadow: var(--sh-size, 5px) var(--sh-size, 5px) 0 rgba(0, 62, 37, 1);
+  }
+  50% {
+    transform: translate3d(2px, 2.5px, 0) rotate(calc(var(--rot, 0deg) - var(--sway, 0.65deg)));
+    box-shadow: 0px 0px 0 rgba(0, 62, 37, 0);
+  }
+}
+
+#contact .contact-list .contact-item:nth-child(1) {
+  --rot: -0.5deg;
+  --sway: 0.7deg;
+  animation-delay: 0s;
+}
+
+#contact .contact-list .contact-item:nth-child(2) {
+  --rot: 0.5deg;
+  --sway: -0.7deg;
+  animation-delay: -1.05s;
+}
+
+#contact .contact-list .contact-item:nth-child(3) {
+  --rot: 0.45deg;
+  --sway: 0.65deg;
+  animation-delay: -2.1s;
+}
+
+#contact .contact-list .contact-item:nth-child(4) {
+  --rot: -0.45deg;
+  --sway: -0.65deg;
+  animation-delay: -3.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contact .contact-list .contact-item {
+    animation: none !important;
+    transform: none !important;
+    box-shadow: var(--sh-size, 5px) var(--sh-size, 5px) 0 #003E25 !important;
+  }
+}
+
+/* ============================================================================
+   4. UNIFIED SECTION DISPLAY FONT (ALL VIEWPORTS: DESKTOP, TABLET, MOBILE)
       Replaces squashed Manrope / system Impact with Bricolage Grotesque 800
       for consistent retro-modern typography across iOS, Android, and Desktop.
    ============================================================================ */

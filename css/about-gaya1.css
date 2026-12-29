@@ -205,12 +205,24 @@
   margin-bottom: 4px;
 }
 
-/* 3. PLAYFUL TILTED TOOL STICKERS (Real PNG Logos + Hard Retro Shadow) */
+/* 3. PLAYFUL TILTED TOOL STICKERS (Real PNG Logos + Continuous Float & Breathing Shadow) */
+@keyframes aboutStickerFloat {
+  0%, 100% {
+    transform: translate3d(-2px, -3px, 0) rotate(calc(var(--rot, 0deg) + var(--sway, 0.8deg)));
+    box-shadow: 4px 4px 0 rgba(0, 62, 37, 1);
+  }
+  50% {
+    transform: translate3d(2px, 2.5px, 0) rotate(calc(var(--rot, 0deg) - var(--sway, 0.8deg)));
+    box-shadow: 0px 0px 0 rgba(0, 62, 37, 0);
+  }
+}
+
 #about .about-sticker-list {
   display: flex;
   flex-wrap: wrap;
   gap: clamp(12px, 1.1vw, 16px) clamp(12px, 1.2vw, 18px);
   align-items: center;
+  overflow: visible;
 }
 
 #about .about-sticker {
@@ -222,6 +234,10 @@
   box-shadow: 4px 4px 0 #003E25;
   padding: clamp(8px, 0.7vw, 11px) clamp(14px, 1.2vw, 20px);
   border-radius: 14px;
+  --rot: 0deg;
+  --sway: 0.8deg;
+  animation: aboutStickerFloat 4.2s ease-in-out infinite;
+  will-change: transform, box-shadow;
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
@@ -240,22 +256,33 @@
   white-space: nowrap;
 }
 
-#about .about-sticker.rot-a { transform: rotate(-1.8deg); }
-#about .about-sticker.rot-b { transform: rotate(1.4deg); }
-#about .about-sticker.rot-c { transform: rotate(-1.1deg); }
-#about .about-sticker.rot-d { transform: rotate(1.6deg); }
-#about .about-sticker.rot-e { transform: rotate(-1.5deg); }
-#about .about-sticker.rot-f { transform: rotate(1.1deg); }
+#about .about-sticker.rot-a { --rot: -1.8deg; --sway: 0.85deg; animation-delay: 0s; }
+#about .about-sticker.rot-b { --rot: 1.4deg; --sway: -0.85deg; animation-delay: -0.7s; }
+#about .about-sticker.rot-c { --rot: -1.1deg; --sway: 0.8deg; animation-delay: -1.4s; }
+#about .about-sticker.rot-d { --rot: 1.6deg; --sway: -0.8deg; animation-delay: -2.1s; }
+#about .about-sticker.rot-e { --rot: -1.5deg; --sway: 0.85deg; animation-delay: -2.8s; }
+#about .about-sticker.rot-f { --rot: 1.1deg; --sway: -0.85deg; animation-delay: -3.5s; }
 
 @media (hover: hover) and (pointer: fine) {
   #about .about-sticker:hover {
-    transform: translate(-1px, -2px) rotate(0deg);
+    animation: none;
+    transform: translate3d(-1px, -2px, 0) rotate(0deg);
     box-shadow: 6px 6px 0 #FD6325;
   }
 }
 
 #about .about-sticker:active {
-  box-shadow: 5px 5px 0 #FD6325;
+  animation: none;
+  transform: translate3d(1px, 1px, 0) rotate(0deg);
+  box-shadow: 4px 4px 0 #FD6325;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .about-sticker {
+    animation: none !important;
+    transform: rotate(var(--rot, 0deg));
+    box-shadow: 4px 4px 0 #003E25;
+  }
 }
 
 /* 4. PHYSICAL RETRO MANILA FOLDER (Tabs + Shadowed Body) */
