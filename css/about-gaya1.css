@@ -313,13 +313,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  #about .about-folder:hover .about-folder-body {
+  #about .about-folder:hover:not(:has(.about-journey-card:hover, .about-cert-row:hover)) .about-folder-body {
     box-shadow: 7px 7px 0 #FD6325;
   }
 }
 
-#about .about-folder:active .about-folder-body,
-#about .about-folder-body:active {
+#about .about-folder:active:not(:has(.about-journey-card:active, .about-cert-row:active)) .about-folder-body,
+#about .about-folder-body:active:not(:has(.about-journey-card:active, .about-cert-row:active)) {
   box-shadow: 7px 7px 0 #FD6325;
 }
 
@@ -1066,8 +1066,8 @@
     box-shadow: 5px 5px 0 #003E25;
   }
 
-  #about .about-folder:active .about-folder-body,
-  #about .about-folder-body:active {
+  #about .about-folder:active:not(:has(.about-journey-card:active, .about-cert-row:active)) .about-folder-body,
+  #about .about-folder-body:active:not(:has(.about-journey-card:active, .about-cert-row:active)) {
     box-shadow: 5px 5px 0 #FD6325;
   }
 
