@@ -703,9 +703,10 @@
    20. BACK HOME HOVER
    ========================================================= */
 
-.back-home:hover {
+.back-home:hover,
+.back-home:active {
   background:
-    var(--orange);
+    var(--green);
 
   color:
     #ffffff;
@@ -718,10 +719,10 @@
     10px
     22px
     rgba(
-      253,
-      99,
+      0,
+      62,
       37,
-      0.18
+      0.22
     );
 }
 
@@ -880,7 +881,8 @@
    24. HOME ICON HOVER
    ========================================================= */
 
-.back-home:hover .home-icon {
+.back-home:hover .home-icon,
+.back-home:active .home-icon {
   border-color:
     #ffffff;
 
@@ -889,13 +891,15 @@
 }
 
 
-.back-home:hover .home-icon::before {
+.back-home:hover .home-icon::before,
+.back-home:active .home-icon::before {
   background:
     #ffffff;
 }
 
 
-.back-home:hover .home-icon::after {
+.back-home:hover .home-icon::after,
+.back-home:active .home-icon::after {
   border-color:
     #ffffff;
 }

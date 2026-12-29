@@ -114,10 +114,74 @@
     }
   }
 
+  function syncAboutFolderLock() {
+    const folder = document.querySelector('#about .about-folder');
+    const body = folder?.querySelector('.about-folder-body');
+    const journeyPanel = folder?.querySelector('#about-panel-journey');
+    if (!folder || !body || !journeyPanel) return;
+
+    const wasHidden = journeyPanel.hidden;
+    const certPanel = folder.querySelector('#about-panel-certs');
+    const certWasHidden = certPanel ? certPanel.hidden : true;
+
+    body.style.removeProperty('--about-folder-lock-h');
+    folder.style.removeProperty('--about-row-lock-h');
+
+    if (wasHidden) {
+      journeyPanel.hidden = false;
+      if (certPanel) certPanel.hidden = true;
+    }
+
+    const journeyCard = journeyPanel.querySelector('.about-journey-card');
+    const rowH = journeyCard ? Math.ceil(journeyCard.getBoundingClientRect().height) : 0;
+    const folderH = Math.ceil(body.getBoundingClientRect().height);
+
+    if (wasHidden) {
+      journeyPanel.hidden = true;
+      if (certPanel) certPanel.hidden = certWasHidden;
+    }
+
+    if (folderH > 0) body.style.setProperty('--about-folder-lock-h', folderH + 'px');
+    if (rowH > 0) folder.style.setProperty('--about-row-lock-h', rowH + 'px');
+  }
+
+  let resizeRaf = 0;
+  function queueSyncFolderLock() {
+    cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(syncAboutFolderLock);
+  }
+
+  function initFolderSync() {
+    syncAboutFolderLock();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(queueSyncFolderLock).catch(() => {});
+    }
+    window.addEventListener('resize', queueSyncFolderLock, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(queueSyncFolderLock);
+      const about = document.getElementById('about');
+      if (about) ro.observe(about);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(initFolderSync, 150));
+  } else {
+    setTimeout(initFolderSync, 150);
+  }
+  const waitApp = new MutationObserver(() => {
+    if (document.querySelector('#about .about-journey-card')) {
+      waitApp.disconnect();
+      initFolderSync();
+    }
+  });
+  waitApp.observe(document.documentElement, { childList: true, subtree: true });
+
   document.addEventListener('click', event => {
     // 1. Interactive retro folder tabs in About section
     const tabTrigger = event.target.closest('[data-folder-tab]');
     if (tabTrigger) {
+      syncAboutFolderLock();
       const folder = tabTrigger.closest('.about-folder');
       const target = tabTrigger.dataset.folderTab;
       if (folder && target) {
@@ -158,8 +222,9 @@
       return;
     }
 
-    // 4. Certificate modal preview
-    const button = event.target.closest('[data-certificate-preview]');
+    // 4. Certificate modal preview (button OR anywhere on cert row)
+    const button = event.target.closest('[data-certificate-preview]') ||
+      event.target.closest('.about-cert-row')?.querySelector('[data-certificate-preview]');
     if (!button) return;
     const section = button.closest('.certificates-section');
     const dialog = section?.querySelector('.certificate-dialog');

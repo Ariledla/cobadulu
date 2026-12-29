@@ -316,9 +316,10 @@
   box-shadow: 7px 7px 0 #003E25;
   border-radius: 0 24px 24px 0;
   padding: 20px 20px;
+  min-height: var(--about-folder-lock-h, auto);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   position: relative;
   z-index: 2;
   transition: box-shadow 180ms ease;
@@ -435,13 +436,13 @@
   #about .about-journey-card:hover {
     background: #E7DEC6;
     border-color: #003E25;
-    box-shadow: 4px 4px 0 #FD6325;
+    box-shadow: 4px 4px 0 #003E25;
   }
 }
 
 #about .about-journey-card:active {
   background: #E6DABF;
-  box-shadow: 3px 3px 0 #FD6325;
+  box-shadow: 3px 3px 0 #003E25;
 }
 
 #about .about-journey-main {
@@ -569,7 +570,7 @@
   width: 13px;
   height: 13px;
   flex: 0 0 13px;
-  color: #FD6325;
+  color: currentColor;
   transition: transform 150ms ease, color 150ms ease;
 }
 
@@ -579,20 +580,28 @@
   #about .about-cert-btn:hover {
     background: #003E25;
     color: #F4EBD7;
-    box-shadow: 3px 3px 0 #FD6325;
+    box-shadow: 0 0 0 #003E25;
   }
 
   #about .about-action-btn:hover svg,
   #about .about-detail-btn:hover svg,
   #about .about-cert-btn:hover svg {
-    color: #FD6325;
+    color: currentColor;
   }
 }
 
 #about .about-action-btn:active,
 #about .about-detail-btn:active,
 #about .about-cert-btn:active {
-  box-shadow: 2.5px 2.5px 0 #FD6325;
+  background: #003E25;
+  color: #F4EBD7;
+  box-shadow: 0 0 0 #003E25;
+}
+
+#about .about-action-btn:active svg,
+#about .about-detail-btn:active svg,
+#about .about-cert-btn:active svg {
+  color: currentColor;
 }
 
 #about .about-stamp {
@@ -640,26 +649,28 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  min-height: var(--about-row-lock-h, auto);
   background: #EFE5CE;
   border: 2px solid #003E25;
   border-radius: 15px;
-  padding: 16px 18px;
+  padding: 12px 14px;
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   #about .about-cert-row:hover {
     background: #E7DEC6;
-    box-shadow: 4px 4px 0 #FD6325;
+    box-shadow: 4px 4px 0 #003E25;
   }
 }
 
 #about .about-cert-row:active {
   background: #E6DABF;
-  box-shadow: 3px 3px 0 #FD6325;
+  box-shadow: 3px 3px 0 #003E25;
 }
 
 /* FOCUSED JOURNEY DETAIL MODAL (DARKENED BACKDROP) */
@@ -906,17 +917,18 @@
 
 #about .about-cert-text h3 {
   margin: 0;
-  font-size: clamp(15.5px, 1.2vw, 18.5px);
+  font-size: clamp(14.5px, 1.04vw, 16px);
   font-weight: 800;
   color: #003E25;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 #about .about-cert-text p {
   margin: 3px 0 0;
-  font-size: clamp(12.5px, 0.92vw, 14px);
+  font-size: clamp(12px, 0.86vw, 13px);
   font-weight: 600;
   color: #35594B;
+  line-height: 1.35;
 }
 
 #about .about-cert-actions {
@@ -1124,11 +1136,14 @@
   #about .about-folder-body {
     grid-column: auto;
     grid-row: auto;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     --folder-pad: 12px;
     --rail-pad: 18px;
     --rail-x: -15px;
     padding: 16px 12px;
+    min-height: var(--about-folder-lock-h, auto);
     border: 2px solid #003E25;
     border-radius: 18px;
     box-shadow: 5px 5px 0 #003E25;
@@ -1138,11 +1153,6 @@
   #about .about-folder:active .about-folder-body,
   #about .about-folder-body:active {
     box-shadow: 5px 5px 0 #003E25;
-  }
-
-  #about .about-folder:active:not(:has(.about-journey-card:active, .about-cert-row:active)) .about-folder-body,
-  #about .about-folder-body:active:not(:has(.about-journey-card:active, .about-cert-row:active)) {
-    box-shadow: 5px 5px 0 #FD6325;
   }
 
   #about .about-journey-list {
@@ -1197,7 +1207,7 @@
 
   #about .about-journey-card:active {
     background: #E6DABF;
-    box-shadow: 3px 3px 0 #FD6325;
+    box-shadow: 3px 3px 0 #003E25;
   }
 
   #about .about-journey-main,
@@ -1283,6 +1293,10 @@
     transition: none;
   }
 
+  #about .about-cert-list {
+    gap: 11px;
+  }
+
   /* Matching M4 compact layout for Certificates on Mobile (0 inner line, clear #003E25 border) */
   #about .about-cert-row {
     display: grid;
@@ -1291,7 +1305,8 @@
     column-gap: 10px;
     row-gap: 3px;
     align-items: center;
-    padding: 12px 12px;
+    min-height: var(--about-row-lock-h, auto);
+    padding: 11px 10px;
     border: 1.8px solid #003E25;
     border-radius: 14px;
     transition: none;
@@ -1299,7 +1314,7 @@
 
   #about .about-cert-row:active {
     background: #E6DABF;
-    box-shadow: 3px 3px 0 #FD6325;
+    box-shadow: 3px 3px 0 #003E25;
   }
 
   #about .about-cert-text {
@@ -1308,12 +1323,14 @@
   }
 
   #about .about-cert-text h3 {
-    font-size: clamp(12.2px, 3.45vw, 14px);
-    line-height: 1.22;
+    font-size: clamp(11.8px, 3.35vw, 14px);
+    line-height: 1.2;
   }
 
   #about .about-cert-text p {
     font-size: 11.8px;
+    margin-top: 2px;
+    line-height: 1.3;
   }
 
   #about .about-cert-actions {
