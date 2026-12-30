@@ -1494,19 +1494,20 @@
   mix-blend-mode: normal !important;
 }
 
-/* Slow 2.0s glossy sweep (0% -> 40%) + exact 3.0s completely hidden pause (40% -> 100%) = 5.0s cycle */
-@keyframes contactShineSweep {
+/* Extra-slow 2.6s diagonal glossy sweep triggered independently per card
+   with organic random 3s - 5s hidden pauses managed by js/contact.js */
+@keyframes contactShineOnce {
   0% {
     transform: translate3d(-150%, 0, 0) skewX(-24deg);
     opacity: 0;
   }
-  6% {
+  12% {
     opacity: 1;
   }
-  34% {
+  88% {
     opacity: 1;
   }
-  40%, 100% {
+  100% {
     transform: translate3d(260%, 0, 0) skewX(-24deg);
     opacity: 0;
   }
@@ -1538,11 +1539,15 @@
     rgba(255, 255, 255, 0) 100%
   ) !important;
   transform: translate3d(-150%, 0, 0) skewX(-24deg);
-  animation: contactShineSweep 5s cubic-bezier(0.32, 0.04, 0.28, 0.96) infinite !important;
-  animation-delay: var(--shine-delay, 0s) !important;
+  opacity: 0;
+  animation: none !important;
   will-change: transform, opacity;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+#contact .contact-list .contact-shine.is-shining::before {
+  animation: contactShineOnce 2.6s cubic-bezier(0.32, 0.04, 0.28, 0.96) forwards !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1581,22 +1586,18 @@
 
 #contact .contact-list .contact-item:nth-child(1) {
   --anim-delay: 0s;
-  --shine-delay: 0s;
 }
 
 #contact .contact-list .contact-item:nth-child(2) {
   --anim-delay: -1.05s;
-  --shine-delay: -1.25s;
 }
 
 #contact .contact-list .contact-item:nth-child(3) {
   --anim-delay: -2.1s;
-  --shine-delay: -2.5s;
 }
 
 #contact .contact-list .contact-item:nth-child(4) {
   --anim-delay: -3.15s;
-  --shine-delay: -3.75s;
 }
 
 #contact.is-offscreen .contact-list .contact-item,

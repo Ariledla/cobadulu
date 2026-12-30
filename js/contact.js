@@ -1868,6 +1868,58 @@
 
     renderMessages();
 
+
+    /* =====================================================
+       17B. ORGANIC RANDOM GLOSSY SHINE ON 4 SOCIAL CARDS
+       Each card independently glides slowly (2.6s), then
+       disappears completely for a random 3s - 5s pause.
+       ===================================================== */
+
+    const shineEls = Array.from(
+      contact.querySelectorAll(".contact-list .contact-shine")
+    );
+
+    if (
+      shineEls.length &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const SWEEP_MS = 2600;
+      const PAUSE_MIN = 3000;
+      const PAUSE_MAX = 5000;
+      const randPause = () => PAUSE_MIN + Math.random() * (PAUSE_MAX - PAUSE_MIN);
+
+      let contactVisible = true;
+      const shineIo = new IntersectionObserver(
+        entries => {
+          contactVisible = Boolean(entries[0]?.isIntersecting);
+        },
+        { threshold: 0.01 }
+      );
+      shineIo.observe(contact);
+
+      shineEls.forEach(el => {
+        const runSweep = () => {
+          if (!el.isConnected) return;
+          if (!contactVisible || document.hidden) {
+            window.setTimeout(runSweep, 800 + Math.random() * 800);
+            return;
+          }
+
+          el.classList.remove("is-shining");
+          void el.offsetWidth;
+          el.classList.add("is-shining");
+
+          window.setTimeout(() => {
+            if (!el.isConnected) return;
+            el.classList.remove("is-shining");
+            window.setTimeout(runSweep, randPause());
+          }, SWEEP_MS + 60);
+        };
+
+        window.setTimeout(runSweep, 150 + Math.random() * 3450);
+      });
+    }
+
   }
 
 
