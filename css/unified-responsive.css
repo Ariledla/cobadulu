@@ -1532,11 +1532,13 @@
   width: 52% !important;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.48) 26%,
-    rgba(255, 255, 255, 0.98) 50%,
-    rgba(255, 255, 255, 0.48) 74%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(0, 62, 37, 0) 0%,
+    rgba(0, 96, 56, 0.16) 24%,
+    rgba(10, 126, 74, 0.34) 44%,
+    rgba(18, 146, 86, 0.44) 50%,
+    rgba(10, 126, 74, 0.34) 56%,
+    rgba(0, 96, 56, 0.16) 76%,
+    rgba(0, 62, 37, 0) 100%
   ) !important;
   transform: translate3d(-150%, 0, 0) skewX(-24deg);
   opacity: 0;
@@ -1559,11 +1561,11 @@
   #contact .contact-list .contact-item:hover .contact-shine::before {
     background: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.14) 26%,
-      rgba(255, 255, 255, 0.34) 50%,
-      rgba(255, 255, 255, 0.14) 74%,
-      rgba(255, 255, 255, 0) 100%
+      rgba(46, 204, 126, 0) 0%,
+      rgba(56, 214, 134, 0.18) 26%,
+      rgba(102, 240, 168, 0.38) 50%,
+      rgba(56, 214, 134, 0.18) 74%,
+      rgba(46, 204, 126, 0) 100%
     ) !important;
   }
 }
@@ -1576,11 +1578,11 @@
 #contact .contact-list .contact-item:active .contact-shine::before {
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.14) 26%,
-    rgba(255, 255, 255, 0.34) 50%,
-    rgba(255, 255, 255, 0.14) 74%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(46, 204, 126, 0) 0%,
+    rgba(56, 214, 134, 0.18) 26%,
+    rgba(102, 240, 168, 0.38) 50%,
+    rgba(56, 214, 134, 0.18) 74%,
+    rgba(46, 204, 126, 0) 100%
   ) !important;
 }
 
