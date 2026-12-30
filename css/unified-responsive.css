@@ -548,7 +548,7 @@
 
   #contact .contact-list .contact-item-main {
     position: relative !important;
-    z-index: 2 !important;
+    z-index: 3 !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -1007,7 +1007,7 @@
 
   #contact .contact-list .contact-item-main {
     position: relative !important;
-    z-index: 2 !important;
+    z-index: 3 !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
@@ -1494,24 +1494,113 @@
   mix-blend-mode: normal !important;
 }
 
+@keyframes contactShineSweep {
+  0% {
+    transform: translate3d(-150%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  30%, 100% {
+    transform: translate3d(260%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+#contact .contact-list .contact-shine {
+  position: absolute !important;
+  inset: 3px !important;
+  border-radius: calc(var(--sh-r, 16px) - 3px) !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  display: block !important;
+}
+
+#contact .contact-list .contact-shine::before {
+  content: "" !important;
+  position: absolute !important;
+  top: -15% !important;
+  bottom: -15% !important;
+  left: 0 !important;
+  width: 52% !important;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.48) 26%,
+    rgba(255, 255, 255, 0.98) 50%,
+    rgba(255, 255, 255, 0.48) 74%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+  transform: translate3d(-150%, 0, 0) skewX(-24deg);
+  animation: contactShineSweep 3s ease-in-out infinite !important;
+  animation-delay: var(--shine-delay, 0s) !important;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #contact .contact-list .contact-item:hover .contact-shine {
+    inset: 0 !important;
+    border-radius: var(--sh-r, 16px) !important;
+  }
+
+  #contact .contact-list .contact-item:hover .contact-shine::before {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.14) 26%,
+      rgba(255, 255, 255, 0.34) 50%,
+      rgba(255, 255, 255, 0.14) 74%,
+      rgba(255, 255, 255, 0) 100%
+    ) !important;
+  }
+}
+
+#contact .contact-list .contact-item:active .contact-shine {
+  inset: 0 !important;
+  border-radius: var(--sh-r, 16px) !important;
+}
+
+#contact .contact-list .contact-item:active .contact-shine::before {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 26%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0.14) 74%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+}
+
 #contact .contact-list .contact-item:nth-child(1) {
   --anim-delay: 0s;
+  --shine-delay: 0s;
 }
 
 #contact .contact-list .contact-item:nth-child(2) {
   --anim-delay: -1.05s;
+  --shine-delay: -0.75s;
 }
 
 #contact .contact-list .contact-item:nth-child(3) {
   --anim-delay: -2.1s;
+  --shine-delay: -1.5s;
 }
 
 #contact .contact-list .contact-item:nth-child(4) {
   --anim-delay: -3.15s;
+  --shine-delay: -2.25s;
 }
 
 #contact.is-offscreen .contact-list .contact-item,
-#contact.is-offscreen .contact-list .contact-item::before {
+#contact.is-offscreen .contact-list .contact-item::before,
+#contact.is-offscreen .contact-list .contact-shine::before {
   animation-play-state: paused !important;
 }
 
@@ -1525,6 +1614,11 @@
     animation: none !important;
     opacity: 1 !important;
     transform: translate3d(0, 0, 0) !important;
+  }
+
+  #contact .contact-list .contact-shine::before {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }
 

@@ -165,7 +165,7 @@
   }
   #contact .contact-list .contact-item-main {
     position: relative !important;
-    z-index: 2 !important;
+    z-index: 3 !important;
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
