@@ -1494,18 +1494,19 @@
   mix-blend-mode: normal !important;
 }
 
+/* Slow 2.0s glossy sweep (0% -> 40%) + exact 3.0s completely hidden pause (40% -> 100%) = 5.0s cycle */
 @keyframes contactShineSweep {
   0% {
     transform: translate3d(-150%, 0, 0) skewX(-24deg);
     opacity: 0;
   }
-  5% {
+  6% {
     opacity: 1;
   }
-  25% {
+  34% {
     opacity: 1;
   }
-  30%, 100% {
+  40%, 100% {
     transform: translate3d(260%, 0, 0) skewX(-24deg);
     opacity: 0;
   }
@@ -1537,7 +1538,7 @@
     rgba(255, 255, 255, 0) 100%
   ) !important;
   transform: translate3d(-150%, 0, 0) skewX(-24deg);
-  animation: contactShineSweep 3s ease-in-out infinite !important;
+  animation: contactShineSweep 5s cubic-bezier(0.32, 0.04, 0.28, 0.96) infinite !important;
   animation-delay: var(--shine-delay, 0s) !important;
   will-change: transform, opacity;
   backface-visibility: hidden;
@@ -1585,17 +1586,17 @@
 
 #contact .contact-list .contact-item:nth-child(2) {
   --anim-delay: -1.05s;
-  --shine-delay: -0.75s;
+  --shine-delay: -1.25s;
 }
 
 #contact .contact-list .contact-item:nth-child(3) {
   --anim-delay: -2.1s;
-  --shine-delay: -1.5s;
+  --shine-delay: -2.5s;
 }
 
 #contact .contact-list .contact-item:nth-child(4) {
   --anim-delay: -3.15s;
-  --shine-delay: -2.25s;
+  --shine-delay: -3.75s;
 }
 
 #contact.is-offscreen .contact-list .contact-item,
