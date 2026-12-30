@@ -357,10 +357,10 @@
 
 
   /* =======================================================
-     07. MOBILE ROAMING WAVING GHOST
-     Slow appear -> wave hand -> slow disappear -> 3s pause
+     07. ROAMING WAVING GHOST (ALL VIEWPORTS)
+     Slow appear -> wave hand -> slow disappear -> 2s pause
      -> reappear at a new non-aligned open spot in footer,
-     looping infinitely.
+     looping infinitely on Desktop, Laptop, Tablet & Mobile.
      ======================================================= */
 
   function initFooterMobileGhost() {
@@ -376,14 +376,10 @@
       window.__portfolioFooterGhostStop();
     }
 
-    const mobileQuery = window.matchMedia(
-      "(max-width: 767px), (orientation: landscape) and (max-width: 932px) and (max-height: 500px)"
-    );
-
     const FADE_IN_MS = 1150;
     const WAVE_HOLD_MS = 2300;
     const FADE_OUT_MS = 1150;
-    const PAUSE_MS = 3000;
+    const PAUSE_MS = 2000;
 
     let timerId = null;
     let resizeTimerId = null;
@@ -402,6 +398,16 @@
       }
     }
 
+    function getTightRect(el) {
+      if (el.matches && el.matches(".footer-quote p")) {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rr = range.getBoundingClientRect();
+        if (rr.width > 0 && rr.height > 0) return rr;
+      }
+      return el.getBoundingClientRect();
+    }
+
     function getForbiddenBoxes(footerRect) {
       const boxes = [];
       const pad = 6;
@@ -416,7 +422,7 @@
 
       selectors.forEach(sel => {
         footer.querySelectorAll(sel).forEach(el => {
-          const r = el.getBoundingClientRect();
+          const r = getTightRect(el);
           if (r.width <= 0 || r.height <= 0) return;
           boxes.push({
             left: (r.left - footerRect.left) - pad,
@@ -427,16 +433,27 @@
         });
       });
 
-      /* Keep bottom-right clear of the floating Back Home button */
+      /* Keep clear of floating Back Home button where it overlaps footer at page bottom */
       const backHome = document.getElementById("backHome");
-      const bhW = backHome ? (backHome.offsetWidth || 96) : 96;
-      const bhH = backHome ? (backHome.offsetHeight || 38) : 38;
-      boxes.push({
-        left: footerRect.width - bhW - 22,
-        top: footerRect.height - bhH - 24,
-        right: footerRect.width + 10,
-        bottom: footerRect.height + 10
-      });
+      if (backHome) {
+        const bhr = backHome.getBoundingClientRect();
+        if (bhr.width > 0 && bhr.height > 0) {
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          const footerTopAtBottom = footerRect.top - (maxScroll - window.scrollY);
+          const relLeft = (bhr.left - footerRect.left) - 10;
+          const relRight = (bhr.right - footerRect.left) + 10;
+          const relTop = (bhr.top - footerTopAtBottom) - 10;
+          const relBottom = (bhr.bottom - footerTopAtBottom) + 10;
+          if (relRight > 0 && relLeft < footerRect.width && relBottom > 0 && relTop < footerRect.height) {
+            boxes.push({
+              left: relLeft,
+              top: relTop,
+              right: relRight,
+              bottom: relBottom
+            });
+          }
+        }
+      }
 
       return boxes;
     }
@@ -457,19 +474,19 @@
       const footerRect = footer.getBoundingClientRect();
       const W = footerRect.width;
       const H = footerRect.height;
-      const G = ghost.offsetWidth || 42;
+      const G = ghost.offsetWidth || 44;
 
-      if (W < G + 24 || H < G + 24) {
-        return { x: 16, y: Math.max(8, H - G - 8) };
+      if (W < G + 20 || H < G + 16) {
+        return { x: 16, y: Math.max(6, H - G - 6) };
       }
 
       const boxes = getForbiddenBoxes(footerRect);
+      const isTallMobile = H >= 200;
       const minX = 14;
       const maxX = Math.max(minX, W - G - 14);
-      const minY = 12;
-      const maxY = Math.max(minY, H - G - 6);
+      const minY = isTallMobile ? 12 : 8;
+      const maxY = Math.max(minY, H - G - (isTallMobile ? 6 : 8));
 
-      /* Lower open area starts just below the status chips */
       const card = footer.querySelector(".footer-card");
       const cardRect = card ? card.getBoundingClientRect() : null;
       const lowerStartY = cardRect
@@ -478,22 +495,22 @@
 
       const candidates = [];
 
-      /* 65% varied non-aligned spots across the lower footer band,
-         35% open corners/margins anywhere else inside the footer */
-      for (let i = 0; i < 90; i++) {
-        const useLower = i < 58;
+      /* On tall mobile footer: 65% varied spots in lower band + 35% open corners.
+         On desktop/laptop/tablet: roam freely across all open pockets in the footer. */
+      for (let i = 0; i < 140; i++) {
+        const useLower = isTallMobile && i < 90;
         const x = minX + Math.random() * (maxX - minX);
         const y = useLower
           ? lowerStartY + Math.random() * Math.max(1, maxY - lowerStartY)
           : minY + Math.random() * (maxY - minY);
 
         /* Stay clear of the 36px rounded top-left & top-right corners */
-        if (y < 26 && (x < 24 || x + G > W - 24)) {
+        if (y < 24 && (x < 22 || x + G > W - 22)) {
           continue;
         }
 
         if (!overlapsAny(x, y, G, boxes)) {
-          candidates.push({ x: Math.round(x), y: Math.round(y), lower: useLower });
+          candidates.push({ x: Math.round(x), y: Math.round(y) });
         }
       }
 
@@ -501,7 +518,7 @@
         let pool = candidates;
 
         if (lastPos) {
-          const minDist = Math.min(96, W * 0.24);
+          const minDist = Math.min(180, Math.max(85, W * 0.22));
           const farAndStaggered = candidates.filter(p => {
             const dx = p.x - lastPos.x;
             const dy = p.y - lastPos.y;
@@ -512,7 +529,7 @@
             pool = farAndStaggered;
           } else {
             const farOnly = candidates.filter(
-              p => Math.hypot(p.x - lastPos.x, p.y - lastPos.y) >= minDist * 0.65
+              p => Math.hypot(p.x - lastPos.x, p.y - lastPos.y) >= minDist * 0.55
             );
             if (farOnly.length > 0) {
               pool = farOnly;
@@ -525,14 +542,14 @@
         return lastPos;
       }
 
-      /* Guaranteed non-aligned bottom fallback spots left of Back Home */
+      /* Guaranteed non-aligned fallback spots */
       const safeMaxX = Math.max(minX, W - 122 - G);
       const span = Math.max(0, safeMaxX - minX);
       const fallbacks = [
         { x: Math.round(minX + span * 0.06), y: Math.round(maxY - 4) },
-        { x: Math.round(minX + span * 0.42), y: Math.round(Math.max(lowerStartY, maxY - 26)) },
-        { x: Math.round(minX + span * 0.85), y: Math.round(maxY - 12) },
-        { x: Math.round(minX + span * 0.22), y: Math.round(Math.max(lowerStartY, maxY - 30)) }
+        { x: Math.round(minX + span * 0.42), y: Math.round(Math.max(minY, maxY - 22)) },
+        { x: Math.round(minX + span * 0.85), y: Math.round(maxY - 10) },
+        { x: Math.round(minX + span * 0.22), y: Math.round(Math.max(minY, maxY - 26)) }
       ];
 
       let nextIdx = Math.floor(Math.random() * fallbacks.length);
@@ -554,7 +571,7 @@
     }
 
     function runCycle() {
-      if (!active || !mobileQuery.matches) {
+      if (!active) {
         return;
       }
 
@@ -577,7 +594,7 @@
         ghost.classList.add("is-exiting");
         ghost.dataset.phase = "exiting";
 
-        /* 3. After slow fade-out completes, wait exact 3 seconds hidden */
+        /* 3. After slow fade-out completes, wait exact 2 seconds hidden */
         timerId = window.setTimeout(() => {
           if (!active) return;
           ghost.classList.remove("is-exiting");
@@ -592,7 +609,7 @@
     }
 
     function start() {
-      if (active || !mobileQuery.matches) return;
+      if (active) return;
       active = true;
       clearTimer();
       timerId = window.setTimeout(runCycle, 450);
@@ -605,49 +622,30 @@
       ghost.dataset.phase = "idle";
     }
 
-    function handleViewportChange() {
-      if (mobileQuery.matches) {
-        start();
-      } else {
-        stop();
-      }
-    }
-
     function handleResize() {
       const nextW = window.innerWidth;
       if (Math.abs(nextW - lastViewportW) < 4) return;
       lastViewportW = nextW;
-      if (!active || !mobileQuery.matches) return;
+      if (!active) return;
       clearTimer();
       ghost.classList.remove("is-visible", "is-exiting");
       ghost.classList.add("is-resetting");
       ghost.dataset.phase = "hidden";
       lastPos = null;
       resizeTimerId = window.setTimeout(() => {
-        if (!active || !mobileQuery.matches) return;
+        if (!active) return;
         runCycle();
       }, 220);
     }
 
     window.addEventListener("resize", handleResize, { passive: true });
 
-    if (typeof mobileQuery.addEventListener === "function") {
-      mobileQuery.addEventListener("change", handleViewportChange);
-    } else if (typeof mobileQuery.addListener === "function") {
-      mobileQuery.addListener(handleViewportChange);
-    }
-
     window.__portfolioFooterGhostStop = () => {
       stop();
       window.removeEventListener("resize", handleResize);
-      if (typeof mobileQuery.removeEventListener === "function") {
-        mobileQuery.removeEventListener("change", handleViewportChange);
-      } else if (typeof mobileQuery.removeListener === "function") {
-        mobileQuery.removeListener(handleViewportChange);
-      }
     };
 
-    handleViewportChange();
+    start();
   }
 
 
