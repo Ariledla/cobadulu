@@ -1,0 +1,817 @@
+/* ============================================================================
+   SELECTED WORK — 4:5 INSTAGRAM DATA CAROUSEL + P01 COMMENTS CONTROLLER
+   Provides verified 6-card Olist Root Cause carousel (Project 01) plus clean
+   3-card previews for Projects 02 & 03, interactive likes, swipe/keyboard nav,
+   and P01 white comments panel (localStorage now, Supabase-ready adapter).
+   ============================================================================ */
+(() => {
+  'use strict';
+
+  const STORAGE_PREFIX = 'portfolioWorkEngagement_v1_';
+
+  const HEART_FILL = '<svg viewBox="0 0 24 24" fill="#FD6325" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/></svg>';
+  const HEART_OUTLINE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20.6l-1.35-1.23C5.8 14.95 2.6 12.05 2.6 8.5 2.6 5.65 4.82 3.5 7.6 3.5c1.62 0 3.18.78 4.4 2.05 1.22-1.27 2.78-2.05 4.4-2.05 2.78 0 5 2.15 5 5 0 3.55-3.2 6.45-8.05 10.87L12 20.6Z"/></svg>';
+  const CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>';
+  const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+  const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+  const AVATAR_PALETTE = ['#003E25', '#2E6495', '#7A2816', '#B57B3F', '#5E7C69', '#A84256'];
+
+  const PROJECTS = {
+    'project-01': {
+      title: 'Olist Low Review Root Cause Analysis',
+      slides: [
+        /* SLIDE 1: THE STAKES */
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">CASE STUDY 01 · OLIST BRAZIL</span>
+              <span class="cs-s-pg">1 / 6</span>
+            </div>
+            <h3 class="cs-s-title">Low Reviews on Delivered Orders</h3>
+            <div class="cs-s-hero">
+              <div class="cs-s-big">12.8%</div>
+              <div class="cs-s-big-sub">
+                <strong>12,272 orders rated ★1-2</strong>
+                <span>out of 95,824 reviewed delivered orders</span>
+              </div>
+            </div>
+            <div class="cs-stack-bar" aria-hidden="true">
+              <span style="width:59.2%;background:#1D6F4B;"></span>
+              <span style="width:19.7%;background:#4E8E6F;"></span>
+              <span style="width:8.3%;background:#A89F8D;"></span>
+              <span style="width:12.8%;background:#FD6325;"></span>
+            </div>
+            <div class="cs-stack-legend">
+              <span><i style="background:#1D6F4B;"></i>★5 59.2%</span>
+              <span><i style="background:#4E8E6F;"></i>★4 19.7%</span>
+              <span><i style="background:#FD6325;"></i>★1-2 12.8%</span>
+            </div>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-sec-head">
+              <strong>What Is at Stake for Olist</strong>
+              <span>Three measured losses from ★1-2 ratings (Sep 2016 - Aug 2018)</span>
+            </div>
+            <div class="cs-kpi">
+              <div class="cs-kpi-top"><span class="cs-kpi-lbl">01 · GMV at Risk (BRL)</span><span class="cs-kpi-tag">15.1% of R$ 15.29M</span></div>
+              <div class="cs-kpi-val is-orange">R$ 2,302,505</div>
+              <div class="cs-track"><span style="width:61%;background:#D9511F;"></span></div>
+            </div>
+            <div class="cs-kpi">
+              <div class="cs-kpi-top"><span class="cs-kpi-lbl">02 · Impacted Sellers</span><span class="cs-kpi-tag">56.7% of 2,970 active</span></div>
+              <div class="cs-kpi-val">1,682 sellers</div>
+              <div class="cs-track"><span style="width:57%;background:#003E25;"></span></div>
+            </div>
+            <div class="cs-kpi">
+              <div class="cs-kpi-top"><span class="cs-kpi-lbl">03 · Repeat Purchase Drop</span><span class="cs-kpi-tag">Chi-Square p &lt; 0.001</span></div>
+              <div class="cs-kpi-val">-27.7%</div>
+              <div class="cs-track"><span style="width:72%;background:#6A5D4D;"></span></div>
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">PostgreSQL</span>
+              <span class="cs-s-tool">Power BI</span>
+              <span class="cs-s-tool">Excel</span>
+              <span class="cs-s-cue">Next: Voice of Customer &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+
+        /* SLIDE 2: VOICE OF THE CUSTOMER */
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">COMPLAINT AUDIT · 9,234 COMMENTS</span>
+              <span class="cs-s-pg">2 / 6</span>
+            </div>
+            <h3 class="cs-s-title">Why Customers Left ★1-2 Ratings</h3>
+            <div class="cs-s-hero">
+              <div class="cs-s-big">75.2%</div>
+              <div class="cs-s-big-sub">
+                <strong>9,234 written complaints</strong>
+                <span>classified across 6 complaint categories (multi-label)</span>
+              </div>
+            </div>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-bar-list">
+              <div class="cs-bar-item">
+                <div class="cs-bar-row is-accent"><span>1. Late / Not Arrived</span><span>51.9% (4,794)</span></div>
+                <div class="cs-track"><span style="width:100%;background:#D9511F;"></span></div>
+              </div>
+              <div class="cs-bar-item">
+                <div class="cs-bar-row"><span>2. CS / Refund / Cancel</span><span>20.7% (1,915)</span></div>
+                <div class="cs-track"><span style="width:40%;background:#7A6E5C;"></span></div>
+              </div>
+              <div class="cs-bar-item">
+                <div class="cs-bar-row"><span>3. Missing / Partial Item</span><span>18.1% (1,667)</span></div>
+                <div class="cs-track"><span style="width:35%;background:#003E25;"></span></div>
+              </div>
+              <div class="cs-bar-item">
+                <div class="cs-bar-row"><span>4. Damaged / Poor Quality</span><span>17.0% (1,570)</span></div>
+                <div class="cs-track"><span style="width:33%;background:#5A786A;"></span></div>
+              </div>
+              <div class="cs-bar-item">
+                <div class="cs-bar-row"><span>5. Wrong Item Sent</span><span>11.6% (1,069)</span></div>
+                <div class="cs-track"><span style="width:22%;background:#A59882;"></span></div>
+              </div>
+            </div>
+            <div class="cs-note-box">
+              <strong>Diagnostic focus:</strong> Top 2 verifiable operational drivers (<strong>Late Delivery 51.9%</strong> &amp; <strong>Missing Items 18.1%</strong>) were cross-checked directly against shipping timestamps and order tables.
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">Text Mining</span>
+              <span class="cs-s-tool">9.2K Reviews</span>
+              <span class="cs-s-cue">Next: Late Delivery Root Cause &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+
+        /* SLIDE 3: ROOT CAUSE #1 LATE DELIVERY & REVIEW TRIGGER */
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">ROOT CAUSE #1 · LOGISTICS &amp; SYSTEM</span>
+              <span class="cs-s-pg">3 / 6</span>
+            </div>
+            <h3 class="cs-s-title">Late Transit &amp; Early Review Flaw</h3>
+            <div class="cs-s-hero">
+              <div class="cs-s-big">6.7&times;</div>
+              <div class="cs-s-big-sub">
+                <strong>Higher ★1-2 rate when late</strong>
+                <span>62.4% on late orders vs 9.3% on-time</span>
+              </div>
+            </div>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-stat-grid">
+              <div class="cs-stat-box">
+                <small>Transit Breakdown</small>
+                <strong>93.4%</strong>
+                <p>of late parcels took &gt;1.5&times; normal route median (33.8d actual vs 23.3d promise).</p>
+              </div>
+              <div class="cs-stat-box is-alert">
+                <small>Premature Survey</small>
+                <strong>74.5%</strong>
+                <p>of late orders were reviewed <strong>before</strong> parcel arrival (72.6% ended ★1-2).</p>
+              </div>
+            </div>
+            <div class="cs-note-box">
+              <strong>System bug exposed:</strong> Olist automatically triggers the review form <strong>+2 days past ETA (69.8% of late cases)</strong> without checking if the carrier delivered the package.
+            </div>
+            <div class="cs-note-box" style="border-left-color:#003E25;">
+              <strong>Two distinct spikes:</strong> Nov 2017 was Black Friday volume (+63% orders); Feb-Mar 2018 was courier route disruption (late rate jumped to 18.7% despite lower volume).
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">Route SLA Audit</span>
+              <span class="cs-s-tool">Timestamp Logic</span>
+              <span class="cs-s-cue">Next: Missing Items &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+
+        /* SLIDE 4: ROOT CAUSE #2 MISSING ITEMS */
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">ROOT CAUSE #2 · FULFILLMENT &amp; SCHEMA</span>
+              <span class="cs-s-pg">4 / 6</span>
+            </div>
+            <h3 class="cs-s-title">Packing Errors vs Split Shipments</h3>
+            <div class="cs-s-hero">
+              <div class="cs-s-big">47.2%</div>
+              <div class="cs-s-big-sub">
+                <strong>★1-2 rate on multi-seller orders</strong>
+                <span>4.2&times; worse than single-item orders (11.3%)</span>
+              </div>
+            </div>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-bar-list">
+              <div class="cs-bar-item">
+                <div class="cs-bar-row"><span>1 Item (Single Seller)</span><span>11.3% ★1-2</span></div>
+                <div class="cs-track"><span style="width:24%;background:#4E8E6F;"></span></div>
+              </div>
+              <div class="cs-bar-item">
+                <div class="cs-bar-row"><span>&gt;1 Item (Same Seller)</span><span>23.6% ★1-2</span></div>
+                <div class="cs-track"><span style="width:50%;background:#003E25;"></span></div>
+              </div>
+              <div class="cs-bar-item">
+                <div class="cs-bar-row is-accent"><span>&gt;1 Item (Different Sellers)</span><span>47.2% ★1-2</span></div>
+                <div class="cs-track"><span style="width:100%;background:#D9511F;"></span></div>
+              </div>
+            </div>
+            <div class="cs-stat-grid">
+              <div class="cs-stat-box">
+                <small>Same Seller Miscount</small>
+                <strong>80.2%</strong>
+                <p>of missing-item claims happen on &ge;2 units of the identical SKU.</p>
+              </div>
+              <div class="cs-stat-box is-alert">
+                <small>Split-Parcel Blindspot</small>
+                <strong>58.0%</strong>
+                <p>claimed partial delivery despite 99.0% marked "On-Time" (1 timestamp/order).</p>
+              </div>
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">Order Schema</span>
+              <span class="cs-s-tool">SKU Qty Audit</span>
+              <span class="cs-s-cue">Next: Fair Seller Roadmap &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+
+        /* SLIDE 5: FAIR ATTRIBUTION & ACTION ROADMAP */
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">FAIR ATTRIBUTION · 259 ELIGIBLE SELLERS</span>
+              <span class="cs-s-pg">5 / 6</span>
+            </div>
+            <h3 class="cs-s-title">Separating Courier vs Seller Fault</h3>
+            <div class="cs-s-hero">
+              <div class="cs-s-big">21 / 58</div>
+              <div class="cs-s-big-sub">
+                <strong>Flagged sellers saved (36%)</strong>
+                <span>24.5% (2,860) bad reviews were pure courier delay</span>
+              </div>
+            </div>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-stat-grid">
+              <div class="cs-stat-box is-alert">
+                <small>Chronic Audit (XXX)</small>
+                <strong>6 sellers</strong>
+                <p>Consistently &ge;20% ★1-2 across all 3 seasons (38.6%-40.2% late handoff).</p>
+              </div>
+              <div class="cs-stat-box">
+                <small>Already Improved</small>
+                <strong>23 sellers</strong>
+                <p>Recovered in recent season; do NOT penalize retroactively.</p>
+              </div>
+            </div>
+            <div class="cs-action-list">
+              <div class="cs-action-item is-p1">
+                <span class="cs-action-num">1</span>
+                <span><strong>Hold review prompt until delivery confirmed</strong> to eliminate premature ★1-2 ratings (fastest system fix).</span>
+              </div>
+              <div class="cs-action-item">
+                <span class="cs-action-num">2</span>
+                <span><strong>Per-package delivery tracking &amp; qty &ge;2 check</strong> to close split-shipment and miscount gaps.</span>
+              </div>
+              <div class="cs-action-item">
+                <span class="cs-action-num">3</span>
+                <span><strong>Courier-adjusted seller scoring:</strong> sanction 6 chronic offenders, protect 21 courier-victim sellers.</span>
+              </div>
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">Tiered Policy</span>
+              <span class="cs-s-tool">Hypothesis Tested</span>
+              <span class="cs-s-cue">Next: SQL &amp; BI Proof &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+
+        /* SLIDE 6: TECHNICAL PROOF (POSTGRESQL + POWER BI) */
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">TECHNICAL PROOF · SQL &amp; STAR SCHEMA</span>
+              <span class="cs-s-pg">6 / 6</span>
+            </div>
+            <h3 class="cs-s-title">PostgreSQL Attribution &amp; Power BI</h3>
+            <div class="cs-s-hero">
+              <div class="cs-s-big">95.8K</div>
+              <div class="cs-s-big-sub">
+                <strong>Clean deduplicated grain</strong>
+                <span>551 duplicate reviews removed; strict single-seller audit</span>
+              </div>
+            </div>
+          </div>
+          <div class="cs-s-bot">
+            <pre class="cs-code-box"><span class="cs-code-cm">-- Fair courier vs seller split (05_analysis_3.sql)</span>
+<span class="cs-code-kw">WITH</span> single_seller <span class="cs-code-kw">AS</span> (
+  <span class="cs-code-kw">SELECT</span> order_id, <span class="cs-code-fn">MIN</span>(seller_id) <span class="cs-code-kw">AS</span> seller_id,
+         <span class="cs-code-fn">MAX</span>(shipping_limit_date) <span class="cs-code-kw">AS</span> max_limit
+  <span class="cs-code-kw">FROM</span> order_items <span class="cs-code-kw">GROUP BY</span> 1
+  <span class="cs-code-kw">HAVING</span> <span class="cs-code-fn">COUNT</span>(<span class="cs-code-kw">DISTINCT</span> seller_id) = 1
+)
+<span class="cs-code-kw">SELECT</span> seller_id,
+  <span class="cs-code-fn">SUM</span>(<span class="cs-code-kw">CASE WHEN</span> is_late = 1
+       <span class="cs-code-kw">AND</span> carrier_date &lt;= max_limit
+       <span class="cs-code-kw">THEN</span> 1 <span class="cs-code-kw">ELSE</span> 0 <span class="cs-code-kw">END</span>) <span class="cs-code-kw">AS</span> courier_only_late
+<span class="cs-code-kw">FROM</span> vw_clean_orders
+<span class="cs-code-kw">JOIN</span> single_seller <span class="cs-code-kw">USING</span> (order_id)
+<span class="cs-code-kw">GROUP BY</span> 1;</pre>
+            <div class="cs-action-list">
+              <div class="cs-action-item">
+                <span class="cs-action-num">BI</span>
+                <span><strong>3-Page Power BI Star Schema:</strong> <code>fact_orders</code>, <code>dim_sellers_audit</code>, <code>dim_calendar</code> synced 100% to SQL outputs.</span>
+              </div>
+              <div class="cs-action-item">
+                <span class="cs-action-num">QA</span>
+                <span><strong>Disproved hypotheses:</strong> Seller tenure (flat 13.7%-14.4%) &amp; Office Furniture skewed 78.8% by 1 chronic seller.</span>
+              </div>
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">PostgreSQL</span>
+              <span class="cs-s-tool">Power BI</span>
+              <span class="cs-s-tool">Python</span>
+              <span class="cs-s-cue">End of Deck · Share Feedback &rarr;</span>
+            </div>
+          </div>
+        </article>`
+      ]
+    },
+
+    'project-02': {
+      title: 'Campaign Performance Analysis',
+      slides: [
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">CASE STUDY 02 · MARKETING ANALYTICS</span>
+              <span class="cs-s-pg">1 / 3</span>
+            </div>
+            <h3 class="cs-s-title">Campaign Performance Analysis</h3>
+            <div class="cs-s-hero">
+              <div class="cs-s-big">50K+</div>
+              <div class="cs-s-big-sub">
+                <strong>Customers evaluated</strong>
+                <span>across 12 marketing campaigns over 6 months</span>
+              </div>
+            </div>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-sec-head">
+              <strong>Project Scope &amp; Core Objective</strong>
+              <span>Auditing spend efficiency across acquisition channels</span>
+            </div>
+            <div class="cs-stat-grid">
+              <div class="cs-stat-box">
+                <small>Campaigns</small>
+                <strong>12</strong>
+                <p>Multi-channel campaigns tracked across a 6-month window.</p>
+              </div>
+              <div class="cs-stat-box is-alert">
+                <small>Key Finding</small>
+                <strong>ROI Gap</strong>
+                <p>High-traffic channels under-converted vs targeted lower-spend segments.</p>
+              </div>
+            </div>
+            <div class="cs-note-box">
+              <strong>Decision impact:</strong> Prioritized budget reallocation from broad awareness spend toward higher-converting customer segments.
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">Python</span>
+              <span class="cs-s-tool">Excel</span>
+              <span class="cs-s-tool">Statistics</span>
+              <span class="cs-s-cue">Next: Methodology &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">METHODOLOGY · SEGMENT DIAGNOSTIC</span>
+              <span class="cs-s-pg">2 / 3</span>
+            </div>
+            <h3 class="cs-s-title">Funnel &amp; Segment Diagnostics</h3>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-action-list">
+              <div class="cs-action-item is-p1">
+                <span class="cs-action-num">1</span>
+                <span><strong>Data cleaning &amp; cohort alignment:</strong> Standardized campaign attribution windows across 6 monthly reporting cycles.</span>
+              </div>
+              <div class="cs-action-item">
+                <span class="cs-action-num">2</span>
+                <span><strong>Traffic vs Conversion comparison:</strong> Benchmarked click volume against actual conversion rate and cost per acquisition.</span>
+              </div>
+              <div class="cs-action-item">
+                <span class="cs-action-num">3</span>
+                <span><strong>Statistical validation:</strong> Checked segment conversion lift before recommending budget shifts.</span>
+              </div>
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">Python</span>
+              <span class="cs-s-tool">Statistics</span>
+              <span class="cs-s-cue">Next: Recommendations &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">ACTIONABLE OUTCOME · BUDGET PLAN</span>
+              <span class="cs-s-pg">3 / 3</span>
+            </div>
+            <h3 class="cs-s-title">Reallocation Priorities</h3>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-note-box">
+              <strong>Core recommendation:</strong> Shift spend away from high-volume low-intent traffic toward proven targeted segments with stronger conversion ROI.
+            </div>
+            <div class="cs-note-box" style="border-left-color:#003E25;">
+              <strong>Full interactive case study deck</strong> is being expanded with executive visual charts. Leave feedback in the Comments panel!
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">Excel</span>
+              <span class="cs-s-tool">ROI Modeling</span>
+              <span class="cs-s-cue">Share Feedback &rarr;</span>
+            </div>
+          </div>
+        </article>`
+      ]
+    },
+
+    'project-03': {
+      title: 'Delivery Performance Analysis',
+      slides: [
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">CASE STUDY 03 · OPERATIONS &amp; SLA</span>
+              <span class="cs-s-pg">1 / 3</span>
+            </div>
+            <h3 class="cs-s-title">Delivery Performance Analysis</h3>
+            <div class="cs-s-hero">
+              <div class="cs-s-big">80K+</div>
+              <div class="cs-s-big-sub">
+                <strong>Deliveries audited</strong>
+                <span>across 6 operating regions over 12 months</span>
+              </div>
+            </div>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-stat-grid">
+              <div class="cs-stat-box">
+                <small>Coverage</small>
+                <strong>6 Regions</strong>
+                <p>12-month operational SLA coverage across fulfillment lanes.</p>
+              </div>
+              <div class="cs-stat-box is-alert">
+                <small>Core Link</small>
+                <strong>SLA Impact</strong>
+                <p>Isolated late-delivery thresholds directly driving rating drops.</p>
+              </div>
+            </div>
+            <div class="cs-note-box">
+              <strong>Deliverable:</strong> Operational SLA tracking views designed to flag route bottlenecks early and improve on-time reliability.
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">PostgreSQL</span>
+              <span class="cs-s-tool">Python</span>
+              <span class="cs-s-tool">Power BI</span>
+              <span class="cs-s-cue">Next: SLA Breakdown &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">DIAGNOSTIC FLOW · ROUTE BOTTLENECKS</span>
+              <span class="cs-s-pg">2 / 3</span>
+            </div>
+            <h3 class="cs-s-title">Regional Bottleneck Audit</h3>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-action-list">
+              <div class="cs-action-item is-p1">
+                <span class="cs-action-num">1</span>
+                <span><strong>SQL SLA aggregation:</strong> Computed promised vs actual transit days across 80K+ shipments and 6 regions.</span>
+              </div>
+              <div class="cs-action-item">
+                <span class="cs-action-num">2</span>
+                <span><strong>Threshold mapping:</strong> Quantified exact delay-day buckets where customer satisfaction drops sharply.</span>
+              </div>
+              <div class="cs-action-item">
+                <span class="cs-action-num">3</span>
+                <span><strong>Power BI monitoring:</strong> Built exception views to prioritize dispatch intervention on lagging lanes.</span>
+              </div>
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">PostgreSQL</span>
+              <span class="cs-s-tool">Power BI</span>
+              <span class="cs-s-cue">Next: Operational Impact &rarr;</span>
+            </div>
+          </div>
+        </article>`,
+        `
+        <article class="cs-slide">
+          <div class="cs-s-top">
+            <div class="cs-s-meta">
+              <span class="cs-s-kicker">OPERATIONAL VALUE · SLA TRACKING</span>
+              <span class="cs-s-pg">3 / 3</span>
+            </div>
+            <h3 class="cs-s-title">Reliability &amp; Monitoring</h3>
+          </div>
+          <div class="cs-s-bot">
+            <div class="cs-note-box">
+              <strong>Operational takeaway:</strong> Focusing corrective action on specific bottleneck regions protects customer ratings far more effectively than blanket SLA padding.
+            </div>
+            <div class="cs-note-box" style="border-left-color:#003E25;">
+              <strong>Full visual case study expansion</strong> is in progress. Feel free to leave thoughts or questions in Comments!
+            </div>
+            <div class="cs-s-foot">
+              <span class="cs-s-tool">SLA Ops</span>
+              <span class="cs-s-tool">BI Dashboard</span>
+              <span class="cs-s-cue">Share Feedback &rarr;</span>
+            </div>
+          </div>
+        </article>`
+      ]
+    }
+  };
+
+  function loadState(projectId) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + projectId) || 'null');
+      if (raw && typeof raw === 'object') {
+        return {
+          liked: Boolean(raw.liked),
+          likes: Number.isFinite(raw.likes) ? raw.likes : 0,
+          comments: Array.isArray(raw.comments) ? raw.comments : []
+        };
+      }
+    } catch {}
+    return { liked: false, likes: 0, comments: [] };
+  }
+
+  function saveState(projectId, state) {
+    try {
+      localStorage.setItem(STORAGE_PREFIX + projectId, JSON.stringify(state));
+    } catch {}
+  }
+
+  function getInitials(name) {
+    const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return 'U';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function pickColor(name) {
+    let h = 0;
+    for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return AVATAR_PALETTE[h % AVATAR_PALETTE.length];
+  }
+
+  function formatShortDate(iso) {
+    try {
+      return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    } catch {
+      return 'Just now';
+    }
+  }
+
+  function escapeHtml(text) {
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  window.renderCaseStudyLightbox = function renderCaseStudyLightbox(container, projectId, fallbackTitle) {
+    const proj = PROJECTS[projectId] || PROJECTS['project-01'];
+    const total = proj.slides.length;
+    let index = 0;
+    let state = loadState(projectId || 'project-01');
+
+    const pad2 = n => String(n).padStart(2, '0');
+
+    container.innerHTML = `
+      <div class="cs-lightbox" data-project-id="${escapeHtml(projectId || 'project-01')}">
+        <div class="cs-carousel-col">
+          <div class="cs-card-viewport" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(proj.title || fallbackTitle || 'Case study slides')}">
+            <div class="cs-card-track">${proj.slides.join('')}</div>
+          </div>
+
+          <div class="cs-ctrl-bar">
+            <button type="button" class="cs-chip cs-like-btn ${state.liked ? 'is-liked' : ''}" aria-pressed="${state.liked ? 'true' : 'false'}" aria-label="Like case study">
+              <span class="cs-like-icon">${state.liked ? HEART_FILL : HEART_OUTLINE}</span>
+              <span class="cs-like-num">${state.likes}</span>
+            </button>
+
+            <button type="button" class="cs-chip cs-comments-btn" aria-expanded="false" aria-label="Toggle comments">
+              ${CHAT_SVG}
+              <span class="cs-comments-label">${state.comments.length} Comments</span>
+            </button>
+
+            <div class="cs-stepper" aria-label="Slide navigation">
+              <button type="button" class="cs-step-btn cs-prev-btn" aria-label="Previous slide" disabled>${CHEV_L}</button>
+              <span class="cs-step-count">${pad2(1)} / ${pad2(total)}</span>
+              <button type="button" class="cs-step-btn cs-next-btn" aria-label="Next slide" ${total <= 1 ? 'disabled' : ''}>${CHEV_R}</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cs-comments-wrap" aria-label="Project comments">
+          <div class="cs-p01-panel">
+            <div class="cs-p01-head">
+              <h4>Comments</h4>
+              <span class="cs-p01-count">${state.comments.length}</span>
+              <button type="button" class="cs-p01-hide" aria-label="Hide comments">${CHEV_R}</button>
+            </div>
+
+            <div class="cs-p01-list"></div>
+
+            <form class="cs-p01-foot" novalidate>
+              <div class="cs-p01-name-row">
+                <input type="text" class="cs-p01-name-inp" maxlength="36" placeholder="Your name..." autocomplete="name" aria-label="Your name">
+              </div>
+              <div class="cs-p01-composer">
+                <input type="text" class="cs-p01-msg-inp" maxlength="240" placeholder="Write a comment..." aria-label="Write a comment">
+                <button type="submit" class="cs-p01-post">Post</button>
+              </div>
+              <p class="cs-p01-err" hidden></p>
+            </form>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    const root = container.querySelector('.cs-lightbox');
+    const viewport = root.querySelector('.cs-card-viewport');
+    const track = root.querySelector('.cs-card-track');
+    const prevBtn = root.querySelector('.cs-prev-btn');
+    const nextBtn = root.querySelector('.cs-next-btn');
+    const countEl = root.querySelector('.cs-step-count');
+    const likeBtn = root.querySelector('.cs-like-btn');
+    const likeIcon = root.querySelector('.cs-like-icon');
+    const likeNum = root.querySelector('.cs-like-num');
+    const commentsBtn = root.querySelector('.cs-comments-btn');
+    const commentsLabel = root.querySelector('.cs-comments-label');
+    const p01Count = root.querySelector('.cs-p01-count');
+    const hideBtn = root.querySelector('.cs-p01-hide');
+    const listEl = root.querySelector('.cs-p01-list');
+    const formEl = root.querySelector('.cs-p01-foot');
+    const nameInp = root.querySelector('.cs-p01-name-inp');
+    const msgInp = root.querySelector('.cs-p01-msg-inp');
+    const errEl = root.querySelector('.cs-p01-err');
+
+    function updateSlide(nextIdx) {
+      index = Math.max(0, Math.min(total - 1, nextIdx));
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+      countEl.textContent = `${pad2(index + 1)} / ${pad2(total)}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === total - 1;
+    }
+
+    function renderComments() {
+      const n = state.comments.length;
+      commentsLabel.textContent = `${n} ${n === 1 ? 'Comment' : 'Comments'}`;
+      p01Count.textContent = String(n);
+
+      if (!n) {
+        listEl.innerHTML = `
+          <div class="cs-p01-empty">
+            <div class="cs-p01-empty-icon">${CHAT_SVG}</div>
+            <strong>No comments yet</strong>
+            <p>Share feedback or ask a question about this analysis below.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.comments.map((c, idx) => `
+        <article class="cs-p01-card" data-cidx="${idx}">
+          <div class="cs-p01-av" style="background:${escapeHtml(c.color || '#003E25')};">${escapeHtml(c.initials || getInitials(c.name))}</div>
+          <div class="cs-p01-cbody">
+            <div class="cs-p01-ctop">
+              <span class="cs-p01-cname">${escapeHtml(c.name)}</span>
+              <span class="cs-p01-ctime">&middot; ${escapeHtml(formatShortDate(c.createdAt))}</span>
+            </div>
+            <p class="cs-p01-cmsg">${escapeHtml(c.text)}</p>
+          </div>
+          <button type="button" class="cs-p01-cheart ${c.liked ? 'is-liked' : ''}" data-like-comment="${idx}" aria-label="Like comment">
+            ${c.liked ? HEART_FILL : HEART_OUTLINE}
+            <span>${c.likes || 0}</span>
+          </button>
+        </article>
+      `).join('');
+    }
+
+    function setCommentsOpen(open) {
+      root.classList.toggle('is-comments-open', open);
+      commentsBtn.classList.toggle('is-active', open);
+      commentsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && window.innerWidth < 900) {
+        setTimeout(() => {
+          root.querySelector('.cs-comments-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }, 160);
+      }
+    }
+
+    prevBtn.addEventListener('click', () => updateSlide(index - 1));
+    nextBtn.addEventListener('click', () => updateSlide(index + 1));
+
+    likeBtn.addEventListener('click', () => {
+      state.liked = !state.liked;
+      state.likes = Math.max(0, state.likes + (state.liked ? 1 : -1));
+      saveState(projectId || 'project-01', state);
+      likeBtn.classList.toggle('is-liked', state.liked);
+      likeBtn.setAttribute('aria-pressed', state.liked ? 'true' : 'false');
+      likeIcon.innerHTML = state.liked ? HEART_FILL : HEART_OUTLINE;
+      likeNum.textContent = String(state.likes);
+    });
+
+    commentsBtn.addEventListener('click', () => {
+      setCommentsOpen(!root.classList.contains('is-comments-open'));
+    });
+
+    hideBtn.addEventListener('click', () => setCommentsOpen(false));
+
+    listEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-like-comment]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.likeComment);
+      const item = state.comments[idx];
+      if (!item) return;
+      item.liked = !item.liked;
+      item.likes = Math.max(0, (item.likes || 0) + (item.liked ? 1 : -1));
+      saveState(projectId || 'project-01', state);
+      renderComments();
+    });
+
+    formEl.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = nameInp.value.trim();
+      const text = msgInp.value.trim();
+      if (name.length < 2) {
+        errEl.textContent = 'Please enter your name (min. 2 characters).';
+        errEl.hidden = false;
+        nameInp.focus();
+        return;
+      }
+      if (text.length < 3) {
+        errEl.textContent = 'Please write a short comment (min. 3 characters).';
+        errEl.hidden = false;
+        msgInp.focus();
+        return;
+      }
+      errEl.hidden = true;
+      state.comments.unshift({
+        name,
+        initials: getInitials(name),
+        color: pickColor(name),
+        text,
+        likes: 0,
+        liked: false,
+        createdAt: new Date().toISOString()
+      });
+      saveState(projectId || 'project-01', state);
+      msgInp.value = '';
+      renderComments();
+      listEl.scrollTop = 0;
+    });
+
+    /* Touch swipe left/right on 4:5 carousel card */
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    viewport.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      tracking = true;
+    });
+    viewport.addEventListener('pointerup', e => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0) updateSlide(index + 1);
+        else updateSlide(index - 1);
+      }
+    });
+    viewport.addEventListener('pointercancel', () => { tracking = false; });
+
+    /* Keyboard Left / Right arrow navigation while modal is open */
+    const onKey = e => {
+      const modal = container.closest('.case-study-modal');
+      if (!modal || !modal.classList.contains('is-open')) return;
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); updateSlide(index + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); updateSlide(index - 1); }
+    };
+    window.removeEventListener('keydown', window.__csKeyHandler);
+    window.__csKeyHandler = onKey;
+    window.addEventListener('keydown', onKey);
+
+    renderComments();
+    updateSlide(0);
+  };
+})();

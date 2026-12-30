@@ -1,0 +1,1213 @@
+/* ============================================================================
+   SELECTED WORK — FLOATING 4:5 INSTAGRAM CAROUSEL LIGHTBOX + P01 WHITE COMMENTS
+   - Transparent floating stage directly over blurred page backdrop (no outer box)
+   - Desktop: Centered 4:5 card -> click Comments -> glides left + P01 unfolds right
+   - Mobile: Centered 4:5 card -> click Comments -> P01 unfolds cleanly below
+   - Explicit X button close only (zero-flicker orange hover)
+   ============================================================================ */
+
+.case-study-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  padding: 20px 24px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 200ms ease, visibility 200ms ease !important;
+}
+
+.case-study-modal.is-open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.case-study-modal .case-study-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(12, 30, 22, 0.68) !important;
+  backdrop-filter: blur(5px) !important;
+  -webkit-backdrop-filter: blur(5px) !important;
+}
+
+/* Remove legacy giant cream box — stage floats directly over blurred backdrop */
+.case-study-modal .case-study-panel {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+}
+
+.case-study-modal .case-study-content {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+}
+
+/* Floating Close X Button (Top-Right over blurred space, 0px overlap, instant orange) */
+.case-study-modal .case-study-close {
+  position: fixed !important;
+  top: 18px !important;
+  right: 22px !important;
+  z-index: 30 !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  background: #003E25 !important;
+  border: 2px solid rgba(244, 235, 215, 0.88) !important;
+  color: #F4EBD7 !important;
+  box-shadow: 0 8px 22px rgba(0, 14, 8, 0.36) !important;
+  pointer-events: auto !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.case-study-modal .case-study-close::before,
+.case-study-modal .case-study-close::after {
+  width: 18px !important;
+  height: 2.6px !important;
+  background: currentColor !important;
+  pointer-events: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-study-modal .case-study-close:hover {
+    background: #FD6325 !important;
+    border-color: #FD6325 !important;
+    color: #FFFFFF !important;
+  }
+}
+
+.case-study-modal .case-study-close:active,
+.case-study-modal .case-study-close:focus-visible {
+  background: #FD6325 !important;
+  border-color: #FD6325 !important;
+  color: #FFFFFF !important;
+  outline: none !important;
+}
+
+/* ============================================================================
+   FLOATING STAGE: 4:5 CAROUSEL (LEFT/CENTER) + P01 COMMENTS PANEL (RIGHT)
+   ============================================================================ */
+.cs-lightbox {
+  --cs-card-h: clamp(460px, calc(100dvh - 148px), 575px);
+  --cs-card-w: calc(var(--cs-card-h) * 0.8);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  max-width: 100%;
+  padding-top: 12px;
+  pointer-events: none;
+  font-family: "Manrope", Arial, sans-serif;
+  color: #003E25;
+  transition: gap 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-lightbox.is-comments-open {
+  gap: 20px;
+}
+
+.cs-carousel-col {
+  width: var(--cs-card-w);
+  max-width: calc(100vw - 36px);
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+/* 4:5 Instagram Carousel Frame */
+.cs-card-viewport {
+  position: relative;
+  width: 100%;
+  height: var(--cs-card-h);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2.5px solid #003E25;
+  background: #FBF5E8;
+  box-shadow:
+    0 22px 54px rgba(0, 14, 8, 0.48),
+    0 0 0 1.5px rgba(244, 235, 215, 0.2);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cs-card-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cs-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #FBF5E8;
+  overflow: hidden;
+}
+
+/* Slide Top Header Band (Deep Forest Green) */
+.cs-s-top {
+  flex: 0 0 auto;
+  background: #003E25;
+  color: #FBF5E8;
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cs-s-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-s-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(244, 235, 215, 0.74);
+}
+
+.cs-s-pg {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(244, 235, 215, 0.15);
+  color: #FBF5E8;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.cs-s-title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif !important;
+  font-size: clamp(18.5px, 1.55vw, 22px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: #FBF5E8;
+}
+
+.cs-s-hero {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 2px;
+}
+
+.cs-s-big {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+  font-size: clamp(36px, 3.2vw, 46px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: #FD6325;
+  flex: 0 0 auto;
+}
+
+.cs-s-big-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cs-s-big-sub strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #FBF5E8;
+}
+
+.cs-s-big-sub span {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: rgba(244, 235, 215, 0.78);
+}
+
+.cs-stack-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  margin-top: 3px;
+}
+
+.cs-stack-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(244, 235, 215, 0.78);
+}
+
+.cs-stack-legend i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+/* Slide Body (Warm Paper #FBF5E8) */
+.cs-s-bot {
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #FBF5E8;
+  padding: 16px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cs-sec-head strong {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #003E25;
+}
+
+.cs-sec-head span {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #4D6C60;
+}
+
+/* KPI Bars */
+.cs-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cs-kpi-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cs-kpi-lbl {
+  font-size: 11.2px;
+  font-weight: 700;
+  color: #345649;
+}
+
+.cs-kpi-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #658075;
+  white-space: nowrap;
+}
+
+.cs-kpi-val {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #003E25;
+}
+
+.cs-kpi-val.is-orange {
+  color: #D9511F;
+}
+
+.cs-track {
+  height: 7.5px;
+  border-radius: 999px;
+  background: #EAE0C8;
+  overflow: hidden;
+}
+
+.cs-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Horizontal Ranking Bars (Card 2) */
+.cs-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cs-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cs-bar-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #003E25;
+}
+
+.cs-bar-row span:last-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cs-bar-row.is-accent span:last-child {
+  color: #D9511F;
+}
+
+/* Diagnostic Stat Cards / Callouts (Cards 3, 4, 5) */
+.cs-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.cs-stat-box {
+  background: #F3EAD6;
+  border: 1.4px solid rgba(0, 62, 37, 0.22);
+  border-radius: 12px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cs-stat-box.is-alert {
+  background: #FCECE4;
+  border-color: rgba(253, 99, 37, 0.48);
+}
+
+.cs-stat-box small {
+  font-size: 9.8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4D6C60;
+}
+
+.cs-stat-box.is-alert small {
+  color: #C24110;
+}
+
+.cs-stat-box strong {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #003E25;
+}
+
+.cs-stat-box.is-alert strong {
+  color: #D9511F;
+}
+
+.cs-stat-box p {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #294A3D;
+}
+
+.cs-note-box {
+  background: #EFE5CE;
+  border-left: 3.5px solid #FD6325;
+  border-radius: 0 10px 10px 0;
+  padding: 9px 11px;
+  font-size: 11.2px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #16392B;
+}
+
+.cs-note-box strong {
+  color: #003E25;
+  font-weight: 800;
+}
+
+.cs-action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cs-action-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: #F4EBD7;
+  border: 1.3px solid rgba(0, 62, 37, 0.18);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.36;
+  color: #173A2C;
+}
+
+.cs-action-num {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #003E25;
+  color: #FBF5E8;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.cs-action-item.is-p1 .cs-action-num {
+  background: #FD6325;
+  color: #FFFFFF;
+}
+
+/* SQL Code Card (Card 6) */
+.cs-code-box {
+  background: #0A251B;
+  color: #EAE1CA;
+  border-radius: 12px;
+  border: 1.5px solid #003E25;
+  padding: 11px 12px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 10.2px;
+  line-height: 1.46;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 0;
+}
+
+.cs-code-kw { color: #FF8E61; font-weight: 700; }
+.cs-code-fn { color: #7EE2B8; }
+.cs-code-cm { color: #7D9E8E; }
+
+/* Slide Bottom Footer Strip */
+.cs-s-foot {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1.3px solid rgba(0, 62, 37, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.cs-s-tool {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1.2px solid rgba(0, 62, 37, 0.34);
+  font-size: 9.8px;
+  font-weight: 800;
+  line-height: 1;
+  color: #003E25;
+  white-space: nowrap;
+}
+
+.cs-s-cue {
+  margin-left: auto;
+  font-size: 10.2px;
+  font-weight: 800;
+  color: #FD6325;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   FLOATING CONTROL BAR DIRECTLY BELOW 4:5 CAROUSEL
+   ============================================================================ */
+.cs-ctrl-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+
+.cs-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #F4EBD7;
+  border: 2px solid #003E25;
+  box-shadow: 0 6px 18px rgba(0, 14, 8, 0.3);
+  color: #003E25;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.cs-chip svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  pointer-events: none;
+}
+
+.cs-chip.is-liked {
+  background: #FDE7DC;
+  border-color: #FD6325;
+  color: #C24110;
+}
+
+.cs-chip.is-active {
+  background: #FFFFFF;
+  border-color: #003E25;
+  color: #003E25;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-chip:hover {
+    background: #003E25;
+    border-color: #F4EBD7;
+    color: #F4EBD7;
+  }
+
+  .cs-chip.is-liked:hover {
+    background: #FD6325;
+    border-color: #FD6325;
+    color: #FFFFFF;
+  }
+
+  .cs-chip.is-liked:hover svg {
+    fill: #FFFFFF;
+  }
+}
+
+/* Bottom Navigation Stepper Pill [ ‹ 01 / 06 › ] (N02) */
+.cs-stepper {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 40px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #E2D7B9;
+  border: 2px solid #003E25;
+  box-shadow: 0 6px 18px rgba(0, 14, 8, 0.3);
+}
+
+.cs-step-btn {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #003E25;
+  color: #F4EBD7;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-step-btn svg {
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+}
+
+.cs-step-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-step-btn:not(:disabled):hover {
+    background: #FD6325;
+    color: #FFFFFF;
+  }
+}
+
+.cs-step-count {
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  color: #003E25;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ============================================================================
+   P01 COMMENTS PANEL (PURE WHITE #FFFFFF + SOFT CREAM CARDS + ORANGE POST)
+   Slides open smoothly on the right at exact height of 4:5 card on Desktop
+   ============================================================================ */
+.cs-comments-wrap {
+  flex: 0 0 auto;
+  width: 0;
+  height: var(--cs-card-h);
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translate3d(20px, 0, 0);
+  transition:
+    width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cs-lightbox.is-comments-open .cs-comments-wrap {
+  width: min(396px, 40vw);
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.cs-p01-panel {
+  width: min(396px, 40vw);
+  height: 100%;
+  background: #FFFFFF;
+  border: 2.5px solid #003E25;
+  border-radius: 20px;
+  box-shadow: 0 22px 54px rgba(0, 14, 8, 0.48);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #003E25;
+}
+
+.cs-p01-head {
+  flex: 0 0 auto;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid rgba(0, 62, 37, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-p01-head h4 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif !important;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1;
+  color: #003E25;
+}
+
+.cs-p01-count {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #FD6325;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-p01-hide {
+  appearance: none;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 62, 37, 0.08);
+  color: #003E25;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.cs-p01-hide svg {
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-p01-hide:hover {
+    background: #003E25;
+    color: #FFFFFF;
+  }
+}
+
+.cs-p01-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cs-p01-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 18px;
+  gap: 8px;
+  color: #4D6C60;
+}
+
+.cs-p01-empty-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #F8F4EA;
+  border: 1.5px solid rgba(0, 62, 37, 0.16);
+  color: #FD6325;
+  display: grid;
+  place-items: center;
+}
+
+.cs-p01-empty strong {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #003E25;
+}
+
+.cs-p01-empty p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  max-width: 240px;
+}
+
+.cs-p01-card {
+  background: #F8F4EA;
+  border: 1.2px solid rgba(0, 62, 37, 0.14);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cs-p01-av {
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.cs-p01-cbody {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cs-p01-ctop {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cs-p01-cname {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #003E25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-p01-ctime {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6D867C;
+  white-space: nowrap;
+}
+
+.cs-p01-cmsg {
+  margin: 4px 0 0;
+  font-size: 11.6px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: #19382B;
+  overflow-wrap: anywhere;
+}
+
+.cs-p01-cheart {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 2px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #6D867C;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.cs-p01-cheart svg {
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+}
+
+.cs-p01-cheart.is-liked {
+  color: #FD6325;
+}
+
+/* P01 Bottom Composer */
+.cs-p01-foot {
+  flex: 0 0 auto;
+  padding: 11px 14px;
+  background: #FAF8F3;
+  border-top: 1px solid rgba(0, 62, 37, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cs-p01-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cs-p01-name-inp {
+  width: 100%;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1.4px solid rgba(0, 62, 37, 0.24);
+  background: #FFFFFF;
+  color: #003E25;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  outline: none;
+}
+
+.cs-p01-name-inp:focus {
+  border-color: #003E25;
+}
+
+.cs-p01-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1.8px solid #003E25;
+}
+
+.cs-p01-composer input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #003E25;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+.cs-p01-composer input::placeholder,
+.cs-p01-name-inp::placeholder {
+  color: #6B857A;
+}
+
+.cs-p01-post {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 0;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #FD6325;
+  color: #FFFFFF;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-p01-post:hover {
+    background: #003E25;
+  }
+}
+
+.cs-p01-err {
+  margin: 0;
+  padding-left: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #D93B1F;
+}
+
+/* ============================================================================
+   MOBILE & TABLET PORTRAIT (< 900px) — VERTICAL FLOATING LIGHTBOX
+   ============================================================================ */
+@media screen and (width < 900px) {
+  .case-study-modal {
+    padding: 0 !important;
+    align-items: flex-start !important;
+  }
+
+  .case-study-modal .case-study-backdrop {
+    backdrop-filter: blur(2.5px) !important;
+    -webkit-backdrop-filter: blur(2.5px) !important;
+  }
+
+  .case-study-modal .case-study-content {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    align-items: safe center !important;
+    padding: 58px 14px 20px !important;
+    pointer-events: auto !important;
+  }
+
+  .case-study-modal .case-study-close {
+    top: 12px !important;
+    right: 14px !important;
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .cs-lightbox {
+    --cs-card-w: min(372px, calc(100vw - 28px));
+    --cs-card-h: calc(var(--cs-card-w) * 1.25);
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-top: 0;
+    gap: 0;
+    margin: auto 0;
+  }
+
+  .cs-lightbox.is-comments-open {
+    gap: 12px;
+    margin: 0;
+  }
+
+  .cs-carousel-col {
+    width: var(--cs-card-w);
+    max-width: 100%;
+    gap: 10px;
+  }
+
+  .cs-card-viewport {
+    height: min(var(--cs-card-h), calc(100dvh - 132px));
+    border-radius: 17px;
+  }
+
+  .cs-s-top {
+    padding: 14px 15px 13px;
+    gap: 5px;
+  }
+
+  .cs-s-title {
+    font-size: 17.5px;
+  }
+
+  .cs-s-big {
+    font-size: 36px;
+  }
+
+  .cs-s-bot {
+    padding: 13px 15px 12px;
+    gap: 8px;
+  }
+
+  .cs-kpi-val {
+    font-size: 18px;
+  }
+
+  .cs-stat-grid {
+    gap: 6px;
+  }
+
+  .cs-stat-box {
+    padding: 7px 9px;
+    gap: 2px;
+  }
+
+  .cs-stat-box strong {
+    font-size: 17px;
+  }
+
+  .cs-stat-box p {
+    font-size: 9.6px;
+    line-height: 1.28;
+  }
+
+  .cs-action-list {
+    gap: 5px;
+  }
+
+  .cs-action-item {
+    padding: 6px 8px;
+    gap: 7px;
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .cs-action-num {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .cs-note-box {
+    padding: 7px 9px;
+    font-size: 10.2px;
+    line-height: 1.34;
+  }
+
+  .cs-code-box {
+    padding: 8px 10px;
+    font-size: 8.8px;
+    line-height: 1.4;
+  }
+
+  .cs-s-foot {
+    padding-top: 7px;
+  }
+
+  .cs-s-tool {
+    font-size: 9px;
+    padding: 2.5px 6.5px;
+  }
+
+  .cs-s-cue {
+    font-size: 9.5px;
+  }
+
+  .cs-chip {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .cs-stepper {
+    height: 36px;
+  }
+
+  .cs-step-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cs-step-count {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+
+  .cs-comments-wrap {
+    width: var(--cs-card-w);
+    height: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+      height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease,
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cs-lightbox.is-comments-open .cs-comments-wrap {
+    width: var(--cs-card-w);
+    height: min(390px, 56dvh);
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .cs-p01-panel {
+    width: 100%;
+    border-radius: 17px;
+  }
+
+  .cs-p01-hide svg {
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-lightbox,
+  .cs-card-track,
+  .cs-comments-wrap {
+    transition: none !important;
+  }
+}

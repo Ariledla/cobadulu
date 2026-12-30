@@ -274,12 +274,19 @@
         )?.textContent?.trim() ||
         "Project Case Study";
 
+      const projectId =
+        link.dataset.project || "project-01";
+
       modal.dataset.projectTitle = projectTitle;
+      modal.dataset.projectId = projectId;
 
       if (content) {
         content.replaceChildren();
         panel?.removeAttribute('aria-labelledby');
         panel?.setAttribute('aria-label', projectTitle);
+        if (typeof window.renderCaseStudyLightbox === 'function') {
+          window.renderCaseStudyLightbox(content, projectId, projectTitle);
+        }
       }
 
       previousFocus = document.activeElement;
