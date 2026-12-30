@@ -641,8 +641,18 @@
     color: inherit !important;
   }
 
-  #projects .pc-tab-label,
-  #projects .pc-hint {
+  #projects .pc-tab-label {
     display: none !important;
+  }
+
+  #projects .pc-hint {
+    display: block !important;
+    margin: 11px 0 0 !important;
+    font-family: "Manrope", Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: rgba(0, 62, 37, 0.78) !important;
+    text-align: center !important;
   }
 }
