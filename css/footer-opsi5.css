@@ -291,10 +291,10 @@
    ============================================================================ */
 @keyframes footerGhostGentleBob {
   0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(-2deg);
+    transform: translate3d(0, 0, 0) rotate(-1.6deg);
   }
   50% {
-    transform: translate3d(0, -4px, 0) rotate(2deg);
+    transform: translate3d(0, -2.5px, 0) rotate(1.6deg);
   }
 }
 
@@ -312,12 +312,12 @@
   position: absolute !important;
   top: 0;
   left: 0;
-  width: 44px !important;
-  height: 44px !important;
+  width: var(--ghost-size, 40px) !important;
+  height: var(--ghost-size, 40px) !important;
   margin: 0 !important;
   padding: 0 !important;
   opacity: 0;
-  transform: translate3d(0, 14px, 0) scale(0.84);
+  transform: translate3d(0, 10px, 0) scale(0.84);
   transform-origin: center bottom !important;
   transition:
     opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
@@ -335,7 +335,7 @@
 
 #footer-root .site-footer .footer-mobile-ghost.is-exiting {
   opacity: 0;
-  transform: translate3d(0, 10px, 0) scale(0.86);
+  transform: translate3d(0, 8px, 0) scale(0.86);
   transition:
     opacity 1.15s cubic-bezier(0.55, 0.06, 0.68, 0.19),
     transform 1.15s cubic-bezier(0.55, 0.06, 0.68, 0.19) !important;
@@ -344,7 +344,7 @@
 #footer-root .site-footer .footer-mobile-ghost.is-resetting {
   transition: none !important;
   opacity: 0;
-  transform: translate3d(0, 14px, 0) scale(0.84);
+  transform: translate3d(0, 10px, 0) scale(0.84);
 }
 
 #footer-root .site-footer .footer-mobile-ghost img {
@@ -407,8 +407,8 @@
   }
 
   #footer-root .site-footer .footer-mobile-ghost {
-    width: 42px !important;
-    height: 42px !important;
+    width: var(--ghost-size, 40px) !important;
+    height: var(--ghost-size, 40px) !important;
   }
 
   #footer-root .site-footer .footer-identity {

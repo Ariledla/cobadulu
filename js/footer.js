@@ -385,6 +385,7 @@
     let resizeTimerId = null;
     let active = false;
     let lastPos = null;
+    let zoneBag = [];
     let lastViewportW = window.innerWidth;
 
     function clearTimer() {
@@ -398,8 +399,15 @@
       }
     }
 
+    /* Actual opaque ghost pixels inside logo/hantu.gif (480x480 canvas) */
+    const VIS_L = 0.125;
+    const VIS_T = 0.1125;
+    const VIS_R = 0.9417;
+    const VIS_B = 0.9229;
+    const BOB_UP = 2.6;
+
     function getTightRect(el) {
-      if (el.matches && el.matches(".footer-quote p")) {
+      if (el.matches && el.matches(".footer-quote p, .footer-name, .footer-rights")) {
         const range = document.createRange();
         range.selectNodeContents(el);
         const rr = range.getBoundingClientRect();
@@ -410,8 +418,6 @@
 
     function getForbiddenBoxes(footerRect) {
       const boxes = [];
-      const pad = 6;
-
       const selectors = [
         ".footer-name",
         ".footer-rights",
@@ -425,32 +431,26 @@
           const r = getTightRect(el);
           if (r.width <= 0 || r.height <= 0) return;
           boxes.push({
-            left: (r.left - footerRect.left) - pad,
-            top: (r.top - footerRect.top) - pad,
-            right: (r.right - footerRect.left) + pad,
-            bottom: (r.bottom - footerRect.top) + pad
+            left: (r.left - footerRect.left) - 2,
+            top: (r.top - footerRect.top) - 1.5,
+            right: (r.right - footerRect.left) + 2,
+            bottom: (r.bottom - footerRect.top) + 1.5
           });
         });
       });
 
-      /* Keep clear of floating Back Home button where it overlaps footer at page bottom */
       const backHome = document.getElementById("backHome");
       if (backHome) {
         const bhr = backHome.getBoundingClientRect();
         if (bhr.width > 0 && bhr.height > 0) {
           const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
           const footerTopAtBottom = footerRect.top - (maxScroll - window.scrollY);
-          const relLeft = (bhr.left - footerRect.left) - 10;
-          const relRight = (bhr.right - footerRect.left) + 10;
-          const relTop = (bhr.top - footerTopAtBottom) - 10;
-          const relBottom = (bhr.bottom - footerTopAtBottom) + 10;
+          const relLeft = (bhr.left - footerRect.left) - 6;
+          const relRight = (bhr.right - footerRect.left) + 6;
+          const relTop = (bhr.top - footerTopAtBottom) - 6;
+          const relBottom = (bhr.bottom - footerTopAtBottom) + 6;
           if (relRight > 0 && relLeft < footerRect.width && relBottom > 0 && relTop < footerRect.height) {
-            boxes.push({
-              left: relLeft,
-              top: relTop,
-              right: relRight,
-              bottom: relBottom
-            });
+            boxes.push({ left: relLeft, top: relTop, right: relRight, bottom: relBottom });
           }
         }
       }
@@ -458,111 +458,136 @@
       return boxes;
     }
 
-    function overlapsAny(x, y, size, boxes) {
-      const right = x + size;
-      const bottom = y + size;
-      for (let i = 0; i < boxes.length; i++) {
-        const b = boxes[i];
-        if (x < b.right && right > b.left && y < b.bottom && bottom > b.top) {
-          return true;
+    function fitsCleanly(x, y, G, W, H, boxes) {
+      const vl = x + G * VIS_L;
+      const vt = y + G * VIS_T - BOB_UP;
+      const vr = x + G * VIS_R;
+      const vb = y + G * VIS_B;
+
+      if (vl < 3 || vr > W - 3 || vt < 1 || vb > H - 1) {
+        return false;
+      }
+
+      /* Stay cleanly inside the 36px top-left & top-right rounded corners */
+      const R = 36;
+      if (vt < R) {
+        if (vl < R) {
+          const dx = R - vl;
+          const dy = R - vt;
+          if (dx * dx + dy * dy > (R - 2) * (R - 2)) return false;
+        }
+        if (vr > W - R) {
+          const dx = vr - (W - R);
+          const dy = R - vt;
+          if (dx * dx + dy * dy > (R - 2) * (R - 2)) return false;
         }
       }
-      return false;
+
+      for (let i = 0; i < boxes.length; i++) {
+        const b = boxes[i];
+        if (vl < b.right && vr > b.left && vt < b.bottom && vb > b.top) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function discoverOpenZones(W, H, boxes) {
+      /* Fine pixel-level scan bucketed into spatial zones across the ENTIRE footer
+         so even snug margins (far-left beside UDIN, left/right of TIM BERNERS-LEE,
+         below/above Visitor & WIB, far-right margin, plus every wide gap & mobile
+         pocket) are discovered with zero overlap and visited fairly */
+      const cols = W >= 1000 ? 14 : (W >= 768 ? 9 : 6);
+      const rows = H >= 200 ? 6 : (H >= 130 ? 4 : 3);
+      const sizes = H < 120 ? [42, 38, 34, 30, 27] : [42, 38, 34, 30];
+      const cellW = W / cols;
+      const cellH = H / rows;
+      const buckets = new Map();
+
+      const stepX = W >= 1000 ? 6 : 5;
+      const stepY = 3;
+
+      for (let si = 0; si < sizes.length; si++) {
+        const G = sizes[si];
+        for (let y = -4; y <= H - G + 6; y += stepY) {
+          for (let x = -4; x <= W - G + 6; x += stepX) {
+            if (!fitsCleanly(x, y, G, W, H, boxes)) continue;
+            const cx = x + G * 0.53;
+            const cy = y + G * 0.52;
+            const c = Math.max(0, Math.min(cols - 1, Math.floor(cx / cellW)));
+            const r = Math.max(0, Math.min(rows - 1, Math.floor(cy / cellH)));
+            const key = `${c}:${r}`;
+            let b = buckets.get(key);
+            if (!b) {
+              b = { c, r, bestSize: G, spots: [] };
+              buckets.set(key, b);
+            }
+            /* Keep the largest clean size that fits this bucket */
+            if (G === b.bestSize) {
+              b.spots.push({ x: Math.round(x), y: Math.round(y), size: G });
+            }
+          }
+        }
+      }
+
+      const zones = Array.from(buckets.values());
+
+      /* Fisher-Yates shuffle so every open pocket across the footer is visited fairly */
+      for (let i = zones.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = zones[i];
+        zones[i] = zones[j];
+        zones[j] = tmp;
+      }
+
+      return zones;
     }
 
     function pickSpot() {
       const footerRect = footer.getBoundingClientRect();
       const W = footerRect.width;
       const H = footerRect.height;
-      const G = ghost.offsetWidth || 44;
 
-      if (W < G + 20 || H < G + 16) {
-        return { x: 16, y: Math.max(6, H - G - 6) };
+      if (W < 60 || H < 40) {
+        return { x: 10, y: 6, size: 32 };
       }
 
       const boxes = getForbiddenBoxes(footerRect);
-      const isTallMobile = H >= 200;
-      const minX = 14;
-      const maxX = Math.max(minX, W - G - 14);
-      const minY = isTallMobile ? 12 : 8;
-      const maxY = Math.max(minY, H - G - (isTallMobile ? 6 : 8));
-
-      const card = footer.querySelector(".footer-card");
-      const cardRect = card ? card.getBoundingClientRect() : null;
-      const lowerStartY = cardRect
-        ? Math.min(maxY, Math.max(minY, (cardRect.bottom - footerRect.top) + 4))
-        : Math.max(minY, H - 58);
-
-      const candidates = [];
-
-      /* On tall mobile footer: 65% varied spots in lower band + 35% open corners.
-         On desktop/laptop/tablet: roam freely across all open pockets in the footer. */
-      for (let i = 0; i < 140; i++) {
-        const useLower = isTallMobile && i < 90;
-        const x = minX + Math.random() * (maxX - minX);
-        const y = useLower
-          ? lowerStartY + Math.random() * Math.max(1, maxY - lowerStartY)
-          : minY + Math.random() * (maxY - minY);
-
-        /* Stay clear of the 36px rounded top-left & top-right corners */
-        if (y < 24 && (x < 22 || x + G > W - 22)) {
-          continue;
-        }
-
-        if (!overlapsAny(x, y, G, boxes)) {
-          candidates.push({ x: Math.round(x), y: Math.round(y) });
-        }
+      if (!zoneBag.length) {
+        zoneBag = discoverOpenZones(W, H, boxes);
       }
 
-      if (candidates.length > 0) {
-        let pool = candidates;
+      const minDist = Math.min(200, Math.max(68, Math.hypot(W, H) * 0.2));
 
-        if (lastPos) {
-          const minDist = Math.min(180, Math.max(85, W * 0.22));
-          const farAndStaggered = candidates.filter(p => {
-            const dx = p.x - lastPos.x;
-            const dy = p.y - lastPos.y;
-            return Math.hypot(dx, dy) >= minDist && Math.abs(dy) >= 8;
-          });
-
-          if (farAndStaggered.length > 0) {
-            pool = farAndStaggered;
-          } else {
-            const farOnly = candidates.filter(
-              p => Math.hypot(p.x - lastPos.x, p.y - lastPos.y) >= minDist * 0.55
-            );
-            if (farOnly.length > 0) {
-              pool = farOnly;
-            }
+      if (zoneBag.length > 0) {
+        let pickIdx = -1;
+        for (let i = zoneBag.length - 1; i >= 0; i--) {
+          const sample = zoneBag[i].spots[0];
+          if (!lastPos || Math.hypot(sample.x - lastPos.x, sample.y - lastPos.y) >= minDist) {
+            pickIdx = i;
+            break;
           }
         }
+        if (pickIdx === -1) {
+          pickIdx = zoneBag.length - 1;
+        }
 
+        const zone = zoneBag.splice(pickIdx, 1)[0];
+        const validNow = zone.spots.filter(s => fitsCleanly(s.x, s.y, s.size, W, H, boxes));
+        const pool = validNow.length ? validNow : zone.spots;
         const chosen = pool[Math.floor(Math.random() * pool.length)];
-        lastPos = { x: chosen.x, y: chosen.y };
+        lastPos = { x: chosen.x, y: chosen.y, size: chosen.size };
         return lastPos;
       }
 
-      /* Guaranteed non-aligned fallback spots */
-      const safeMaxX = Math.max(minX, W - 122 - G);
-      const span = Math.max(0, safeMaxX - minX);
-      const fallbacks = [
-        { x: Math.round(minX + span * 0.06), y: Math.round(maxY - 4) },
-        { x: Math.round(minX + span * 0.42), y: Math.round(Math.max(minY, maxY - 22)) },
-        { x: Math.round(minX + span * 0.85), y: Math.round(maxY - 10) },
-        { x: Math.round(minX + span * 0.22), y: Math.round(Math.max(minY, maxY - 26)) }
-      ];
-
-      let nextIdx = Math.floor(Math.random() * fallbacks.length);
-      if (lastPos && Math.hypot(fallbacks[nextIdx].x - lastPos.x, fallbacks[nextIdx].y - lastPos.y) < 30) {
-        nextIdx = (nextIdx + 1) % fallbacks.length;
-      }
-      lastPos = fallbacks[nextIdx];
+      lastPos = { x: Math.round(W * 0.25), y: Math.max(4, H - 40), size: 34 };
       return lastPos;
     }
 
     function placeGhost(pos) {
       ghost.classList.remove("is-visible", "is-exiting");
       ghost.classList.add("is-resetting");
+      ghost.style.setProperty("--ghost-size", `${pos.size}px`);
       ghost.style.left = `${pos.x}px`;
       ghost.style.top = `${pos.y}px`;
       ghost.dataset.phase = "hidden";
@@ -632,6 +657,7 @@
       ghost.classList.add("is-resetting");
       ghost.dataset.phase = "hidden";
       lastPos = null;
+      zoneBag = [];
       resizeTimerId = window.setTimeout(() => {
         if (!active) return;
         runCycle();
