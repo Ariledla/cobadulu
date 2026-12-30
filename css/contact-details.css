@@ -29,10 +29,10 @@
 
 @keyframes commentOrbitArcs {
   from {
-    stroke-dashoffset: 6;
+    stroke-dashoffset: 10.5;
   }
   to {
-    stroke-dashoffset: -44;
+    stroke-dashoffset: -39.5;
   }
 }
 
@@ -114,8 +114,8 @@
   stroke: #FFFFFF !important;
   stroke-width: 1.65px !important;
   stroke-linecap: round !important;
-  stroke-dasharray: 32 18 !important;
-  stroke-dashoffset: 6;
+  stroke-dasharray: 41 9 !important;
+  stroke-dashoffset: 10.5;
   animation: commentOrbitArcs 3.6s linear infinite !important;
 }
 
