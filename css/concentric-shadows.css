@@ -21,8 +21,7 @@
 #about .about-detail-btn,
 #about .about-cert-btn,
 #projects .projects-static > .project-tile,
-#projects .p6-cta.project-link,
-#contact .contact-panel {
+#projects .p6-cta.project-link {
   isolation: isolate !important;
   overflow: visible !important;
   background: transparent !important;
@@ -63,9 +62,7 @@
 #projects .projects-static > .project-tile.pc-active:focus-within,
 #projects .projects-static > .project-tile.pc-active:active,
 #projects .project-tile.pc-active .p6-cta.project-link:hover,
-#projects .p6-cta.project-link:active,
-#contact .contact-panel:hover,
-#contact .contact-panel:focus-within {
+#projects .p6-cta.project-link:active {
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -80,8 +77,7 @@
 #about .about-detail-btn::before,
 #about .about-cert-btn::before,
 #projects .projects-static > .project-tile::before,
-#projects .p6-cta.project-link::before,
-#contact .contact-panel::before {
+#projects .p6-cta.project-link::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -110,8 +106,7 @@
 #about .about-detail-btn::after,
 #about .about-cert-btn::after,
 #projects .projects-static > .project-tile::after,
-#projects .p6-cta.project-link::after,
-#contact .contact-panel::after {
+#projects .p6-cta.project-link::after {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -350,15 +345,64 @@
 
 /* ----------------------------------------------------------------------------
    5. CONTACT PANEL ("Leave a message")
+      Uses a direct layout-snapped CSS border on .contact-panel itself (NO ::after
+      pseudo-element) so tall cards with live comments never suffer mobile GPU
+      top-edge thinning/clipping. Isolation lives on .contact-right so ::before
+      paints its exact concentric shadow strictly behind .contact-panel.
    ---------------------------------------------------------------------------- */
+#contact .contact-right {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
 #contact .contact-panel {
   position: relative !important;
+  isolation: auto !important;
+  z-index: auto !important;
+  overflow: visible !important;
   --sh-d: 7px;
   --sh-face-b: 3px;
   --sh-r: 18px;
   --sh-bg: #F5ECD8;
   --sh-border: #003E25;
   --sh-color: #003E25;
+  background: var(--sh-bg) !important;
+  background-clip: padding-box !important;
+  border: var(--sh-face-b) solid var(--sh-border) !important;
+  border-radius: var(--sh-r) !important;
+  box-shadow: none !important;
+}
+
+#contact .contact-panel:hover,
+#contact .contact-panel:focus-within {
+  background: var(--sh-bg) !important;
+  border: var(--sh-face-b) solid var(--sh-border) !important;
+  box-shadow: none !important;
+}
+
+#contact .contact-panel::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: calc(var(--sh-d) - var(--sh-face-b)) !important;
+  right: calc(-1 * var(--sh-d) - var(--sh-face-b)) !important;
+  bottom: calc(-1 * var(--sh-d) - var(--sh-face-b)) !important;
+  left: calc(var(--sh-d) - var(--sh-face-b)) !important;
+  border: 0 !important;
+  border-radius:
+    var(--sh-r)
+    var(--sh-r)
+    calc(var(--sh-r) + var(--sh-d))
+    var(--sh-r) !important;
+  background: var(--sh-color) !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+#contact .contact-panel::after {
+  content: none !important;
+  display: none !important;
 }
 
 @media screen and (max-width: 999px) {
@@ -387,15 +431,13 @@
    7. 125% DPI SUBPIXEL PARITY GUARD (1.15dppx - 1.4dppx)
       At 1.25x scaling, 3px CSS borders equal 3.75 device pixels, which causes
       fractional-Y top edges to paint 3 dark pixels while integer-X left edges
-      paint 4 dark pixels. Using an exact 4.000 device-pixel inset stroke
-      (3.2px = 4 / 1.25) guarantees identical 4===4 thickness on all 4 sides
-      at every scroll position.
+      paint 4 dark pixels. Using exact device-pixel widths guarantees identical
+      thickness on all 4 sides at every scroll position.
    ---------------------------------------------------------------------------- */
 @media (min-resolution: 1.15dppx) and (max-resolution: 1.4dppx) {
   #about .about-polaroid::after,
   #about .about-folder-body::after,
-  #projects .projects-static > .project-tile::after,
-  #contact .contact-panel::after {
+  #projects .projects-static > .project-tile::after {
     border: 0 !important;
     padding: 1px !important;
     background-clip: content-box !important;
@@ -404,5 +446,9 @@
 
   #about .about-polaroid {
     margin-right: -3.3px;
+  }
+
+  #contact .contact-panel {
+    --sh-face-b: 4px;
   }
 }
