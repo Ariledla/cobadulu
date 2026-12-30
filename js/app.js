@@ -357,7 +357,7 @@
     });
 
     /* =================================================
-       CLOSE BUTTON
+       CLOSE BUTTON (X ONLY — BACKDROP CLICK DOES NOT CLOSE)
        ================================================= */
 
     closeButton?.addEventListener(
@@ -366,29 +366,7 @@
     );
 
     /* =================================================
-       CLICK BACKDROP
-       ================================================= */
-
-    backdrop?.addEventListener(
-      "click",
-      closeCaseStudy
-    );
-
-    /* =================================================
-       CLICK OUTSIDE PANEL
-       ================================================= */
-
-    modal.addEventListener(
-      "click",
-      event => {
-        if (event.target === modal) {
-          closeCaseStudy();
-        }
-      }
-    );
-
-    /* =================================================
-       ESCAPE KEY AND FOCUS MANAGEMENT
+       FOCUS MANAGEMENT (TAB TRAP; X BUTTON REQUIRED TO CLOSE)
        ================================================= */
 
     modal.addEventListener(
@@ -396,8 +374,6 @@
       event => {
         if (event.key === "Escape") {
           event.preventDefault();
-
-          closeCaseStudy();
           return;
         }
 

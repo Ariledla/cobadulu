@@ -212,12 +212,8 @@
       return;
     }
 
-    // 3. Journey Detail Modal close (via X button or clicking dark backdrop)
+    // 3. Journey Detail Modal close (strictly via X button only; blurred backdrop stays open)
     if (event.target.closest('[data-journey-close]')) {
-      closeJourneyModal();
-      return;
-    }
-    if (event.target.id === 'journey-detail-dialog' && event.target.open) {
       closeJourneyModal();
       return;
     }
@@ -232,4 +228,15 @@
     dialog.setAttribute('aria-label', button.dataset.certificatePreview + ' preview');
     dialog.showModal();
   });
+
+  // Prevent Esc / native cancel from dismissing Journey or Certificate dialogs without clicking X
+  document.addEventListener('cancel', event => {
+    const target = event.target;
+    if (
+      target instanceof HTMLDialogElement &&
+      (target.id === 'journey-detail-dialog' || target.classList.contains('certificate-dialog'))
+    ) {
+      event.preventDefault();
+    }
+  }, true);
 })();
