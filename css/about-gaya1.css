@@ -982,6 +982,12 @@
   box-shadow: none !important;
 }
 
+.journey-modal-close:active,
+.journey-modal-close:focus-visible {
+  background: #FD6325;
+  color: #F4EBD7;
+}
+
 .journey-modal-close svg {
   width: 20px;
   height: 20px;
@@ -990,7 +996,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .journey-modal-close:hover {
-    background: #145339;
+    background: #FD6325;
     color: #F4EBD7;
     transform: scale(1.04);
   }
