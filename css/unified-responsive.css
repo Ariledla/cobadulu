@@ -1547,7 +1547,7 @@
 }
 
 #contact .contact-list .contact-shine.is-shining::before {
-  animation: contactShineOnce 2.6s cubic-bezier(0.32, 0.04, 0.28, 0.96) forwards !important;
+  animation: contactShineOnce 4s cubic-bezier(0.28, 0.04, 0.28, 0.96) forwards !important;
 }
 
 @media (hover: hover) and (pointer: fine) {

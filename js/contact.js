@@ -1883,7 +1883,7 @@
       shineEls.length &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      const SWEEP_MS = 2600;
+      const SWEEP_MS = 4000;
       const PAUSE_MIN = 3000;
       const PAUSE_MAX = 5000;
       const randPause = () => PAUSE_MIN + Math.random() * (PAUSE_MAX - PAUSE_MIN);
