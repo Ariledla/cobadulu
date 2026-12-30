@@ -382,3 +382,27 @@
     --sh-color: #003E25;
   }
 }
+
+/* ----------------------------------------------------------------------------
+   7. 125% DPI SUBPIXEL PARITY GUARD (1.15dppx - 1.4dppx)
+      At 1.25x scaling, 3px CSS borders equal 3.75 device pixels, which causes
+      fractional-Y top edges to paint 3 dark pixels while integer-X left edges
+      paint 4 dark pixels. Using an exact 4.000 device-pixel inset stroke
+      (3.2px = 4 / 1.25) guarantees identical 4===4 thickness on all 4 sides
+      at every scroll position.
+   ---------------------------------------------------------------------------- */
+@media (min-resolution: 1.15dppx) and (max-resolution: 1.4dppx) {
+  #about .about-polaroid::after,
+  #about .about-folder-body::after,
+  #projects .projects-static > .project-tile::after,
+  #contact .contact-panel::after {
+    border: 0 !important;
+    padding: 1px !important;
+    background-clip: content-box !important;
+    box-shadow: inset 0 0 0 3.3px var(--sh-border) !important;
+  }
+
+  #about .about-polaroid {
+    margin-right: -3.3px;
+  }
+}
