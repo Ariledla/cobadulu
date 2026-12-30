@@ -27,7 +27,26 @@
   color: #003E25 !important;
 }
 
+@keyframes commentBorderMarch {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes commentDotCycle {
+  0%, 38%, 100% {
+    background-color: #003E25;
+  }
+  48%, 86% {
+    background-color: #FD6325;
+  }
+}
+
 #contact .comment-count {
+  position: relative !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -35,9 +54,9 @@
   flex: 0 0 auto !important;
   width: auto !important;
   min-width: 0 !important;
-  height: auto !important;
-  min-height: 26px !important;
-  padding: 5px 11px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 12px !important;
   background: #EFE5CE !important;
   border: 0 !important;
   border-radius: 999px !important;
@@ -49,16 +68,64 @@
   line-height: 1 !important;
   font-variant-numeric: tabular-nums !important;
   white-space: nowrap !important;
+  overflow: visible !important;
 }
 
 #contact .comment-count::before {
-  content: "" !important;
+  content: none !important;
+  display: none !important;
+}
+
+#contact .comment-count-border {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+  display: block !important;
+}
+
+#contact .comment-count-border rect {
+  x: 1px;
+  y: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  rx: 13px;
+  ry: 13px;
+  fill: none !important;
+  stroke: #003E25 !important;
+  stroke-width: 1.6px !important;
+  stroke-linecap: round !important;
+  stroke-dasharray: 4.5 5.5 !important;
+  animation: commentBorderMarch 1.4s linear infinite !important;
+}
+
+#contact .comment-count-dot {
+  position: relative !important;
+  z-index: 1 !important;
   display: block !important;
   flex: 0 0 6.5px !important;
   width: 6.5px !important;
   height: 6.5px !important;
   border-radius: 50% !important;
-  background: #FD6325 !important;
+  background-color: #003E25;
+  animation: commentDotCycle 2.4s ease-in-out infinite !important;
+}
+
+#contact .comment-count-num {
+  position: relative !important;
+  z-index: 1 !important;
+  display: inline-block !important;
+  color: #003E25 !important;
+  line-height: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contact .comment-count-border rect,
+  #contact .comment-count-dot {
+    animation: none !important;
+  }
 }
 
 /* Comments follow the portfolio's paper cards, with a readable dated header. */
