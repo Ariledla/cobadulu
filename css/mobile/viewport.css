@@ -18,7 +18,7 @@
      ever peeks underneath the green footer on iOS safe-area or bounce. */
   html {
     background-color: #003E25 !important;
-    background-image: linear-gradient(to bottom, #E2D7B9 0%, #E2D7B9 18%, #003E25 18%, #003E25 100%) !important;
+    background-image: none !important;
     overflow-x: visible;
     overflow-y: visible;
     scroll-behavior: auto;
@@ -96,6 +96,9 @@
     max-width: 100% !important;
     margin-inline: 0 !important;
     background-color: #003E25 !important;
+  }
+
+  #footer-root .site-footer {
     overflow-x: clip;
   }
 
