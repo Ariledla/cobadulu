@@ -307,11 +307,12 @@
 }
 
 #about .about-sticker.rot-a { --anim-delay: 0s; }
-#about .about-sticker.rot-b { --anim-delay: -0.7s; }
-#about .about-sticker.rot-c { --anim-delay: -1.4s; }
-#about .about-sticker.rot-d { --anim-delay: -2.1s; }
-#about .about-sticker.rot-e { --anim-delay: -2.8s; }
-#about .about-sticker.rot-f { --anim-delay: -3.5s; }
+#about .about-sticker.rot-b { --anim-delay: -0.6s; }
+#about .about-sticker.rot-c { --anim-delay: -1.2s; }
+#about .about-sticker.rot-d { --anim-delay: -1.8s; }
+#about .about-sticker.rot-e { --anim-delay: -2.4s; }
+#about .about-sticker.rot-f { --anim-delay: -3.0s; }
+#about .about-sticker.rot-g { --anim-delay: -3.6s; }
 
 #about.is-offscreen .about-sticker,
 #about.is-offscreen .about-sticker::before {
@@ -503,8 +504,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 15px;
   padding-left: var(--rail-pad);
+  padding-right: 4px;
+  padding-bottom: 4px;
 }
 
 #about .about-journey-list::before {
@@ -525,7 +528,7 @@
   position: absolute;
   left: var(--rail-x);
   transform: translateX(-50%);
-  top: -12px;
+  top: -15px;
   bottom: 50%;
   width: 3px;
   background: #003E25;
@@ -539,7 +542,7 @@
   left: var(--rail-x);
   transform: translateX(-50%);
   top: 50%;
-  bottom: -12px;
+  bottom: -15px;
   width: 3px;
   background: #003E25;
   z-index: 1;
@@ -799,7 +802,9 @@
 #about .about-cert-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 15px;
+  padding-right: 4px;
+  padding-bottom: 4px;
 }
 
 #about .about-cert-row {
