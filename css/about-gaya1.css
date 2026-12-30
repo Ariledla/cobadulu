@@ -865,9 +865,9 @@
 }
 
 .journey-dialog::backdrop {
-  background: rgba(0, 26, 16, 0.62);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: rgba(8, 27, 21, 0.58);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
 }
 
 .journey-modal-card {
@@ -882,6 +882,9 @@
   padding: clamp(20px, 2.5vw, 28px);
   font-family: "Manrope", Arial, sans-serif;
   outline: none !important;
+  isolation: isolate;
+  contain: layout paint;
+  transform: translate3d(0, 0, 0);
 }
 
 .journey-modal-card:focus,
@@ -972,7 +975,8 @@
   box-shadow: none !important;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: background-color 140ms ease, transform 140ms ease;
+  transform: none !important;
+  transition: none !important;
 }
 
 .journey-modal-close:focus,
@@ -992,13 +996,13 @@
   width: 20px;
   height: 20px;
   flex: 0 0 20px;
+  pointer-events: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .journey-modal-close:hover {
     background: #FD6325;
     color: #F4EBD7;
-    transform: scale(1.04);
   }
 }
 

@@ -59,7 +59,7 @@
   color: #E2D7B9;
   outline: none !important;
   outline-offset: 0 !important;
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: none !important;
 }
 .case-study-close:is(:hover, :active, :focus-visible) {
   background: #FD6325;
