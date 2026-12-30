@@ -1653,3 +1653,53 @@
     font-size: clamp(42px, 11.8vw, 66px) !important;
   }
 }
+
+/* ============================================================================
+   5. ZOOM-OUT / ULTRAWIDE SIDE-MARGIN ROAMING GHOSTS (G02: 165px, up to 40)
+      Pure GPU opacity + transform transitions; zero layout or pointer impact.
+   ============================================================================ */
+#main-root {
+  position: relative;
+}
+
+.margin-ghosts-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.margin-ghost-item {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  --mg-flip: 1;
+  transform: translate3d(0, 14px, 0) scale(calc(0.92 * var(--mg-flip)), 0.92);
+  transition:
+    opacity 1.15s cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 1.15s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.margin-ghost-item.is-visible {
+  opacity: 0.94;
+  transform: translate3d(0, 0, 0) scale(var(--mg-flip), 1);
+}
+
+.margin-ghost-item.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scale(calc(0.95 * var(--mg-flip)), 0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .margin-ghosts-layer {
+    display: none !important;
+  }
+}
