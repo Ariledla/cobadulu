@@ -132,13 +132,14 @@
     }
     #contact .contact-list .contact-item:hover::after {
       background-color: #003E25 !important;
+      background-clip: border-box !important;
       border-color: #003E25 !important;
     }
     #contact .contact-list .contact-item:hover .contact-item-text h3 {
       color: #FFFFFF !important;
     }
     #contact .contact-list .contact-item:hover .contact-item-main::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
       transform: translate3d(1px, -1px, 0) !important;
     }
   }
@@ -153,13 +154,14 @@
   }
   #contact .contact-list .contact-item:active::after {
     background-color: #003E25 !important;
+    background-clip: border-box !important;
     border-color: #003E25 !important;
   }
   #contact .contact-list .contact-item:active .contact-item-text h3 {
     color: #FFFFFF !important;
   }
   #contact .contact-list .contact-item:active .contact-item-main::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
   }
   #contact .contact-list .contact-item-main {
     position: relative !important;
@@ -210,17 +212,18 @@
   #contact .contact-list .contact-item-main::after {
     content: "" !important;
     display: inline-block !important;
-    flex: 0 0 13px !important;
-    width: 13px !important;
-    height: 13px !important;
-    margin: 0 0 0 1px !important;
+    flex: 0 0 13.5px !important;
+    width: 13.5px !important;
+    height: 13.5px !important;
+    margin: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     background-color: transparent !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003E25' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003E25' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-    background-size: 13px 13px !important;
+    background-size: 100% 100% !important;
+    transform: translate3d(0, 0.5px, 0) !important;
   }
   #contact .contact-right {
     padding: 3px 6px 6px 0 !important;

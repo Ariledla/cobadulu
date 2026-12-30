@@ -33,7 +33,7 @@
   --sh-rbr: var(--sh-r);
   --sh-rbl: var(--sh-r);
   --sh-l: var(--sh-d);
-  --sh-face-b: 2.6px;
+  --sh-face-b: 3px;
   --sh-border: #003E25;
   --sh-color: #003E25;
 }
@@ -117,19 +117,19 @@
   position: absolute !important;
   inset: 0 !important;
   box-sizing: border-box !important;
-  border: 0 !important;
-  padding: 1px !important;
+  border: var(--sh-face-b) solid var(--sh-border) !important;
+  padding: 0 !important;
   border-radius:
     var(--sh-rtl)
     var(--sh-rtr)
     var(--sh-rbr)
     var(--sh-rbl) !important;
   background: var(--sh-bg) !important;
-  background-clip: content-box !important;
-  box-shadow: inset 0 0 0 var(--sh-face-b) var(--sh-border) !important;
+  background-clip: padding-box !important;
+  box-shadow: none !important;
   z-index: -1 !important;
   pointer-events: none !important;
-  transition: background-color 150ms ease, box-shadow 150ms ease !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
 }
 
 /* ----------------------------------------------------------------------------
@@ -141,14 +141,14 @@
 #about .about-polaroid {
   position: relative !important;
   --sh-d: 7px;
-  --sh-face-b: 2.6px;
+  --sh-face-b: 3px;
   --sh-r: 24px;
   --sh-bg: #EFE5CE;
 }
 
 #about .about-folder-body {
   --sh-d: 7px;
-  --sh-face-b: 2.6px;
+  --sh-face-b: 3px;
   --sh-r: 24px;
   --sh-bg: #F4EBD7;
 }
@@ -177,13 +177,13 @@
 @media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
   #about .about-folder-body {
     --sh-d: 5px;
-    --sh-face-b: 2.8px;
+    --sh-face-b: 3px;
     --sh-r: 18px;
   }
 
   #about .about-polaroid {
     --sh-d: 6px;
-    --sh-face-b: 2.8px;
+    --sh-face-b: 3px;
     --sh-r: 16px;
     --sh-bg: #F4EBD7;
   }
@@ -196,7 +196,7 @@
 #about .about-cert-row {
   position: relative !important;
   --sh-d: 4px;
-  --sh-face-b: 2.2px;
+  --sh-face-b: 2px;
   --sh-r: 15px;
   --sh-bg: #EFE5CE;
   --sh-border: #003E25;
@@ -232,7 +232,7 @@
 #about .about-cert-btn {
   position: relative !important;
   --sh-d: 2.5px;
-  --sh-face-b: 1.8px;
+  --sh-face-b: 2px;
   --sh-r: 10px;
   --sh-bg: #FBF5E8;
   --sh-border: #003E25;
@@ -244,6 +244,12 @@
   #about .about-detail-btn:hover,
   #about .about-cert-btn:hover {
     --sh-bg: #003E25;
+  }
+
+  #about .about-action-btn:hover::after,
+  #about .about-detail-btn:hover::after,
+  #about .about-cert-btn:hover::after {
+    background-clip: border-box !important;
   }
 
   #about .about-action-btn:hover::before,
@@ -259,6 +265,12 @@
   --sh-bg: #003E25;
 }
 
+#about .about-action-btn:active::after,
+#about .about-detail-btn:active::after,
+#about .about-cert-btn:active::after {
+  background-clip: border-box !important;
+}
+
 #about .about-action-btn:active::before,
 #about .about-detail-btn:active::before,
 #about .about-cert-btn:active::before {
@@ -271,7 +283,7 @@
 #projects .projects-static > .project-tile {
   position: relative !important;
   --sh-d: 6px;
-  --sh-face-b: 2.6px;
+  --sh-face-b: 3px;
   --sh-r: 22px;
   --sh-bg: #F4EBD7;
   --sh-border: #003E25;
@@ -287,7 +299,7 @@
 #projects .p6-cta.project-link {
   position: relative !important;
   --sh-d: 4px;
-  --sh-face-b: 2.2px;
+  --sh-face-b: 2px;
   --sh-r: 13px;
   --sh-bg: #FBF5E8;
   --sh-border: #003E25;
@@ -299,6 +311,10 @@
     --sh-bg: #003E25;
   }
 
+  #projects .project-tile.pc-active .p6-cta.project-link:hover::after {
+    background-clip: border-box !important;
+  }
+
   #projects .project-tile.pc-active .p6-cta.project-link:hover::before {
     opacity: 0 !important;
   }
@@ -308,6 +324,10 @@
   --sh-bg: #003E25;
 }
 
+#projects .p6-cta.project-link:active::after {
+  background-clip: border-box !important;
+}
+
 #projects .p6-cta.project-link:active::before {
   opacity: 0 !important;
 }
@@ -315,7 +335,7 @@
 @media screen and (max-width: 767px), screen and (orientation: landscape) and (max-width: 932px) and (max-height: 500px) {
   #projects .projects-static > .project-tile {
     --sh-d: 5px;
-    --sh-face-b: 2.8px;
+    --sh-face-b: 3px;
     --sh-r: 18px;
   }
 
@@ -334,7 +354,7 @@
 #contact .contact-panel {
   position: relative !important;
   --sh-d: 7px;
-  --sh-face-b: 2.6px;
+  --sh-face-b: 3px;
   --sh-r: 18px;
   --sh-bg: #F5ECD8;
   --sh-border: #003E25;
@@ -344,7 +364,7 @@
 @media screen and (max-width: 999px) {
   #contact .contact-panel {
     --sh-d: 5px;
-    --sh-face-b: 2.8px;
+    --sh-face-b: 3px;
   }
 }
 
@@ -355,7 +375,7 @@
   #home .hero-mobile-stamp {
     position: relative !important;
     --sh-d: 3px;
-    --sh-face-b: 2.2px;
+    --sh-face-b: 2px;
     --sh-r: 8px;
     --sh-bg: #F4EBD7;
     --sh-border: #003E25;

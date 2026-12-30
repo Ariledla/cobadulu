@@ -27,18 +27,27 @@
   color: #003E25 !important;
 }
 
-@keyframes commentBorderMarch {
+@keyframes commentOrbitArcs {
   from {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: 6;
   }
   to {
-    stroke-dashoffset: -10;
+    stroke-dashoffset: -44;
+  }
+}
+
+@keyframes commentOrbitDots {
+  from {
+    stroke-dashoffset: -35;
+  }
+  to {
+    stroke-dashoffset: -85;
   }
 }
 
 @keyframes commentDotCycle {
   0%, 38%, 100% {
-    background-color: #003E25;
+    background-color: #FFFFFF;
   }
   48%, 86% {
     background-color: #FD6325;
@@ -53,17 +62,17 @@
   gap: 6px !important;
   flex: 0 0 auto !important;
   width: auto !important;
-  min-width: 0 !important;
-  height: 28px !important;
-  min-height: 28px !important;
-  padding: 0 12px !important;
-  background: #EFE5CE !important;
+  min-width: 54px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 14px !important;
+  background: #003E25 !important;
   border: 0 !important;
   border-radius: 999px !important;
   box-shadow: none !important;
-  color: #003E25 !important;
+  color: #FFFFFF !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
-  font-size: 12px !important;
+  font-size: 12.5px !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   font-variant-numeric: tabular-nums !important;
@@ -78,9 +87,9 @@
 
 #contact .comment-count-border {
   position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+  inset: 2.5px !important;
+  width: calc(100% - 5px) !important;
+  height: calc(100% - 5px) !important;
   pointer-events: none !important;
   overflow: visible !important;
   display: block !important;
@@ -91,14 +100,32 @@
   y: 1px;
   width: calc(100% - 2px);
   height: calc(100% - 2px);
-  rx: 13px;
-  ry: 13px;
+  rx: 11.5px;
+  ry: 11.5px;
   fill: none !important;
-  stroke: #003E25 !important;
-  stroke-width: 1.6px !important;
+}
+
+#contact .comment-count-border .comment-orbit-track {
+  stroke: rgba(255, 255, 255, 0.2) !important;
+  stroke-width: 1px !important;
+}
+
+#contact .comment-count-border .comment-orbit-arcs {
+  stroke: #FFFFFF !important;
+  stroke-width: 1.65px !important;
   stroke-linecap: round !important;
-  stroke-dasharray: 4.5 5.5 !important;
-  animation: commentBorderMarch 1.4s linear infinite !important;
+  stroke-dasharray: 32 18 !important;
+  stroke-dashoffset: 6;
+  animation: commentOrbitArcs 3.6s linear infinite !important;
+}
+
+#contact .comment-count-border .comment-orbit-dots {
+  stroke: #FFFFFF !important;
+  stroke-width: 2.6px !important;
+  stroke-linecap: round !important;
+  stroke-dasharray: 0.1 49.9 !important;
+  stroke-dashoffset: -35;
+  animation: commentOrbitDots 3.6s linear infinite !important;
 }
 
 #contact .comment-count-dot {
@@ -109,7 +136,7 @@
   width: 6.5px !important;
   height: 6.5px !important;
   border-radius: 50% !important;
-  background-color: #003E25;
+  background-color: #FFFFFF;
   animation: commentDotCycle 2.4s ease-in-out infinite !important;
 }
 
@@ -117,12 +144,13 @@
   position: relative !important;
   z-index: 1 !important;
   display: inline-block !important;
-  color: #003E25 !important;
+  color: #FFFFFF !important;
   line-height: 1 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #contact .comment-count-border rect,
+  #contact .comment-count-border .comment-orbit-arcs,
+  #contact .comment-count-border .comment-orbit-dots,
   #contact .comment-count-dot {
     animation: none !important;
   }

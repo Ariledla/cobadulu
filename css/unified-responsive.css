@@ -490,7 +490,7 @@
   }
 
   #contact .contact-list .contact-item::after {
-    border-width: 2.2px !important;
+    border-width: 3px !important;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -507,6 +507,7 @@
 
     #contact .contact-list .contact-item:hover::after {
       background-color: #003E25 !important;
+      background-clip: border-box !important;
       border-color: #003E25 !important;
     }
 
@@ -515,7 +516,7 @@
     }
 
     #contact .contact-list .contact-item:hover .contact-item-main::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
       transform: translate3d(1.5px, -1.5px, 0) !important;
     }
   }
@@ -533,6 +534,7 @@
 
   #contact .contact-list .contact-item:active::after {
     background-color: #003E25 !important;
+    background-clip: border-box !important;
     border-color: #003E25 !important;
   }
 
@@ -541,7 +543,7 @@
   }
 
   #contact .contact-list .contact-item:active .contact-item-main::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
   }
 
   #contact .contact-list .contact-item-main {
@@ -551,15 +553,15 @@
     flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: clamp(11px, 0.95vw, 14px) !important;
+    gap: clamp(10px, 0.9vw, 13px) !important;
     width: auto !important;
     padding-right: 0 !important;
   }
 
   #contact .contact-list .contact-item-logo {
-    flex: 0 0 clamp(30px, 2.45vw, 40px) !important;
-    width: clamp(30px, 2.45vw, 40px) !important;
-    height: clamp(30px, 2.45vw, 40px) !important;
+    flex: 0 0 clamp(28px, 2.3vw, 38px) !important;
+    width: clamp(28px, 2.3vw, 38px) !important;
+    height: clamp(28px, 2.3vw, 38px) !important;
     min-width: 0 !important;
     padding: 0 !important;
     background: transparent !important;
@@ -599,17 +601,18 @@
   #contact .contact-list .contact-item-main::after {
     content: "" !important;
     display: inline-block !important;
-    flex: 0 0 clamp(16px, 1.2vw, 19px) !important;
-    width: clamp(16px, 1.2vw, 19px) !important;
-    height: clamp(16px, 1.2vw, 19px) !important;
-    margin: 0 0 0 2px !important;
+    flex: 0 0 clamp(17.5px, 1.42vw, 22.5px) !important;
+    width: clamp(17.5px, 1.42vw, 22.5px) !important;
+    height: clamp(17.5px, 1.42vw, 22.5px) !important;
+    margin: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     background-color: transparent !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003E25' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003E25' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
     background-size: 100% 100% !important;
+    transform: translate3d(0, 0.5px, 0) !important;
     transition: transform 160ms ease !important;
   }
 
@@ -945,6 +948,10 @@
     -webkit-backface-visibility: hidden;
   }
 
+  #contact .contact-list .contact-item::after {
+    border-width: 3px !important;
+  }
+
   @media (hover: hover) and (pointer: fine) {
     #contact .contact-list .contact-item:hover {
       animation: none !important;
@@ -959,6 +966,7 @@
 
     #contact .contact-list .contact-item:hover::after {
       background-color: #003E25 !important;
+      background-clip: border-box !important;
       border-color: #003E25 !important;
     }
 
@@ -967,7 +975,7 @@
     }
 
     #contact .contact-list .contact-item:hover .contact-item-main::after {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
       transform: translate3d(1.5px, -1.5px, 0) !important;
     }
   }
@@ -985,6 +993,7 @@
 
   #contact .contact-list .contact-item:active::after {
     background-color: #003E25 !important;
+    background-clip: border-box !important;
     border-color: #003E25 !important;
   }
 
@@ -993,7 +1002,7 @@
   }
 
   #contact .contact-list .contact-item:active .contact-item-main::after {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
   }
 
   #contact .contact-list .contact-item-main {
@@ -1002,6 +1011,7 @@
     display: inline-flex !important;
     flex-direction: row !important;
     align-items: center !important;
+    justify-content: center !important;
     gap: 9px !important;
     width: auto !important;
     padding-right: 0 !important;
@@ -1030,15 +1040,17 @@
   #contact .contact-list .contact-item-main::after {
     content: "" !important;
     display: inline-block !important;
-    width: 14px !important;
-    height: 14px !important;
-    margin-left: 2px !important;
+    flex: 0 0 15px !important;
+    width: 15px !important;
+    height: 15px !important;
+    margin: 0 !important;
     border: 0 !important;
     background-color: transparent !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003E25' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M9 6h9v9'/%3E%3C/svg%3E") !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23003E25' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 19.5 19.5 4.5M7 4.5h12.5V17'/%3E%3C/svg%3E") !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-    background-size: 14px 14px !important;
+    background-size: 100% 100% !important;
+    transform: translate3d(0, 0.5px, 0) !important;
     transition: transform 160ms ease !important;
   }
 
@@ -1472,7 +1484,7 @@
   background-color: #F4EBD7 !important;
   background-clip: padding-box !important;
   background-image: none !important;
-  border: 2px solid #003E25 !important;
+  border: 3px solid #003E25 !important;
   z-index: 1 !important;
   pointer-events: none !important;
   transition: background-color 160ms ease, border-color 160ms ease !important;
