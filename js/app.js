@@ -90,7 +90,7 @@
     },
     {
       id: "contact",
-      file: "sections/contact.html"
+      file: "sections/contact.html?v=20261231-proflock"
     }
   ];
 

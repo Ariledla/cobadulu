@@ -1135,6 +1135,74 @@
   line-height: 1;
 }
 
+.cs-m08-av-preview.is-light-bg,
+.cs-p01-av.is-light-bg {
+  color: #003E25 !important;
+}
+
+.cs-m08-row-top.is-locked {
+  background: #EFE5CE;
+}
+
+.cs-m08-row-top.is-locked input {
+  cursor: default;
+  pointer-events: none;
+  color: #003E25;
+  opacity: 1;
+  -webkit-text-fill-color: #003E25;
+}
+
+.cs-m08-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #003E25;
+  color: #F4EBD7;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.cs-m08-lock-badge[hidden] {
+  display: none !important;
+}
+
+.cs-m08-lock-badge svg {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+}
+
+.cs-m08-lock-note {
+  margin: 1px 0 0;
+  padding: 0 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #C24614;
+}
+
+.cs-m08-lock-note.is-locked {
+  color: #3D5F52;
+}
+
+.cs-m08-lock-note svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  margin-top: 1.5px;
+}
+
 .cs-m08-row-bot {
   display: flex;
   align-items: center;

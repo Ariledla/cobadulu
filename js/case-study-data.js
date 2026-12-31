@@ -8,6 +8,7 @@
   'use strict';
 
   const STORAGE_PREFIX = 'portfolioWorkEngagement_v1_';
+  const PROFILE_STORAGE_KEY = 'portfolioVisitorProfile_v1';
 
   const HEART_FILL = '<svg viewBox="0 0 24 24" fill="#FD6325" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/></svg>';
   const HEART_OUTLINE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20.6l-1.35-1.23C5.8 14.95 2.6 12.05 2.6 8.5 2.6 5.65 4.82 3.5 7.6 3.5c1.62 0 3.18.78 4.4 2.05 1.22-1.27 2.78-2.05 4.4-2.05 2.78 0 5 2.15 5 5 0 3.55-3.2 6.45-8.05 10.87L12 20.6Z"/></svg>';
@@ -15,7 +16,49 @@
   const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
   const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
   const CLOSE_X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+  const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V8Z"/></svg>';
   const AVATAR_PALETTE = ['#003E25', '#2E6495', '#7A2816', '#B57B3F', '#5E7C69', '#A84256'];
+
+  function loadLockedProfile() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || 'null');
+      if (raw && raw.locked && raw.name && raw.initials && raw.color) {
+        return {
+          name: String(raw.name).trim(),
+          initials: String(raw.initials).trim().slice(0, 2).toUpperCase(),
+          color: String(raw.color).trim(),
+          locked: true
+        };
+      }
+    } catch {}
+    return null;
+  }
+
+  function saveLockedProfile(profile) {
+    try {
+      localStorage.setItem(
+        PROFILE_STORAGE_KEY,
+        JSON.stringify({
+          name: profile.name,
+          initials: profile.initials,
+          color: profile.color,
+          locked: true,
+          lockedAt: new Date().toISOString()
+        })
+      );
+      window.dispatchEvent(new CustomEvent('portfolioProfileLocked', { detail: profile }));
+    } catch {}
+  }
+
+  function isLightHex(hex) {
+    const clean = String(hex || '').replace('#', '').trim();
+    const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+    if (!/^[0-9a-fA-F]{6}$/.test(full)) return false;
+    const r = parseInt(full.slice(0, 2), 16);
+    const g = parseInt(full.slice(2, 4), 16);
+    const b = parseInt(full.slice(4, 6), 16);
+    return 0.299 * r + 0.587 * g + 0.114 * b > 175;
+  }
 
   const PROJECTS = {
     'project-01': {
@@ -688,12 +731,14 @@
                 <div class="cs-m08-row-top">
                   <span class="cs-m08-av-preview" aria-hidden="true">U</span>
                   <input type="text" class="cs-p01-name-inp" maxlength="36" placeholder="Your name..." autocomplete="off" spellcheck="false" aria-label="Your name">
+                  <span class="cs-m08-lock-badge" hidden>${LOCK_SVG}<span>Locked</span></span>
                 </div>
                 <div class="cs-m08-row-bot">
                   <input type="text" class="cs-p01-msg-inp" maxlength="240" placeholder="Write a comment..." autocomplete="off" aria-label="Write a comment">
                   <button type="submit" class="cs-m08-post">Post</button>
                 </div>
               </div>
+              <p class="cs-m08-lock-note">${LOCK_SVG}<span>Your avatar &amp; name stay permanent on this browser after your first post.</span></p>
               <p class="cs-p01-err" hidden></p>
             </form>
           </div>
@@ -715,10 +760,45 @@
     const closeM08Btn = root.querySelector('.cs-m08-close');
     const listEl = root.querySelector('.cs-m08-well');
     const formEl = root.querySelector('.cs-m08-form');
+    const topRow = root.querySelector('.cs-m08-row-top');
     const avPreview = root.querySelector('.cs-m08-av-preview');
     const nameInp = root.querySelector('.cs-p01-name-inp');
+    const lockBadge = root.querySelector('.cs-m08-lock-badge');
+    const lockNote = root.querySelector('.cs-m08-lock-note');
     const msgInp = root.querySelector('.cs-p01-msg-inp');
     const errEl = root.querySelector('.cs-p01-err');
+
+    let lockedProfile = loadLockedProfile();
+
+    function applyM08LockedProfile(profile) {
+      if (!profile || !profile.locked) return;
+      lockedProfile = profile;
+      topRow.classList.add('is-locked');
+      avPreview.textContent = profile.initials;
+      avPreview.style.background = profile.color;
+      avPreview.classList.toggle('is-light-bg', isLightHex(profile.color));
+      nameInp.value = profile.name;
+      nameInp.readOnly = true;
+      nameInp.tabIndex = -1;
+      if (lockBadge) lockBadge.hidden = false;
+      if (lockNote) {
+        lockNote.classList.add('is-locked');
+        lockNote.innerHTML = `${LOCK_SVG}<span>Profile permanently locked on this browser for future comments.</span>`;
+      }
+    }
+
+    if (lockedProfile) {
+      applyM08LockedProfile(lockedProfile);
+    }
+
+    const onProfileLocked = e => {
+      if (!root.isConnected) return;
+      const incoming = e.detail || loadLockedProfile();
+      if (incoming && incoming.locked) applyM08LockedProfile(incoming);
+    };
+    window.removeEventListener('portfolioProfileLocked', window.__csProfileLockHandler);
+    window.__csProfileLockHandler = onProfileLocked;
+    window.addEventListener('portfolioProfileLocked', onProfileLocked);
 
     function updateSlide(nextIdx) {
       index = Math.max(0, Math.min(total - 1, nextIdx));
@@ -746,7 +826,7 @@
 
       listEl.innerHTML = state.comments.map((c, idx) => `
         <article class="cs-p01-card" data-cidx="${idx}">
-          <div class="cs-p01-av" style="background:${escapeHtml(c.color || '#003E25')};">${escapeHtml(c.initials || getInitials(c.name))}</div>
+          <div class="cs-p01-av ${isLightHex(c.color || '#003E25') ? 'is-light-bg' : ''}" style="background:${escapeHtml(c.color || '#003E25')};">${escapeHtml(c.initials || getInitials(c.name))}</div>
           <div class="cs-p01-cbody">
             <div class="cs-p01-ctop">
               <span class="cs-p01-cname">${escapeHtml(c.name)}</span>
@@ -786,9 +866,12 @@
     });
 
     nameInp.addEventListener('input', () => {
+      if (lockedProfile) return;
       const val = nameInp.value.trim();
+      const color = val ? pickColor(val) : '#003E25';
       avPreview.textContent = val ? getInitials(val) : 'U';
-      avPreview.style.background = val ? pickColor(val) : '#003E25';
+      avPreview.style.background = color;
+      avPreview.classList.toggle('is-light-bg', isLightHex(color));
     });
 
     root.addEventListener('click', e => {
@@ -816,7 +899,8 @@
 
     formEl.addEventListener('submit', e => {
       e.preventDefault();
-      const name = nameInp.value.trim();
+      const activeProfile = loadLockedProfile() || lockedProfile;
+      const name = activeProfile ? activeProfile.name : nameInp.value.trim();
       const text = msgInp.value.trim();
       if (name.length < 2) {
         errEl.textContent = 'Please enter your name (min. 2 characters).';
@@ -831,10 +915,17 @@
         return;
       }
       errEl.hidden = true;
+      const initials = activeProfile ? activeProfile.initials : getInitials(name);
+      const color = activeProfile ? activeProfile.color : pickColor(name);
+      if (!activeProfile) {
+        lockedProfile = { name, initials, color, locked: true };
+        saveLockedProfile(lockedProfile);
+        applyM08LockedProfile(lockedProfile);
+      }
       state.comments.unshift({
         name,
-        initials: getInitials(name),
-        color: pickColor(name),
+        initials,
+        color,
         text,
         likes: 0,
         liked: false,

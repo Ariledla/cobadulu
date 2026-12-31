@@ -366,12 +366,17 @@
 
                 <div class="form-group">
 
-                  <label for="contactName">
+                  <label for="contactName" class="contact-label-row">
 
-                    Name
+                    <span class="contact-label-text">
+                      Name
+                      <span class="required-star">
+                        *
+                      </span>
+                    </span>
 
-                    <span>
-                      *
+                    <span class="field-lock-badge" id="contactNameLockBadge" hidden>
+                      Locked
                     </span>
 
                   </label>
@@ -448,7 +453,8 @@
                       >
 
                       <span class="avatar-edit-badge" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                        <svg class="avatar-pencil-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                        <svg class="avatar-lock-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V8Z"/></svg>
                       </span>
 
                     </label>
@@ -456,12 +462,21 @@
 
                     <div class="profile-builder-copy">
 
-                      <strong>
-                        Profile avatar
-                      </strong>
+                      <div class="profile-title-row">
+                        <strong>
+                          Profile avatar
+                        </strong>
+                        <span class="profile-lock-badge" id="profileLockBadge" hidden>
+                          Permanent
+                        </span>
+                      </div>
 
-                      <p>
+                      <p id="profileBuilderHelper">
                         Click circle to edit initials
+                      </p>
+
+                      <p class="profile-lock-note" id="profileLockNote">
+                        Saved permanently on this browser after your first message.
                       </p>
 
                     </div>

@@ -6,8 +6,58 @@
 
 (() => {
 
-  const STORAGE_KEY =
+  const LEGACY_STORAGE_KEY =
     "portfolioContactMessages";
+
+  const STORAGE_KEY =
+    "portfolioContactMessages_v2";
+
+  const PROFILE_STORAGE_KEY =
+    "portfolioVisitorProfile_v1";
+
+  /* One-time cleanup of old demo/test messages */
+  try {
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch {}
+
+  function loadLockedProfile() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || "null");
+      if (raw && raw.locked && raw.name && raw.initials && raw.color) {
+        return {
+          name: String(raw.name).trim(),
+          initials: String(raw.initials).trim().slice(0, 2).toUpperCase(),
+          color: String(raw.color).trim(),
+          locked: true
+        };
+      }
+    } catch {}
+    return null;
+  }
+
+  function saveLockedProfile(profile) {
+    try {
+      localStorage.setItem(
+        PROFILE_STORAGE_KEY,
+        JSON.stringify({
+          name: profile.name,
+          initials: profile.initials,
+          color: profile.color,
+          locked: true,
+          lockedAt: new Date().toISOString()
+        })
+      );
+      window.dispatchEvent(
+        new CustomEvent("portfolioProfileLocked", { detail: profile })
+      );
+    } catch {}
+  }
+
+  function isLightColorHex(hex) {
+    const rgb = hexToRgb(hex);
+    if (!rgb) return false;
+    return 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b > 175;
+  }
 
   let initializedSection = null;
 
@@ -398,6 +448,26 @@
         ".profile-builder"
       );
 
+    const profileHelper =
+      contact.querySelector(
+        "#profileBuilderHelper"
+      );
+
+    const profileLockNote =
+      contact.querySelector(
+        "#profileLockNote"
+      );
+
+    const profileLockBadge =
+      contact.querySelector(
+        "#profileLockBadge"
+      );
+
+    const nameLockBadge =
+      contact.querySelector(
+        "#contactNameLockBadge"
+      );
+
 
     const presetButtons =
       Array.from(
@@ -571,6 +641,7 @@
 
         GUIDANCE_BLINK_CLASS,
 
+        !isProfileLocked &&
         hasName &&
         !hasMessage
 
@@ -587,6 +658,7 @@
 
         GUIDANCE_BLINK_CLASS,
 
+        !isProfileLocked &&
         hasName &&
         hasMessage
 
@@ -647,6 +719,8 @@
        04. INITIALS (AUTO FROM NAME + MANUAL OVERRIDE)
        ===================================================== */
 
+    let isProfileLocked = false;
+    let lockedProfile = loadLockedProfile();
     let userEditedInitials = false;
 
     function deriveInitialsFromName(name) {
@@ -673,13 +747,14 @@
     }
 
     function syncInitialsFromName() {
-      if (userEditedInitials) return;
+      if (isProfileLocked || userEditedInitials) return;
       const derived = deriveInitialsFromName(nameInput.value);
       initialsInput.value = derived;
       avatarPreview.textContent = derived;
     }
 
     function updateInitials() {
+      if (isProfileLocked) return;
       const clean = String(initialsInput.value || "")
         .replace(/[^a-zA-Z0-9]/g, "")
         .slice(0, 2)
@@ -692,10 +767,15 @@
     nameInput.addEventListener("change", syncInitialsFromName);
 
     initialsInput.addEventListener("focus", () => {
+      if (isProfileLocked) {
+        initialsInput.blur();
+        return;
+      }
       initialsInput.select();
     });
 
     initialsInput.addEventListener("blur", () => {
+      if (isProfileLocked) return;
       const clean = String(initialsInput.value || "")
         .replace(/[^a-zA-Z0-9]/g, "")
         .slice(0, 2)
@@ -710,6 +790,7 @@
     });
 
     initialsInput.addEventListener("input", () => {
+      if (isProfileLocked) return;
       const clean = initialsInput.value
         .replace(/[^a-zA-Z0-9]/g, "")
         .slice(0, 2)
@@ -1578,6 +1659,10 @@
         message.color ||
         "#004636";
 
+      if (isLightColorHex(message.color || "#004636")) {
+        avatar.classList.add("is-light-bg");
+      }
+
 
       const body =
         document.createElement(
@@ -1731,8 +1816,13 @@
         event.preventDefault();
 
 
+        const activeProfile =
+          loadLockedProfile() || lockedProfile;
+
         const name =
-          nameInput.value.trim();
+          activeProfile
+            ? activeProfile.name
+            : nameInput.value.trim();
 
 
         const message =
@@ -1770,10 +1860,27 @@
 
 
         const initials =
-          normalizeInitials(
-            initialsInput.value,
-            name
-          );
+          activeProfile
+            ? activeProfile.initials
+            : normalizeInitials(
+                initialsInput.value,
+                name
+              );
+
+        const avatarColor =
+          activeProfile
+            ? activeProfile.color
+            : currentColor;
+
+        if (!activeProfile) {
+          lockedProfile = {
+            name,
+            initials,
+            color: avatarColor,
+            locked: true
+          };
+          saveLockedProfile(lockedProfile);
+        }
 
 
         const messages =
@@ -1792,7 +1899,7 @@
           initials,
 
           color:
-            currentColor
+            avatarColor
 
         });
 
@@ -1814,19 +1921,15 @@
 
         /*
            Setelah berhasil:
-           Name + Message kosong.
+           Message kosong, Profil (Nama + PP) tetap terkunci permanen.
         */
-
-        nameInput.value =
-          "";
-
 
         messageInput.value =
           "";
 
-        userEditedInitials = false;
-        initialsInput.value = "";
-        avatarPreview.textContent = "";
+        applyLockedProfileState(
+          lockedProfile || activeProfile
+        );
 
 
         /*
@@ -1847,15 +1950,58 @@
 
 
     /* =====================================================
-       17. INITIAL STATE
+       17. PERMANENT PROFILE LOCK + INITIAL STATE
        ===================================================== */
 
-    updateInitials();
+    function applyLockedProfileState(profile) {
+      if (!profile || !profile.locked) return;
+      isProfileLocked = true;
+      lockedProfile = profile;
+      userEditedInitials = true;
 
+      closePicker();
 
-    applyAvatarColor(
-      currentColor
-    );
+      nameInput.value = profile.name;
+      nameInput.readOnly = true;
+      nameInput.classList.add("is-profile-locked");
+
+      initialsInput.value = profile.initials;
+      initialsInput.readOnly = true;
+      initialsInput.tabIndex = -1;
+      avatarPreview.textContent = profile.initials;
+
+      applyAvatarColor(profile.color, { updateHSV: true, clearPreset: true });
+
+      profileBuilder.classList.add("is-profile-locked");
+      profileBuilder.classList.remove(GUIDANCE_BLINK_CLASS);
+
+      if (profileLockBadge) profileLockBadge.hidden = false;
+      if (nameLockBadge) nameLockBadge.hidden = false;
+      if (profileHelper) {
+        profileHelper.textContent = "Avatar & name saved for future messages";
+      }
+      if (profileLockNote) {
+        profileLockNote.textContent = "Permanently locked on this browser. Just write your message to post again.";
+      }
+    }
+
+    window.addEventListener("portfolioProfileLocked", event => {
+      if (!contact.isConnected) return;
+      const incoming = event.detail || loadLockedProfile();
+      if (incoming && incoming.locked) {
+        applyLockedProfileState(incoming);
+        syncFormGuidance();
+      }
+    });
+
+    if (lockedProfile) {
+      applyLockedProfileState(lockedProfile);
+    } else {
+      updateInitials();
+      applyAvatarColor(
+        currentColor
+      );
+    }
 
 
     /*
