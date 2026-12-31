@@ -27,7 +27,7 @@
 
   /* Lock Safari/iOS pinch-to-zoom gestures on mobile without affecting 1-finger scroll */
   const preventPinch = event => {
-    if (window.matchMedia("(max-width: 767px), (orientation: landscape) and (max-width: 932px) and (max-height: 500px)").matches) {
+    if (window.matchMedia("(max-width: 767px), (orientation: landscape) and (max-width: 932px) and (max-height: 500px) and (pointer: coarse)").matches) {
       event.preventDefault();
     }
   };

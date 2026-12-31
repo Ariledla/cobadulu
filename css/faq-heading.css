@@ -205,7 +205,7 @@
 }
 
 /* Sleek S4 capsule proportion on phones (no subtitle, centered heading, Desktop untouched). */
-@media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) {
+@media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse) {
   #faq.faq-slide {
     --faq-body-size: 12px;
   }

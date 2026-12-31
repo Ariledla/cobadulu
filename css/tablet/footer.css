@@ -3,7 +3,7 @@
    Only spacing, sizing and layout change here. Wider viewports use laptop styles;
    narrow and short phone-landscape viewports use mobile styles. */
 
-@media screen and (768px <= width < 1200px) and (height > 500px), screen and (932px < width < 1200px) {
+@media screen and (768px <= width < 1200px) and (height > 500px), screen and (932px < width < 1200px), screen and (768px <= width < 1200px) and (pointer: fine) {
 
   .site-footer { padding-block: 28px; }
   .site-footer .footer-card {

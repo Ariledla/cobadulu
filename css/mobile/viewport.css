@@ -1,4 +1,4 @@
-@media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) {
+@media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse) {
   html, body {
     width: 100%;
     max-width: 100%;

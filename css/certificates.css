@@ -43,10 +43,10 @@
 #about .certificate-dialog:not([open]) {
   display: none !important;
 }
-@media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) {
+@media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse) {
   #about .certificate-dialog.case-study-panel { width: calc(100vw - 32px) !important; }
 }
-@media (orientation: landscape) and (width <= 932px) and (height <= 500px) {
+@media (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse) {
   #about .certificate-dialog.case-study-panel {
     width: calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) !important;
   }

@@ -48,7 +48,7 @@
 
   /* HERO: full viewport height with top clearance under floating transparent nav */
   .hero {
-    min-height: max(540px, 100svh) !important;
+    min-height: clamp(540px, 100svh, 1080px) !important;
     padding-top: var(--nav-h) !important;
   }
 
@@ -666,7 +666,7 @@
       Preserves exact laptop colors, typography & hierarchy with balanced
       columns and ZERO tiny left-stuck cards or spillover.
    ============================================================================ */
-@media screen and (768px <= width < 1000px) and (height > 500px), screen and (932px < width < 1000px) {
+@media screen and (768px <= width < 1000px) and (height > 500px), screen and (932px < width < 1000px), screen and (768px <= width < 1000px) and (pointer: fine) {
   :root {
     --nav-h: 74px;
     --section-content-width: calc(100% - 48px);
@@ -685,7 +685,7 @@
 
   /* HERO */
   .hero {
-    min-height: max(520px, 100svh) !important;
+    min-height: clamp(360px, 100svh, 1080px) !important;
     padding-top: var(--nav-h) !important;
   }
 
@@ -703,7 +703,7 @@
   }
 
   .portfolio-title {
-    font-size: clamp(140px, min(25vw, 40svh), 260px) !important;
+    font-size: clamp(92px, min(25vw, 40svh), 260px) !important;
     top: -16px !important;
   }
 
@@ -1080,7 +1080,7 @@
        and clean right-aligned symmetrical dropdown card.
        Mobile (< 768px & phone landscape) stays 100% untouched (Varian 2B).
    ============================================================================ */
-@media screen and (min-width: 768px) and (height > 500px), screen and (width > 932px) {
+@media screen and (min-width: 768px) and (height > 500px), screen and (width > 932px), screen and (min-width: 768px) and (pointer: fine) {
   #navbar-root {
     position: fixed !important;
     top: 0 !important;
@@ -1136,10 +1136,26 @@
     align-items: center !important;
     gap: clamp(10px, 0.85vw, 12px) !important;
     margin-right: auto !important;
-    padding: 0 !important;
+    margin-left: -5.5px !important;
+    padding: 3px 14px 3px 4px !important;
+    border: 1.5px solid transparent !important;
+    border-radius: 999px !important;
+    background: transparent !important;
     pointer-events: auto !important;
     color: #003E25 !important;
     text-decoration: none !important;
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+  }
+
+  html.is-scrolled .site-nav .brand {
+    background: rgba(244, 235, 215, 0.94) !important;
+    border-color: rgba(0, 62, 37, 0.24) !important;
+    box-shadow: 0 4px 14px rgba(0, 62, 37, 0.14) !important;
+  }
+
+  html.is-scrolled .site-nav .resume-link,
+  html.is-scrolled .site-nav .mobile-menu-toggle {
+    box-shadow: 0 0 0 1.5px rgba(244, 235, 215, 0.88), 0 4px 14px rgba(0, 62, 37, 0.16) !important;
   }
 
   .site-nav .brand-circle {
@@ -1673,6 +1689,7 @@
   inset: 0;
   z-index: 1;
   overflow: hidden;
+  contain: layout style paint;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -1689,7 +1706,6 @@
   transition:
     opacity 1.15s cubic-bezier(0.25, 0.1, 0.25, 1),
     transform 1.15s cubic-bezier(0.25, 0.1, 0.25, 1);
-  will-change: transform, opacity;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }

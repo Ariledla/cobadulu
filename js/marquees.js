@@ -13,20 +13,28 @@
       let animation;
       let previousWidth = 0;
       let isInView = true;
+      let rebuildTimer = 0;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       function build() {
         const viewportWidth = track.parentElement.clientWidth;
+        if (!viewportWidth) return;
         const progress = animation ? (animation.currentTime % animation.effect.getTiming().duration) / animation.effect.getTiming().duration : 0;
         animation?.cancel();
         group.replaceChildren(...originals.map(child => child.cloneNode(true)));
-        while (group.getBoundingClientRect().width < viewportWidth + 80) {
-          const copies = originals.map(child => {
-            const copy = child.cloneNode(true);
-            copy.setAttribute('aria-hidden', 'true');
-            return copy;
-          });
-          group.append(...copies);
-          if (!group.getBoundingClientRect().width) break;
+        const singleWidth = group.getBoundingClientRect().width;
+        if (singleWidth > 0) {
+          const neededCopies = Math.min(8, Math.max(0, Math.ceil((viewportWidth + 80) / singleWidth) - 1));
+          if (neededCopies > 0) {
+            const frag = document.createDocumentFragment();
+            for (let c = 0; c < neededCopies; c++) {
+              for (const child of originals) {
+                const copy = child.cloneNode(true);
+                copy.setAttribute('aria-hidden', 'true');
+                frag.appendChild(copy);
+              }
+            }
+            group.appendChild(frag);
+          }
         }
         const duplicate = group.cloneNode(true);
         duplicate.setAttribute('aria-hidden', 'true');
@@ -50,7 +58,13 @@
         }, { rootMargin: '120px 0px' }).observe(track.parentElement);
       }
       new ResizeObserver(() => {
-        if (track.parentElement.clientWidth !== previousWidth) build();
+        const nextW = track.parentElement.clientWidth;
+        if (Math.abs(nextW - previousWidth) < 8) return;
+        if (rebuildTimer) window.clearTimeout(rebuildTimer);
+        rebuildTimer = window.setTimeout(() => {
+          rebuildTimer = 0;
+          build();
+        }, 180);
       }).observe(track.parentElement);
       document.fonts?.ready.then(build);
       reduced.addEventListener('change', build);

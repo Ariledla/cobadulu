@@ -83,6 +83,14 @@
 
   let initializedRoot = null;
   let currentActiveId = null;
+  let isScrolledState = null;
+
+  function syncScrolledState() {
+    const scrolled = window.scrollY > 24;
+    if (scrolled === isScrolledState) return;
+    isScrolledState = scrolled;
+    document.documentElement.classList.toggle("is-scrolled", scrolled);
+  }
 
   /* Cached section positions so scroll handler does ZERO DOM layout reads */
   let metricsCache = null;
@@ -238,7 +246,7 @@
     const navbarBottom = navbarRect?.bottom || 0;
     const visibleOffset = Math.max(0, navbarBottom) + 16;
 
-    if (window.matchMedia('(min-width: 768px) and (height > 500px), (width > 932px)').matches && navbarRect) {
+    if (window.matchMedia('(min-width: 768px) and (height > 500px), (width > 932px), (min-width: 768px) and (pointer: fine)').matches && navbarRect) {
       if (targetId === 'about') {
         return clampScroll(getAbsoluteTop(section));
       }
@@ -438,6 +446,7 @@
       }
       navigationLocked = false;
       refreshMetricsCache();
+      syncScrolledState();
       updateActiveSection();
     };
 
@@ -565,7 +574,8 @@
     /* HOME */
 
     if (currentScroll <= 25) {
-      setActiveLink("home");
+      syncScrolledState();
+    setActiveLink("home");
       return;
     }
 
@@ -596,13 +606,16 @@
      ===================================================== */
 
   function handleWindowScroll() {
-    if (navigationLocked || scrollRAF !== null) {
+    if (scrollRAF !== null) {
       return;
     }
 
     scrollRAF = requestAnimationFrame(() => {
       scrollRAF = null;
-      updateActiveSection();
+      syncScrolledState();
+      if (!navigationLocked) {
+        updateActiveSection();
+      }
     });
   }
 
@@ -624,6 +637,7 @@
      ===================================================== */
 
   let lastResizeWidth = window.innerWidth;
+  let resizeTimer = 0;
 
   function handleWindowResize() {
     const nextWidth = window.innerWidth;
@@ -632,10 +646,15 @@
     }
     lastResizeWidth = nextWidth;
     closeMobileMenu();
-    scheduleMetricsRefresh();
-    if (!navigationLocked) {
-      requestAnimationFrame(updateActiveSection);
-    }
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      resizeTimer = 0;
+      scheduleMetricsRefresh();
+      syncScrolledState();
+      if (!navigationLocked) {
+        requestAnimationFrame(updateActiveSection);
+      }
+    }, 140);
   }
 
   /* =====================================================
@@ -828,6 +847,7 @@
       });
     }
 
+    syncScrolledState();
     setActiveLink("home");
 
     console.log(

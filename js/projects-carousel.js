@@ -391,7 +391,7 @@
       cancelAnimation();
 
       selectedIndex = next;
-      if (window.matchMedia('(width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px)').matches) {
+      if (window.matchMedia('(width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse)').matches) {
         setActive(next);
       }
       const currentToken = animationToken;
@@ -707,7 +707,7 @@
 
       clearTimeout(scrollTimer);
 
-      if (window.matchMedia('(width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px)').matches) {
+      if (window.matchMedia('(width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse)').matches) {
         settleAfterRelease();
         return;
       }
@@ -780,19 +780,30 @@
        RESIZE
        ================================================ */
 
+    let resizeTimer = 0;
+    let lastResizeW = window.innerWidth;
+
     function onResize() {
+      const nextW = window.innerWidth;
+      if (Math.abs(nextW - lastResizeW) < 4) return;
+      lastResizeW = nextW;
+      clearTimeout(resizeTimer);
       cancelAnimationFrame(resizeFrame);
 
-      resizeFrame = requestAnimationFrame(() => {
-        if (desktop.matches) {
-          goTo(activeIndex, false);
-        }
-      });
+      resizeTimer = setTimeout(() => {
+        resizeTimer = 0;
+        resizeFrame = requestAnimationFrame(() => {
+          if (desktop.matches) {
+            goTo(activeIndex, false);
+          }
+        });
+      }, 120);
     }
 
     window.addEventListener(
       "resize",
-      onResize
+      onResize,
+      { passive: true }
     );
 
     /* ================================================
@@ -815,6 +826,7 @@
       track.removeEventListener('touchcancel', touchEnd);
       cancelAnimation();
       clearTimeout(scrollTimer);
+      clearTimeout(resizeTimer);
 
       cancelAnimationFrame(resizeFrame);
       cancelAnimationFrame(initialFrame);
@@ -926,7 +938,10 @@
 
     if (instance) instance.destroy();
 
-    initialize();
+    if (initialize() && observer) {
+      observer.disconnect();
+      observer = null;
+    }
   }
 
   function scheduleCheck() {
@@ -942,6 +957,7 @@
 
   function start() {
     check();
+    if (instance) return;
 
     const root =
       document.getElementById("main-root") ||
@@ -953,16 +969,6 @@
       childList: true,
       subtree: true
     });
-
-    window.addEventListener(
-      "resize",
-      scheduleCheck
-    );
-
-    desktop.addEventListener(
-      "change",
-      scheduleCheck
-    );
   }
 
   if (document.readyState === "loading") {

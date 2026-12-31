@@ -70,7 +70,7 @@
       const from = item.getBoundingClientRect().height;
       const answer = item.querySelector('.faq-answer');
       const answerOpacity = answer ? getComputedStyle(answer).opacity : '1';
-      const phone = window.matchMedia('(width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px)').matches;
+      const phone = window.matchMedia('(width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse)').matches;
       // Preserve the answer's layout while only its outer clip gets shorter.
       const answerHeight = answer?.getBoundingClientRect().height;
       animations.get(item)?.cancel();
@@ -168,12 +168,20 @@
     });
     root.dataset.faqInitialized = 'true';
     let previousWidth = root.clientWidth;
+    let resizeTimer = 0;
     reserveListHeight();
     new ResizeObserver(() => {
-      if (root.clientWidth === previousWidth) return;
-      previousWidth = root.clientWidth;
-      items.forEach(equalizeRows);
-      reserveListHeight();
+      const nextW = root.clientWidth;
+      if (Math.abs(nextW - previousWidth) < 6) return;
+      previousWidth = nextW;
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        resizeTimer = 0;
+        requestAnimationFrame(() => {
+          items.forEach(equalizeRows);
+          reserveListHeight();
+        });
+      }, 220);
     }).observe(root);
     document.fonts?.ready.then(() => {
       items.forEach(equalizeRows);

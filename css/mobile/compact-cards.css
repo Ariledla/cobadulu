@@ -1,5 +1,5 @@
 /* Compact phone cards, including short landscape viewports. */
-@media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) {
+@media (width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse) {
   #projects .projects-static { gap: 12px !important; }
   #projects .projects-static {
     flex-direction: row !important;

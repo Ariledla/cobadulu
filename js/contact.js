@@ -1033,7 +1033,7 @@
       }
       const box = popover.getBoundingClientRect();
       const availableHeight = window.innerHeight;
-      const mobile = window.matchMedia('(width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px)').matches;
+      const mobile = window.matchMedia('(width < 768px), (orientation: landscape) and (width <= 932px) and (height <= 500px) and (pointer: coarse)').matches;
       popover.style.left = (mobile
         ? Math.max(12, (window.innerWidth - box.width) / 2)
         : Math.max(12, Math.min(button.right - box.width, window.innerWidth - box.width - 12))) + 'px';

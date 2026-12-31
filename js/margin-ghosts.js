@@ -7,18 +7,19 @@
    ============================================================================ */
 
 (() => {
-  const MAX_GHOSTS = 40;
+  const MAX_GHOSTS = 12;
   const MIN_WING_W = 190;
-  const TARGET_SIZE = 165;
+  const TARGET_SIZE = 156;
   const FADE_MS = 1150;
-  const STAY_MIN = 2000;
-  const STAY_MAX = 3400;
-  const HIDE_MIN = 3000;
-  const HIDE_MAX = 5000;
+  const STAY_MIN = 2200;
+  const STAY_MAX = 3600;
+  const HIDE_MIN = 3200;
+  const HIDE_MAX = 5200;
 
   let layer = null;
   let slots = [];
   let resizeTimer = 0;
+  let lastBuiltWidth = 0;
   let booted = false;
 
   const reducedMotion = () =>
@@ -74,15 +75,15 @@
     const size = Math.round(Math.min(TARGET_SIZE, Math.max(88, wingW * 0.36)));
 
     // Detect full-width horizontal green marquee ribbons + navbar clearance
+    // (Query ONLY the 2 known ribbons instead of scanning every DOM node!)
     const blockedY = [];
     const nav = document.querySelector("#navbar-root");
     const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 84;
     blockedY.push({ t: 0, b: navH + 24 });
 
-    for (const el of mainRoot.querySelectorAll("*")) {
-      if (el.id === "margin-ghosts-layer") continue;
+    for (const el of mainRoot.querySelectorAll("#home .ticker, #contact .contact-end-marquee")) {
       const r = el.getBoundingClientRect();
-      if (r.width >= W * 0.85 && r.height >= 16 && r.height <= 96) {
+      if (r.height > 0) {
         const t = r.top - rootRect.top - 26;
         const b = r.bottom - rootRect.top + 26;
         blockedY.push({ t, b });
@@ -189,6 +190,7 @@
         const img = document.createElement("img");
         img.src = "logo/hantu.gif";
         img.alt = "";
+        img.loading = "lazy";
         img.decoding = "async";
         img.draggable = false;
         img.className = "margin-ghost-item";
@@ -235,10 +237,15 @@
         slot.el.style.top = spot.y + "px";
         slot.el.style.setProperty("--mg-flip", String(flip));
 
-        // Ensure clean hidden start frame before slow fade-in
+        // Ensure clean hidden start frame without forcing synchronous layout reflow
         slot.el.classList.remove("is-visible", "is-leaving");
-        void slot.el.offsetWidth;
-        slot.el.classList.add("is-visible");
+        requestAnimationFrame(() => {
+          if (!layer || !slot.el.isConnected) return;
+          requestAnimationFrame(() => {
+            if (!layer || !slot.el.isConnected) return;
+            slot.el.classList.add("is-visible");
+          });
+        });
 
         const stayMs = rand(STAY_MIN, STAY_MAX);
         schedule(() => {
@@ -267,8 +274,14 @@
   }
 
   function scheduleRebuild() {
+    const nextW = window.innerWidth;
+    if (lastBuiltWidth && Math.abs(nextW - lastBuiltWidth) < 24) return;
     if (resizeTimer) window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(rebuild, 260);
+    resizeTimer = window.setTimeout(() => {
+      resizeTimer = 0;
+      lastBuiltWidth = window.innerWidth;
+      rebuild();
+    }, 320);
   }
 
   function boot() {
@@ -276,11 +289,9 @@
     const mainRoot = document.getElementById("main-root");
     if (!mainRoot || !document.querySelector("#contact .contact-shell")) return;
     booted = true;
+    lastBuiltWidth = window.innerWidth;
     rebuild();
     window.addEventListener("resize", scheduleRebuild, { passive: true });
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", scheduleRebuild, { passive: true });
-    }
   }
 
   function observeMount() {

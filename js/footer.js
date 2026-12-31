@@ -384,6 +384,8 @@
     let timerId = null;
     let resizeTimerId = null;
     let active = false;
+    let footerInView = false;
+    let footerObserver = null;
     let lastPos = null;
     let zoneBag = [];
     let lastViewportW = window.innerWidth;
@@ -504,8 +506,8 @@
       const cellH = H / rows;
       const buckets = new Map();
 
-      const stepX = W >= 1000 ? 6 : 5;
-      const stepY = 3;
+      const stepX = W >= 1000 ? 12 : 8;
+      const stepY = 6;
 
       for (let si = 0; si < sizes.length; si++) {
         const G = sizes[si];
@@ -584,19 +586,21 @@
       return lastPos;
     }
 
-    function placeGhost(pos) {
+    function placeGhost(pos, onReady) {
       ghost.classList.remove("is-visible", "is-exiting");
       ghost.classList.add("is-resetting");
       ghost.style.setProperty("--ghost-size", `${pos.size}px`);
       ghost.style.left = `${pos.x}px`;
       ghost.style.top = `${pos.y}px`;
       ghost.dataset.phase = "hidden";
-      void ghost.offsetWidth;
-      ghost.classList.remove("is-resetting");
+      requestAnimationFrame(() => {
+        ghost.classList.remove("is-resetting");
+        if (onReady) requestAnimationFrame(onReady);
+      });
     }
 
     function runCycle() {
-      if (!active) {
+      if (!active || !footerInView) {
         return;
       }
 
@@ -606,50 +610,75 @@
       }
 
       const spot = pickSpot();
-      placeGhost(spot);
+      placeGhost(spot, () => {
+        if (!active || !footerInView) return;
 
-      /* 1. Slow fade-in + wave hand */
-      ghost.classList.add("is-visible");
-      ghost.dataset.phase = "visible";
+        /* 1. Slow fade-in + wave hand */
+        ghost.classList.add("is-visible");
+        ghost.dataset.phase = "visible";
 
-      /* 2. Stay visible waving hand, then slow fade-out */
-      timerId = window.setTimeout(() => {
-        if (!active) return;
-        ghost.classList.remove("is-visible");
-        ghost.classList.add("is-exiting");
-        ghost.dataset.phase = "exiting";
-
-        /* 3. After slow fade-out completes, wait exact 2 seconds hidden */
+        /* 2. Stay visible waving hand, then slow fade-out */
         timerId = window.setTimeout(() => {
           if (!active) return;
-          ghost.classList.remove("is-exiting");
-          ghost.dataset.phase = "pause";
+          ghost.classList.remove("is-visible");
+          ghost.classList.add("is-exiting");
+          ghost.dataset.phase = "exiting";
 
+          /* 3. After slow fade-out completes, wait exact 2 seconds hidden */
           timerId = window.setTimeout(() => {
             if (!active) return;
-            runCycle();
-          }, PAUSE_MS);
-        }, FADE_OUT_MS);
-      }, FADE_IN_MS + WAVE_HOLD_MS);
+            ghost.classList.remove("is-exiting");
+            ghost.dataset.phase = "pause";
+
+            timerId = window.setTimeout(() => {
+              if (!active || !footerInView) return;
+              runCycle();
+            }, PAUSE_MS);
+          }, FADE_OUT_MS);
+        }, FADE_IN_MS + WAVE_HOLD_MS);
+      });
     }
 
     function start() {
       if (active) return;
       active = true;
       clearTimer();
-      timerId = window.setTimeout(runCycle, 450);
+      if (typeof IntersectionObserver !== "undefined") {
+        footerObserver = new IntersectionObserver(entries => {
+          const visible = Boolean(entries[0]?.isIntersecting);
+          if (visible === footerInView) return;
+          footerInView = visible;
+          if (visible) {
+            clearTimer();
+            timerId = window.setTimeout(runCycle, 350);
+          } else {
+            clearTimer();
+            ghost.classList.remove("is-visible", "is-exiting");
+            ghost.dataset.phase = "hidden";
+          }
+        }, { rootMargin: "140px 0px" });
+        footerObserver.observe(footer);
+      } else {
+        footerInView = true;
+        timerId = window.setTimeout(runCycle, 450);
+      }
     }
 
     function stop() {
       active = false;
+      footerInView = false;
       clearTimer();
+      if (footerObserver) {
+        footerObserver.disconnect();
+        footerObserver = null;
+      }
       ghost.classList.remove("is-visible", "is-exiting", "is-resetting");
       ghost.dataset.phase = "idle";
     }
 
     function handleResize() {
       const nextW = window.innerWidth;
-      if (Math.abs(nextW - lastViewportW) < 4) return;
+      if (Math.abs(nextW - lastViewportW) < 12) return;
       lastViewportW = nextW;
       if (!active) return;
       clearTimer();
@@ -658,10 +687,12 @@
       ghost.dataset.phase = "hidden";
       lastPos = null;
       zoneBag = [];
-      resizeTimerId = window.setTimeout(() => {
-        if (!active) return;
-        runCycle();
-      }, 220);
+      if (footerInView) {
+        resizeTimerId = window.setTimeout(() => {
+          if (!active || !footerInView) return;
+          runCycle();
+        }, 320);
+      }
     }
 
     window.addEventListener("resize", handleResize, { passive: true });
