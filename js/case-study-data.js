@@ -629,10 +629,10 @@
 
             <form class="cs-p01-foot" novalidate>
               <div class="cs-p01-name-row">
-                <input type="text" class="cs-p01-name-inp" maxlength="36" placeholder="Your name..." autocomplete="name" aria-label="Your name">
+                <input type="text" class="cs-p01-name-inp" maxlength="36" placeholder="Your name..." autocomplete="off" spellcheck="false" aria-label="Your name">
               </div>
               <div class="cs-p01-composer">
-                <input type="text" class="cs-p01-msg-inp" maxlength="240" placeholder="Write a comment..." aria-label="Write a comment">
+                <input type="text" class="cs-p01-msg-inp" maxlength="240" placeholder="Write a comment..." autocomplete="off" aria-label="Write a comment">
                 <button type="submit" class="cs-p01-post">Post</button>
               </div>
               <p class="cs-p01-err" hidden></p>
