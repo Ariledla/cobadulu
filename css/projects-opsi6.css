@@ -648,7 +648,7 @@
   #projects,
   #projects.slide {
     min-height: 0 !important;
-    padding: calc(40 * var(--u, 1px)) 0 calc(44 * var(--u, 1px)) !important;
+    padding: var(--slide-half-gap, calc(56 * var(--u, 1px))) 0 var(--slide-half-gap, calc(56 * var(--u, 1px))) !important;
     --slide-w: 78vw !important;
     --slide-gap: calc(18 * var(--u, 1px)) !important;
   }

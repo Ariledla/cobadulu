@@ -31,7 +31,8 @@
       });
       root.querySelector('.faq-wrap')?.append(probeList);
 
-      let maxHeight = probeList.getBoundingClientRect().height;
+      const closedHeight = probeList.getBoundingClientRect().height;
+      let maxHeight = closedHeight;
       for (const el of probeItems) {
         el.open = true;
         const summary = el.querySelector('summary');
@@ -47,7 +48,10 @@
         ans?.style.removeProperty('height');
       }
       probeList.remove();
-      list.style.minHeight = Math.ceil(maxHeight + 2) + 'px';
+      const minH = Math.ceil(maxHeight + 2);
+      list.style.minHeight = minH + 'px';
+      const extraReserve = Math.max(0, minH - Math.ceil(closedHeight));
+      root.style.setProperty('--faq-extra-reserve', extraReserve + 'px');
     }
 
     function equalizeRows(item) {
@@ -168,12 +172,9 @@
     });
     root.dataset.faqInitialized = 'true';
     let previousWidth = root.clientWidth;
+    let previousVH = window.innerHeight;
     let resizeTimer = 0;
-    reserveListHeight();
-    new ResizeObserver(() => {
-      const nextW = root.clientWidth;
-      if (Math.abs(nextW - previousWidth) < 6) return;
-      previousWidth = nextW;
+    const scheduleReserve = () => {
       if (resizeTimer) window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
         resizeTimer = 0;
@@ -182,7 +183,22 @@
           reserveListHeight();
         });
       }, 220);
+    };
+    reserveListHeight();
+    new ResizeObserver(() => {
+      const nextW = root.clientWidth;
+      if (Math.abs(nextW - previousWidth) < 6) return;
+      previousWidth = nextW;
+      scheduleReserve();
     }).observe(root);
+    window.addEventListener('resize', () => {
+      const nextW = root.clientWidth;
+      const nextH = window.innerHeight;
+      if (Math.abs(nextW - previousWidth) < 6 && Math.abs(nextH - previousVH) < 6) return;
+      previousWidth = nextW;
+      previousVH = nextH;
+      scheduleReserve();
+    }, { passive: true });
     document.fonts?.ready.then(() => {
       items.forEach(equalizeRows);
       reserveListHeight();

@@ -29,6 +29,8 @@
     --u: clamp(0.72px, min(0.067vw, 0.132vh), 1.20px);
     --u: clamp(0.72px, min(0.067vw, 0.132svh), 1.20px);
     --nav-h: calc(74 * var(--u));
+    --slide-gap-y: calc(112 * var(--u));
+    --slide-half-gap: calc(56 * var(--u));
     --section-content-width: min(calc(1320 * var(--u)), calc(100% - clamp(40px, 6vw, 148px)));
   }
 
@@ -135,10 +137,10 @@
     height: calc(14 * var(--u)) !important;
   }
 
-  /* ABOUT: clear top breathing room below floating transparent navbar */
+  /* ABOUT: uniform inter-slide spacing matching Work / FAQ / Contact */
   #about.about-section {
     min-height: 0 !important;
-    padding: clamp(92px, 9.5vh, 116px) 0 clamp(52px, 5.5vh, 76px) !important;
+    padding: var(--slide-gap-y) 0 var(--slide-half-gap) !important;
   }
 
   #about .intro-block,
@@ -247,7 +249,7 @@
   /* PROJECTS: zero negative margin overlap, proportional ~60% card + 40% peek driven by --u */
   #projects {
     margin-top: 0 !important;
-    padding: calc(56 * var(--u)) 0 calc(56 * var(--u)) !important;
+    padding: var(--slide-half-gap) 0 var(--slide-half-gap) !important;
     --slide-w: min(calc(790 * var(--u)), 64vw);
     --slide-gap: calc(26 * var(--u));
   }
@@ -379,12 +381,13 @@
     padding-top: 20px !important;
   }
 
-  /* FAQ: Opsi 1 Split 2-Col (Heading Left + 5 Accordion Cards Right, scaled 2D by --u) */
+  /* FAQ: Opsi 1 Split 2-Col (Heading Left + 5 Accordion Cards Right, scaled 2D by --u)
+     Uniform inter-slide gap: top + proj.pb == --slide-gap-y; bottom + faqReserve == --slide-gap-y */
   #faq,
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
-    padding: calc(104 * var(--u)) 0 0 !important;
+    padding: var(--slide-half-gap) 0 max(0px, calc(var(--slide-gap-y) - var(--faq-extra-reserve, 0px))) !important;
   }
 
   #faq.faq-slide .faq-wrap {
@@ -952,6 +955,8 @@
     --u: clamp(0.88px, min(0.114vw, 0.135vh), 1.08px);
     --u: clamp(0.88px, min(0.114vw, 0.135svh), 1.08px);
     --nav-h: calc(74 * var(--u));
+    --slide-gap-y: calc(112 * var(--u));
+    --slide-half-gap: calc(56 * var(--u));
     --section-content-width: calc(100% - clamp(36px, 5.5vw, 56px));
   }
 
@@ -1031,7 +1036,7 @@
   /* ABOUT: balanced 2-col top (Education/Exp | Certificates) + full-width 3x2 Skills! */
   #about.about-section {
     min-height: 0 !important;
-    padding: 96px 0 48px !important;
+    padding: var(--slide-gap-y) 0 var(--slide-half-gap) !important;
   }
 
   #about .about-content-grid {
@@ -1068,7 +1073,7 @@
   /* PROJECTS: full clean card flush with edges (zero spillover!) */
   #projects {
     margin-top: 0 !important;
-    padding: 48px 0 52px !important;
+    padding: var(--slide-half-gap) 0 var(--slide-half-gap) !important;
     --slide-w: 100%;
     --slide-gap: 20px;
   }
@@ -1104,7 +1109,7 @@
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
-    padding: 72px 0 0 !important;
+    padding: var(--slide-half-gap) 0 max(0px, calc(var(--slide-gap-y) - var(--faq-extra-reserve, 0px))) !important;
   }
 
   #faq.faq-slide .faq-wrap {

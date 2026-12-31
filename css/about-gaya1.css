@@ -1180,7 +1180,7 @@
    ============================================================================ */
 @media screen and (min-width: 1000px) {
   #about.about-section {
-    padding: calc(96 * var(--u, 1px)) 0 calc(56 * var(--u, 1px)) !important;
+    padding: var(--slide-gap-y, calc(112 * var(--u, 1px))) 0 var(--slide-half-gap, calc(56 * var(--u, 1px))) !important;
   }
 
   #about .about-g1-layout {
@@ -1351,6 +1351,10 @@
    Clean stacked Tight C scaled continuously by Tablet --u.
    ============================================================================ */
 @media screen and (max-width: 999px) and (min-width: 768px) {
+  #about.about-section {
+    padding: var(--slide-gap-y, calc(112 * var(--u, 1px))) 0 var(--slide-half-gap, calc(56 * var(--u, 1px))) !important;
+  }
+
   /* Tablet (768px - 999px): EXACTLY 2 ROWS (Google Colab moved to Row 2)
      Row 1: Excel | Power BI | PostgreSQL | Tableau
      Row 2: Google Colab | VS Code | Looker Studio */
