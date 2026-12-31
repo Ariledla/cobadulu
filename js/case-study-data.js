@@ -322,7 +322,7 @@
               <span class="cs-s-tool">PostgreSQL</span>
               <span class="cs-s-tool">Power BI</span>
               <span class="cs-s-tool">Python</span>
-              <span class="cs-s-cue">End of Deck · Share Feedback &rarr;</span>
+              <button type="button" class="cs-s-cue-btn" data-open-side-comments>End of Deck &middot; Share Feedback &rarr;</button>
             </div>
           </div>
         </article>`
@@ -583,32 +583,67 @@
       .replace(/"/g, '&quot;');
   }
 
-  window.renderCaseStudyLightbox = function renderCaseStudyLightbox(container, projectId, fallbackTitle) {
-    const proj = PROJECTS[projectId] || PROJECTS['project-01'];
+  function syncCoverCard(projectId) {
+    const id = projectId || 'project-01';
+    const state = loadState(id);
+    const wrap = document.querySelector(`#projects [data-project-engage="${id}"]`);
+    if (!wrap) return;
+    const likeBtn = wrap.querySelector('[data-cover-like]');
+    const likeNum = wrap.querySelector('.p6-eng-num');
+    const cLabel = wrap.querySelector('.p6-eng-clabel');
+    if (likeBtn) {
+      likeBtn.classList.toggle('is-liked', state.liked);
+      likeBtn.setAttribute('aria-pressed', state.liked ? 'true' : 'false');
+    }
+    if (likeNum) likeNum.textContent = String(state.likes);
+    if (cLabel) {
+      const n = state.comments.length;
+      cLabel.textContent = `${n} ${n === 1 ? 'Comment' : 'Comments'}`;
+    }
+  }
+
+  window.syncAllProjectCovers = function syncAllProjectCovers() {
+    Object.keys(PROJECTS).forEach(syncCoverCard);
+  };
+
+  window.initProjectCoverEngagement = function initProjectCoverEngagement() {
+    window.syncAllProjectCovers();
+    const projectsSec = document.getElementById('projects');
+    if (!projectsSec || projectsSec.dataset.coverEngageReady) return;
+    projectsSec.dataset.coverEngageReady = 'true';
+
+    projectsSec.addEventListener('click', e => {
+      const likeBtn = e.target.closest('[data-cover-like]');
+      if (!likeBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const id = likeBtn.dataset.coverLike || 'project-01';
+      const state = loadState(id);
+      state.liked = !state.liked;
+      state.likes = Math.max(0, state.likes + (state.liked ? 1 : -1));
+      saveState(id, state);
+      syncCoverCard(id);
+    });
+  };
+
+  window.renderCaseStudyLightbox = function renderCaseStudyLightbox(container, projectId, fallbackTitle, options = {}) {
+    const id = projectId || 'project-01';
+    const proj = PROJECTS[id] || PROJECTS['project-01'];
     const total = proj.slides.length;
+    const isCommentsOnly = options.mode === 'comments';
     let index = 0;
-    let state = loadState(projectId || 'project-01');
+    let state = loadState(id);
 
     const pad2 = n => String(n).padStart(2, '0');
 
     container.innerHTML = `
-      <div class="cs-lightbox" data-project-id="${escapeHtml(projectId || 'project-01')}">
+      <div class="cs-lightbox ${isCommentsOnly ? 'is-comments-only' : ''}" data-project-id="${escapeHtml(id)}">
         <div class="cs-carousel-col">
           <div class="cs-card-viewport" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(proj.title || fallbackTitle || 'Case study slides')}">
             <div class="cs-card-track">${proj.slides.join('')}</div>
           </div>
 
           <div class="cs-ctrl-bar">
-            <button type="button" class="cs-chip cs-like-btn ${state.liked ? 'is-liked' : ''}" aria-pressed="${state.liked ? 'true' : 'false'}" aria-label="Like case study">
-              <span class="cs-like-icon">${state.liked ? HEART_FILL : HEART_OUTLINE}</span>
-              <span class="cs-like-num">${state.likes}</span>
-            </button>
-
-            <button type="button" class="cs-chip cs-comments-btn" aria-expanded="false" aria-label="Toggle comments">
-              ${CHAT_SVG}
-              <span class="cs-comments-label">${state.comments.length} Comments</span>
-            </button>
-
             <div class="cs-stepper" aria-label="Slide navigation">
               <button type="button" class="cs-step-btn cs-prev-btn" aria-label="Previous slide" disabled>${CHEV_L}</button>
               <span class="cs-step-count">${pad2(1)} / ${pad2(total)}</span>
@@ -620,8 +655,13 @@
         <aside class="cs-comments-wrap" aria-label="Project comments">
           <div class="cs-p01-panel">
             <div class="cs-p01-head">
-              <h4>Comments</h4>
-              <span class="cs-p01-count">${state.comments.length}</span>
+              <div class="cs-p01-head-main">
+                <div class="cs-p01-head-top">
+                  <h4>Comments</h4>
+                  <span class="cs-p01-count">${state.comments.length}</span>
+                </div>
+                <p class="cs-p01-sub">${escapeHtml(proj.title || fallbackTitle || '')}</p>
+              </div>
               <button type="button" class="cs-p01-hide" aria-label="Hide comments">${CHEV_R}</button>
             </div>
 
@@ -648,11 +688,6 @@
     const prevBtn = root.querySelector('.cs-prev-btn');
     const nextBtn = root.querySelector('.cs-next-btn');
     const countEl = root.querySelector('.cs-step-count');
-    const likeBtn = root.querySelector('.cs-like-btn');
-    const likeIcon = root.querySelector('.cs-like-icon');
-    const likeNum = root.querySelector('.cs-like-num');
-    const commentsBtn = root.querySelector('.cs-comments-btn');
-    const commentsLabel = root.querySelector('.cs-comments-label');
     const p01Count = root.querySelector('.cs-p01-count');
     const hideBtn = root.querySelector('.cs-p01-hide');
     const listEl = root.querySelector('.cs-p01-list');
@@ -671,8 +706,8 @@
 
     function renderComments() {
       const n = state.comments.length;
-      commentsLabel.textContent = `${n} ${n === 1 ? 'Comment' : 'Comments'}`;
       p01Count.textContent = String(n);
+      syncCoverCard(id);
 
       if (!n) {
         listEl.innerHTML = `
@@ -703,10 +738,8 @@
       `).join('');
     }
 
-    function setCommentsOpen(open) {
+    function setSideCommentsOpen(open) {
       root.classList.toggle('is-comments-open', open);
-      commentsBtn.classList.toggle('is-active', open);
-      commentsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       if (open && window.innerWidth < 900) {
         setTimeout(() => {
           root.querySelector('.cs-comments-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -717,21 +750,13 @@
     prevBtn.addEventListener('click', () => updateSlide(index - 1));
     nextBtn.addEventListener('click', () => updateSlide(index + 1));
 
-    likeBtn.addEventListener('click', () => {
-      state.liked = !state.liked;
-      state.likes = Math.max(0, state.likes + (state.liked ? 1 : -1));
-      saveState(projectId || 'project-01', state);
-      likeBtn.classList.toggle('is-liked', state.liked);
-      likeBtn.setAttribute('aria-pressed', state.liked ? 'true' : 'false');
-      likeIcon.innerHTML = state.liked ? HEART_FILL : HEART_OUTLINE;
-      likeNum.textContent = String(state.likes);
+    root.addEventListener('click', e => {
+      if (e.target.closest('[data-open-side-comments]')) {
+        setSideCommentsOpen(true);
+      }
     });
 
-    commentsBtn.addEventListener('click', () => {
-      setCommentsOpen(!root.classList.contains('is-comments-open'));
-    });
-
-    hideBtn.addEventListener('click', () => setCommentsOpen(false));
+    hideBtn.addEventListener('click', () => setSideCommentsOpen(false));
 
     listEl.addEventListener('click', e => {
       const btn = e.target.closest('[data-like-comment]');
@@ -741,7 +766,7 @@
       if (!item) return;
       item.liked = !item.liked;
       item.likes = Math.max(0, (item.likes || 0) + (item.liked ? 1 : -1));
-      saveState(projectId || 'project-01', state);
+      saveState(id, state);
       renderComments();
     });
 
@@ -771,7 +796,7 @@
         liked: false,
         createdAt: new Date().toISOString()
       });
-      saveState(projectId || 'project-01', state);
+      saveState(id, state);
       msgInp.value = '';
       renderComments();
       listEl.scrollTop = 0;
@@ -801,6 +826,7 @@
 
     /* Keyboard Left / Right arrow navigation while modal is open */
     const onKey = e => {
+      if (isCommentsOnly) return;
       const modal = container.closest('.case-study-modal');
       if (!modal || !modal.classList.contains('is-open')) return;
       if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
@@ -812,6 +838,6 @@
     window.addEventListener('keydown', onKey);
 
     renderComments();
-    updateSlide(0);
+    if (!isCommentsOnly) updateSlide(0);
   };
 })();

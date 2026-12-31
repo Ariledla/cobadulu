@@ -262,12 +262,15 @@
        OPEN CASE STUDY
        ================================================= */
 
-    function openCaseStudy(link) {
-      const card = link.closest(".project-tile");
+    function openCaseStudy(trigger, mode = "slides") {
+      const card = trigger.closest(".project-tile");
 
       const projectTitle =
         card?.querySelector(
           ".pc-slide-title"
+        )?.textContent?.trim() ||
+        card?.querySelector(
+          ".p6-title"
         )?.textContent?.trim() ||
         card?.querySelector(
           "h3"
@@ -275,7 +278,9 @@
         "Project Case Study";
 
       const projectId =
-        link.dataset.project || "project-01";
+        trigger.dataset.project ||
+        trigger.dataset.coverComments ||
+        "project-01";
 
       modal.dataset.projectTitle = projectTitle;
       modal.dataset.projectId = projectId;
@@ -285,7 +290,7 @@
         panel?.removeAttribute('aria-labelledby');
         panel?.setAttribute('aria-label', projectTitle);
         if (typeof window.renderCaseStudyLightbox === 'function') {
-          window.renderCaseStudyLightbox(content, projectId, projectTitle);
+          window.renderCaseStudyLightbox(content, projectId, projectTitle, { mode });
         }
       }
 
@@ -349,7 +354,7 @@
     }
 
     /* =================================================
-       CASE STUDY LINK CLICK
+       CASE STUDY LINK & COVER COMMENTS CLICK
        ================================================= */
 
     caseStudyLinks.forEach(link => {
@@ -358,10 +363,24 @@
         event => {
           event.preventDefault();
 
-          openCaseStudy(link);
+          openCaseStudy(link, "slides");
         }
       );
     });
+
+    projectsSection.querySelectorAll("[data-cover-comments]").forEach(btn => {
+      btn.addEventListener(
+        "click",
+        event => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          openCaseStudy(btn, "comments");
+        }
+      );
+    });
+
+    window.initProjectCoverEngagement?.();
 
     /* =================================================
        CLOSE BUTTON (X ONLY — BACKDROP CLICK DOES NOT CLOSE)

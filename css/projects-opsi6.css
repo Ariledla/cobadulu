@@ -175,13 +175,94 @@
   white-space: nowrap !important;
 }
 
-/* RIGHT COLUMN: M05 MINI FOLDER TAB (ABOUT DNA) + FULL-WIDTH RETRO CTA */
+/* RIGHT COLUMN: S08 ENGAGEMENT PILLS + M05 MINI FOLDER TAB + RETRO CTA */
 #projects .p6-right {
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  gap: clamp(14px, 1.4vw, 20px) !important;
+  gap: clamp(10px, 1.1vw, 15px) !important;
   min-width: 0 !important;
+}
+
+/* S08 position (top-right above Metrics) + Image 1 separate pill design */
+#projects .p6-engage {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+}
+
+#projects .p6-eng-pill {
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 32px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  background: #FBF5E8 !important;
+  border: 1.6px solid #003E25 !important;
+  color: #003E25 !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+#projects .p6-eng-pill svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex: 0 0 14px !important;
+  pointer-events: none !important;
+}
+
+#projects .p6-eng-like.is-liked {
+  background: #FDE9DF !important;
+  border-color: #FD6325 !important;
+  color: #C24110 !important;
+}
+
+#projects .p6-eng-like.is-liked svg {
+  fill: #FD6325 !important;
+  stroke: #FD6325 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #projects .project-tile.pc-active .p6-eng-like:not(.is-liked):hover {
+    background: #FDE9DF !important;
+    border-color: #FD6325 !important;
+    color: #C24110 !important;
+  }
+
+  #projects .project-tile.pc-active .p6-eng-comment:hover {
+    background: #003E25 !important;
+    border-color: #003E25 !important;
+    color: #FBF5E8 !important;
+  }
+}
+
+#projects .p6-eng-comment:active {
+  background: #003E25 !important;
+  border-color: #003E25 !important;
+  color: #FBF5E8 !important;
+}
+
+#projects .p6-eng-pill:focus,
+#projects .p6-eng-pill:focus-visible {
+  outline: none !important;
 }
 
 #projects .p6-kpis {
@@ -431,6 +512,25 @@
 
   #projects .p6-right {
     display: contents !important;
+  }
+
+  #projects .p6-engage {
+    order: 2 !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    margin: -4px 0 -2px !important;
+  }
+
+  #projects .p6-eng-pill {
+    height: 30px !important;
+    padding: 0 10px !important;
+    font-size: 11.5px !important;
+  }
+
+  #projects .p6-eng-pill svg {
+    width: 13px !important;
+    height: 13px !important;
+    flex-basis: 13px !important;
   }
 
   #projects .p6-kpis {
