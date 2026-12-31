@@ -18,7 +18,29 @@
   const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
   const CLOSE_X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
   const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V8Z"/></svg>';
+  const OWNER_STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>';
+  const OWNER_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const OWNER_NAME_KEY = 'udin saipudin';
   const AVATAR_PALETTE = ['#003E25', '#2E6495', '#7A2816', '#B57B3F', '#5E7C69', '#A84256'];
+
+  const OWNER_PINNED_COMMENTS = {
+    'project-01': {
+      id: 'owner-pinned-p01',
+      name: 'Udin Saipudin',
+      initials: 'US',
+      color: '#003E25',
+      isOwner: true,
+      pinned: true,
+      text: 'Have any questions about the SQL model or Power BI Star Schema? Drop them here!',
+      likes: 0,
+      liked: false,
+      createdAt: '2026-12-31T00:00:00.000Z'
+    }
+  };
+
+  function isOwnerName(name) {
+    return String(name || '').trim().replace(/\s+/g, ' ').toLowerCase() === OWNER_NAME_KEY;
+  }
 
   function loadLockedProfile() {
     try {
@@ -580,17 +602,22 @@
   };
 
   function loadState(projectId) {
+    let base = { liked: false, likes: 0, comments: [] };
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + projectId) || 'null');
       if (raw && typeof raw === 'object') {
-        return {
+        base = {
           liked: Boolean(raw.liked),
           likes: Number.isFinite(raw.likes) ? raw.likes : 0,
           comments: Array.isArray(raw.comments) ? raw.comments : []
         };
       }
     } catch {}
-    return { liked: false, likes: 0, comments: [] };
+    const pinnedOwner = OWNER_PINNED_COMMENTS[projectId];
+    if (pinnedOwner && !base.comments.some(c => c && c.id === pinnedOwner.id)) {
+      base.comments = [{ ...pinnedOwner }, ...base.comments];
+    }
+    return base;
   }
 
   function saveState(projectId, state) {
@@ -825,12 +852,17 @@
         return;
       }
 
-      listEl.innerHTML = state.comments.map((c, idx) => `
-        <article class="cs-p01-card" data-cidx="${idx}">
-          <div class="cs-p01-av ${isLightHex(c.color || '#003E25') ? 'is-light-bg' : ''}" style="background:${escapeHtml(c.color || '#003E25')};">${escapeHtml(c.initials || getInitials(c.name))}</div>
+      listEl.innerHTML = state.comments.map((c, idx) => {
+        const owner = Boolean(c.isOwner) || isOwnerName(c.name);
+        const avBg = owner ? '#003E25' : (c.color || '#003E25');
+        const avTxt = owner ? 'US' : (c.initials || getInitials(c.name));
+        return `
+        <article class="cs-p01-card ${owner ? 'is-owner' : ''}" data-cidx="${idx}">
+          <div class="cs-p01-av ${!owner && isLightHex(avBg) ? 'is-light-bg' : ''}" style="background:${escapeHtml(avBg)};">${escapeHtml(avTxt)}${owner ? `<span class="cs-owner-check" aria-hidden="true">${OWNER_CHECK_SVG}</span>` : ''}</div>
           <div class="cs-p01-cbody">
             <div class="cs-p01-ctop">
               <span class="cs-p01-cname">${escapeHtml(c.name)}</span>
+              ${owner ? `<span class="cs-owner-badge">${OWNER_STAR_SVG}<span>OWNER</span></span>` : ''}
               <span class="cs-p01-ctime">&middot; ${escapeHtml(formatShortDate(c.createdAt))}</span>
             </div>
             <p class="cs-p01-cmsg">${escapeHtml(c.text)}</p>
@@ -840,7 +872,8 @@
             <span>${c.likes || 0}</span>
           </button>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function setSideCommentsOpen(open) {
@@ -923,15 +956,23 @@
         saveLockedProfile(lockedProfile);
         applyM08LockedProfile(lockedProfile);
       }
-      state.comments.unshift({
+      const owner = isOwnerName(name);
+      const entry = {
         name,
-        initials,
-        color,
+        initials: owner ? 'US' : initials,
+        color: owner ? '#003E25' : color,
+        isOwner: owner,
         text,
         likes: 0,
         liked: false,
         createdAt: new Date().toISOString()
-      });
+      };
+      const firstIsPinned = Boolean(state.comments[0]?.pinned);
+      if (firstIsPinned) {
+        state.comments.splice(1, 0, entry);
+      } else {
+        state.comments.unshift(entry);
+      }
       saveState(id, state);
       msgInp.value = '';
       renderComments();

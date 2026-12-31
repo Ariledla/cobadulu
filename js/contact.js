@@ -21,6 +21,38 @@
   const PROFILE_STORAGE_KEY =
     "portfolioVisitorProfile_v2";
 
+  const OWNER_NAME_KEY = "udin saipudin";
+
+  const OWNER_STAR_SVG =
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>';
+
+  const OWNER_CHECK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  const OWNER_PIN_SVG =
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3l5 5-2 2-2.5-.5-3.5 3.5.5 4-2 2-4-4-4.5 4.5-1.5-1.5L7 13.5l-4-4 2-2 4 .5 3.5-3.5L12 2l4 1z"/></svg>';
+
+  const OWNER_PINNED_MESSAGE = {
+    id: "owner-pinned-welcome",
+    name: "Udin Saipudin",
+    initials: "US",
+    color: "#003E25",
+    isOwner: true,
+    pinned: true,
+    createdAt: "2026-12-31T00:00:00.000Z",
+    message:
+      "Welcome! Thanks for stopping by my portfolio. Feel free to leave feedback, ask a question, or just say hi here!"
+  };
+
+  function isOwnerName(name) {
+    return (
+      String(name || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase() === OWNER_NAME_KEY
+    );
+  }
+
   /* One-time cleanup of old demo/test messages & test profile lock */
   try {
     LEGACY_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
@@ -1636,6 +1668,10 @@
 
     function createCommentCard(message) {
 
+      const owner =
+        Boolean(message.isOwner) ||
+        isOwnerName(message.name);
+
       const card =
         document.createElement(
           "article"
@@ -1643,7 +1679,9 @@
 
 
       card.className =
-        "comment-card";
+        owner
+          ? "comment-card is-owner"
+          : "comment-card";
 
 
       const avatar =
@@ -1657,17 +1695,29 @@
 
 
       avatar.textContent =
-        normalizeInitials(
-          message.initials
-        );
+        owner
+          ? "US"
+          : normalizeInitials(
+              message.initials,
+              message.name
+            );
 
 
       avatar.style.backgroundColor =
-        message.color ||
-        "#004636";
+        owner
+          ? "#003E25"
+          : (message.color || "#004636");
 
-      if (isLightColorHex(message.color || "#004636")) {
+      if (!owner && isLightColorHex(message.color || "#004636")) {
         avatar.classList.add("is-light-bg");
+      }
+
+      if (owner) {
+        const check = document.createElement("span");
+        check.className = "comment-owner-check";
+        check.setAttribute("aria-hidden", "true");
+        check.innerHTML = OWNER_CHECK_SVG;
+        avatar.appendChild(check);
       }
 
 
@@ -1695,6 +1745,19 @@
         message.name;
 
 
+      const nameGroup =
+        document.createElement("div");
+      nameGroup.className = "comment-name-group";
+      nameGroup.append(name);
+
+      if (owner) {
+        const badge = document.createElement("span");
+        badge.className = "comment-owner-badge";
+        badge.innerHTML = `${OWNER_STAR_SVG}<span>OWNER</span>`;
+        nameGroup.append(badge);
+      }
+
+
       const text =
         document.createElement(
           "p"
@@ -1711,14 +1774,33 @@
 
       const header = document.createElement('div');
       header.className = 'comment-header';
-      header.append(name);
+      header.append(nameGroup);
+
+      const metaRight = document.createElement('div');
+      metaRight.className = 'comment-meta-right';
+
+      if (owner && message.pinned) {
+        const pin = document.createElement('span');
+        pin.className = 'comment-pin-tag';
+        pin.innerHTML = `${OWNER_PIN_SVG}<span>Pinned</span>`;
+        const dot = document.createElement('span');
+        dot.className = 'comment-meta-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        dot.textContent = '·';
+        metaRight.append(pin, dot);
+      }
+
       const date = new Date(message.createdAt ?? message.id);
       if (!Number.isNaN(date.getTime())) {
         const time = document.createElement('time');
         time.className = 'comment-date';
         time.dateTime = date.toISOString();
         time.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(date);
-        header.append(time);
+        metaRight.append(time);
+      }
+
+      if (metaRight.childNodes.length) {
+        header.append(metaRight);
       }
       body.append(header, text);
 
@@ -1751,36 +1833,23 @@
       }
 
 
-      const messages =
+      const savedMessages =
         getMessages();
+
+      const allMessages = [
+        OWNER_PINNED_MESSAGE,
+        ...[...savedMessages].reverse()
+      ];
 
 
       commentCount.textContent =
         String(
-          messages.length
+          allMessages.length
         );
 
 
       commentsList.innerHTML =
         "";
-
-
-      if (
-        messages.length ===
-        0
-      ) {
-
-        commentsEmpty.hidden =
-          false;
-
-
-        commentsList.hidden =
-          true;
-
-
-        return;
-
-      }
 
 
       commentsEmpty.hidden =
@@ -1791,23 +1860,17 @@
         false;
 
 
-      /*
-         Newest first.
-      */
+      allMessages.forEach(
+        message => {
 
-      [...messages]
-        .reverse()
-        .forEach(
-          message => {
+          commentsList.appendChild(
+            createCommentCard(
+              message
+            )
+          );
 
-            commentsList.appendChild(
-              createCommentCard(
-                message
-              )
-            );
-
-          }
-        );
+        }
+      );
 
     }
 
@@ -1894,6 +1957,8 @@
           getMessages();
 
 
+        const owner = isOwnerName(name);
+
         messages.push({
 
           id:
@@ -1903,10 +1968,11 @@
 
           message,
 
-          initials,
+          initials: owner ? "US" : initials,
 
-          color:
-            avatarColor
+          color: owner ? "#003E25" : avatarColor,
+
+          isOwner: owner
 
         });
 

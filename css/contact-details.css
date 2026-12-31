@@ -156,38 +156,162 @@
   }
 }
 
-/* Comments follow the portfolio's paper cards, with a readable dated header. */
+/* Comments follow the portfolio's paper cards, with vertically centered avatar & clean header. */
 #contact .comment-card {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
-  align-items: start;
-  gap: 12px;
-  padding: 12px;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
   background: var(--paper);
-  border: 1px solid var(--green);
-  border-radius: 12px;
+  border: 1.2px solid var(--green);
+  border-radius: 13px;
 }
 #contact .comment-avatar {
+  position: relative;
   width: 40px;
   height: 40px;
-  font-family: "Trebuchet MS", Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  font-family: "Manrope", "Trebuchet MS", Arial, sans-serif;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  line-height: 1;
 }
 #contact .comment-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 3px 10px;
   margin-bottom: 5px;
 }
-#contact .comment-name { display: block; margin: 0; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
-#contact .comment-date { margin-left: auto; color: var(--green); font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
-#contact .comment-message { font-size: 12px; line-height: 1.5; color: #315b4e; }
+#contact .comment-name-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+#contact .comment-name {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+#contact .comment-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+#contact .comment-date {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#contact .comment-message {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #315b4e;
+}
+
+/* Option 6B — Warm Champagne Gold Owner Card + Dark Green OWNER Pill */
+#contact .comment-card.is-owner {
+  background: linear-gradient(180deg, #FBF3D7 0%, #F4E4B5 100%);
+  border: 1.6px solid rgba(186, 138, 42, 0.65);
+  box-shadow: 0 5px 15px rgba(173, 126, 32, 0.13);
+}
+#contact .comment-card.is-owner .comment-avatar {
+  background-color: #003E25 !important;
+  color: #FCE8B2 !important;
+  box-shadow: 0 0 0 2px #FAF0CE, 0 0 0 3.6px #C8962E;
+}
+#contact .comment-card.is-owner .comment-name {
+  color: #003E25;
+}
+#contact .comment-card.is-owner .comment-message {
+  color: #2B4A3C;
+  font-weight: 600;
+}
+#contact .comment-owner-check {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #B8831E;
+  color: #FFFFFF;
+  border: 1.8px solid #F7ECC6;
+  pointer-events: none;
+}
+#contact .comment-owner-check svg {
+  width: 8.5px;
+  height: 8.5px;
+  display: block;
+}
+#contact .comment-owner-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #003E25;
+  color: #F4EBD7;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+#contact .comment-owner-badge svg {
+  width: 9.5px;
+  height: 9.5px;
+  flex: 0 0 9.5px;
+  display: block;
+}
+#contact .comment-owner-badge span {
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(0.3px);
+}
+#contact .comment-pin-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #9E6E14;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+#contact .comment-pin-tag svg {
+  width: 10px;
+  height: 10px;
+  display: block;
+}
+#contact .comment-meta-dot {
+  color: #9E6E14;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 @media (width < 390px) {
-  #contact .comment-card { grid-template-columns: 34px minmax(0, 1fr); gap: 9px; padding: 10px; }
-  #contact .comment-avatar { width: 34px; height: 34px; font-size: 12px; }
+  #contact .comment-card { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 11px; }
+  #contact .comment-avatar { width: 36px; height: 36px; font-size: 12px; }
 }
 
 /* Input focus uses the existing border instead of an additional outer ring. */

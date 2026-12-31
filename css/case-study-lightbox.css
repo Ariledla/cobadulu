@@ -1010,20 +1010,90 @@
   border-radius: 13px;
   padding: 10px 12px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
 }
 
+.cs-p01-card.is-owner {
+  background: linear-gradient(180deg, #FBF3D7 0%, #F4E4B5 100%);
+  border: 1.6px solid rgba(186, 138, 42, 0.65);
+  box-shadow: 0 5px 15px rgba(173, 126, 32, 0.13);
+}
+
 .cs-p01-av {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
   border-radius: 50%;
   color: #FFFFFF;
   display: grid;
   place-items: center;
   font-size: 10.5px;
   font-weight: 800;
+  line-height: 1;
+}
+
+.cs-p01-card.is-owner .cs-p01-av {
+  background: #003E25 !important;
+  color: #FCE8B2 !important;
+  box-shadow: 0 0 0 2px #FAF0CE, 0 0 0 3.4px #C8962E;
+}
+
+.cs-owner-check {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #B8831E;
+  color: #FFFFFF;
+  border: 1.6px solid #F7ECC6;
+  pointer-events: none;
+}
+
+.cs-owner-check svg {
+  width: 7.5px;
+  height: 7.5px;
+  display: block;
+}
+
+.cs-owner-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 2.5px 7px;
+  border-radius: 999px;
+  background: #003E25;
+  color: #F4EBD7;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.cs-owner-badge svg {
+  width: 8.5px;
+  height: 8.5px;
+  flex: 0 0 8.5px;
+  display: block;
+}
+
+.cs-owner-badge span {
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(0.3px);
+}
+
+.cs-p01-card.is-owner .cs-p01-cmsg {
+  color: #2B4A3C;
+  font-weight: 600;
 }
 
 .cs-p01-cbody {
