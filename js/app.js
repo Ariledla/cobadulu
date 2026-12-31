@@ -247,6 +247,7 @@
     );
 
     let previousFocus = null;
+    let closeModeTimer = null;
 
     /* Remove existing arrows from Case Study links */
 
@@ -263,6 +264,11 @@
        ================================================= */
 
     function openCaseStudy(trigger, mode = "slides") {
+      if (closeModeTimer) {
+        clearTimeout(closeModeTimer);
+        closeModeTimer = null;
+      }
+
       const card = trigger.closest(".project-tile");
 
       const projectTitle =
@@ -290,9 +296,12 @@
         content.replaceChildren();
         panel?.removeAttribute('aria-labelledby');
         panel?.setAttribute('aria-label', projectTitle);
-        if (typeof window.renderCaseStudyLightbox === 'function') {
+        if (
+          mode === "comments" &&
+          typeof window.renderCaseStudyLightbox === 'function'
+        ) {
           window.renderCaseStudyLightbox(content, projectId, projectTitle, {
-            mode,
+            mode: "comments",
             onClose: closeCaseStudy
           });
         }
@@ -337,7 +346,7 @@
         return;
       }
 
-      modal.classList.remove("is-open", "is-comments-modal");
+      modal.classList.remove("is-open");
 
       modal.setAttribute(
         "aria-hidden",
@@ -353,6 +362,15 @@
         "modal-open",
         "case-study-open"
       );
+
+      if (closeModeTimer) clearTimeout(closeModeTimer);
+      closeModeTimer = setTimeout(() => {
+        closeModeTimer = null;
+        if (!modal.classList.contains("is-open")) {
+          modal.classList.remove("is-comments-modal");
+          content?.replaceChildren();
+        }
+      }, 220);
 
       if (
         previousFocus &&

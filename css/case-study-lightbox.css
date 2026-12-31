@@ -1,12 +1,11 @@
 /* ============================================================================
-   SELECTED WORK — FLOATING 4:5 INSTAGRAM CAROUSEL LIGHTBOX + P01 WHITE COMMENTS
-   - Transparent floating stage directly over blurred page backdrop (no outer box)
-   - Desktop: Centered 4:5 card -> click Comments -> glides left + P01 unfolds right
-   - Mobile: Centered 4:5 card -> click Comments -> P01 unfolds cleanly below
+   SELECTED WORK — STANDALONE M08 RETRO GHOST COMMENTS MODAL
+   - Scoped to .case-study-modal.is-comments-modal so View Case Study preserves
+     the original plain cream rounded box (#E2D7B9) with X inside the top-right
    - Explicit X button close only (zero-flicker orange hover)
    ============================================================================ */
 
-.case-study-modal {
+.case-study-modal.is-comments-modal {
   position: fixed !important;
   inset: 0 !important;
   z-index: 999999 !important;
@@ -24,13 +23,13 @@
   transition: opacity 200ms ease, visibility 200ms ease !important;
 }
 
-.case-study-modal.is-open {
+.case-study-modal.is-comments-modal.is-open {
   opacity: 1 !important;
   visibility: visible !important;
   pointer-events: auto !important;
 }
 
-.case-study-modal .case-study-backdrop {
+.case-study-modal.is-comments-modal .case-study-backdrop {
   position: fixed !important;
   inset: 0 !important;
   background: rgba(12, 30, 22, 0.68) !important;
@@ -38,8 +37,8 @@
   -webkit-backdrop-filter: blur(5px) !important;
 }
 
-/* Remove legacy giant cream box — stage floats directly over blurred backdrop */
-.case-study-modal .case-study-panel {
+/* Transparent stage for floating M08 Comments card only */
+.case-study-modal.is-comments-modal .case-study-panel {
   position: relative !important;
   z-index: 2 !important;
   width: 100% !important;
@@ -59,7 +58,7 @@
   pointer-events: none !important;
 }
 
-.case-study-modal .case-study-content {
+.case-study-modal.is-comments-modal .case-study-content {
   width: 100% !important;
   height: 100% !important;
   margin: 0 !important;
@@ -72,50 +71,9 @@
   pointer-events: none !important;
 }
 
-/* Floating Close X Button (Top-Right over blurred space, 0px overlap, instant orange) */
-.case-study-modal .case-study-close {
-  position: fixed !important;
-  top: 18px !important;
-  right: 22px !important;
-  z-index: 30 !important;
-  width: 44px !important;
-  height: 44px !important;
-  border-radius: 50% !important;
-  background: #003E25 !important;
-  border: 2px solid rgba(244, 235, 215, 0.88) !important;
-  color: #F4EBD7 !important;
-  box-shadow: 0 8px 22px rgba(0, 14, 8, 0.36) !important;
-  pointer-events: auto !important;
-  transform: none !important;
-  transition: none !important;
-}
-
-.case-study-modal .case-study-close::before,
-.case-study-modal .case-study-close::after {
-  width: 18px !important;
-  height: 2.6px !important;
-  background: currentColor !important;
-  pointer-events: none !important;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .case-study-modal .case-study-close:hover {
-    background: #FD6325 !important;
-    border-color: #FD6325 !important;
-    color: #FFFFFF !important;
-  }
-}
-
+/* Hide outer modal close button for M08 (uses integrated header X button) */
 .case-study-modal.is-comments-modal .case-study-close {
   display: none !important;
-}
-
-.case-study-modal .case-study-close:active,
-.case-study-modal .case-study-close:focus-visible {
-  background: #FD6325 !important;
-  border-color: #FD6325 !important;
-  color: #FFFFFF !important;
-  outline: none !important;
 }
 
 /* ============================================================================
@@ -1269,33 +1227,22 @@
    MOBILE & TABLET PORTRAIT (< 900px) — VERTICAL FLOATING LIGHTBOX
    ============================================================================ */
 @media screen and (width < 900px) {
-  .case-study-modal {
+  .case-study-modal.is-comments-modal {
     padding: 0 !important;
     align-items: flex-start !important;
   }
 
-  .case-study-modal .case-study-backdrop {
+  .case-study-modal.is-comments-modal .case-study-backdrop {
     backdrop-filter: blur(2.5px) !important;
     -webkit-backdrop-filter: blur(2.5px) !important;
   }
 
-  .case-study-modal .case-study-content {
+  .case-study-modal.is-comments-modal .case-study-content {
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch !important;
     align-items: safe center !important;
-    padding: 58px 14px 20px !important;
-    pointer-events: auto !important;
-  }
-
-  .case-study-modal.is-comments-modal .case-study-content {
     padding: 20px 12px 24px !important;
-  }
-
-  .case-study-modal .case-study-close {
-    top: 12px !important;
-    right: 14px !important;
-    width: 38px !important;
-    height: 38px !important;
+    pointer-events: auto !important;
   }
 
   .cs-lightbox {
