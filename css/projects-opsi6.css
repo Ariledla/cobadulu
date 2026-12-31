@@ -237,22 +237,23 @@
 
 #projects .p6-eng-pill > .p6-orbit-border {
   position: absolute !important;
-  inset: 2.5px !important;
-  width: calc(100% - 5px) !important;
-  height: calc(100% - 5px) !important;
+  inset: 2px !important;
+  width: calc(100% - 4px) !important;
+  height: calc(100% - 4px) !important;
   pointer-events: none !important;
   overflow: visible !important;
   display: block !important;
 }
 
 #projects .p6-orbit-border rect {
-  x: 1px;
-  y: 1px;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  rx: 12.5px;
-  ry: 12.5px;
+  x: 2px;
+  y: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  rx: 12px;
+  ry: 12px;
   fill: none;
+  vector-effect: none !important;
 }
 
 #projects .p6-orbit-track {
@@ -569,9 +570,31 @@
     font-size: calc(12 * var(--u, 1px)) !important;
   }
 
+  #projects .p6-eng-pill > .p6-orbit-border {
+    inset: calc(2 * var(--u, 1px)) !important;
+    width: calc(100% - calc(4 * var(--u, 1px))) !important;
+    height: calc(100% - calc(4 * var(--u, 1px))) !important;
+  }
+
   #projects .p6-orbit-border rect {
-    rx: calc(12.5 * var(--u, 1px));
-    ry: calc(12.5 * var(--u, 1px));
+    x: calc(2 * var(--u, 1px));
+    y: calc(2 * var(--u, 1px));
+    width: calc(100% - calc(4 * var(--u, 1px)));
+    height: calc(100% - calc(4 * var(--u, 1px)));
+    rx: calc(12 * var(--u, 1px));
+    ry: calc(12 * var(--u, 1px));
+  }
+
+  #projects .p6-orbit-track {
+    stroke-width: calc(1 * var(--u, 1px));
+  }
+
+  #projects .p6-orbit-arcs {
+    stroke-width: calc(1.65 * var(--u, 1px));
+  }
+
+  #projects .p6-orbit-dots {
+    stroke-width: calc(2.5 * var(--u, 1px));
   }
 
   #projects .p6-eng-pill > .p6-eng-icon {
@@ -734,8 +757,8 @@
   }
 
   #projects .p6-orbit-border rect {
-    rx: 11.5px;
-    ry: 11.5px;
+    rx: 11px;
+    ry: 11px;
   }
 
   #projects .p6-eng-pill > .p6-eng-icon {

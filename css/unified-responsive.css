@@ -26,10 +26,10 @@
    ============================================================================ */
 @media screen and (min-width: 1000px) and (height > 500px), screen and (min-width: 1000px) {
   :root {
-    --u: clamp(0.72px, min(0.0725vw, 0.142vh), 1.45px);
-    --u: clamp(0.72px, min(0.0725vw, 0.142svh), 1.45px);
-    --nav-h: calc(78 * var(--u));
-    --section-content-width: min(calc(1320 * var(--u)), calc(100% - clamp(36px, 5.2vw, 128px)));
+    --u: clamp(0.72px, min(0.067vw, 0.132vh), 1.20px);
+    --u: clamp(0.72px, min(0.067vw, 0.132svh), 1.20px);
+    --nav-h: calc(74 * var(--u));
+    --section-content-width: min(calc(1320 * var(--u)), calc(100% - clamp(40px, 6vw, 148px)));
   }
 
   section[id] {
@@ -463,18 +463,18 @@
 
   #contact .contact-end-marquee {
     transform: none !important;
-    margin: 0 0 calc(28 * var(--u)) 0 !important;
+    margin: 0 0 calc(20 * var(--u)) 0 !important;
   }
 
   #contact .contact-shell {
     transform: none !important;
-    padding: 0 0 calc(54 * var(--u)) !important;
+    padding: 0 0 calc(32 * var(--u)) !important;
   }
 
   #contact .contact-layout {
     display: grid !important;
     grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr) !important;
-    gap: calc(36 * var(--u)) !important;
+    gap: calc(32 * var(--u)) !important;
     align-items: center !important;
   }
 
@@ -673,7 +673,7 @@
 
   #contact .contact-panel {
     width: 100% !important;
-    padding: calc(16 * var(--u)) !important;
+    padding: calc(12 * var(--u)) calc(14 * var(--u)) !important;
     border: 2.4px solid #003E25 !important;
     border-radius: 18px !important;
     box-shadow: 7px 7px 0 #003E25 !important;
@@ -682,100 +682,101 @@
   }
 
   #contact .contact-panel-head {
-    gap: calc(12 * var(--u)) !important;
-    min-height: calc(50 * var(--u)) !important;
-    padding: 0 0 calc(8 * var(--u)) !important;
-    margin-bottom: calc(10 * var(--u)) !important;
+    gap: calc(10 * var(--u)) !important;
+    min-height: calc(38 * var(--u)) !important;
+    padding: 0 0 calc(4 * var(--u)) !important;
+    margin-bottom: calc(8 * var(--u)) !important;
   }
 
   #contact .contact-avatar {
-    flex: 0 0 calc(42 * var(--u)) !important;
-    width: calc(42 * var(--u)) !important;
-    height: calc(42 * var(--u)) !important;
-    font-size: calc(12 * var(--u)) !important;
+    flex: 0 0 calc(36 * var(--u)) !important;
+    width: calc(36 * var(--u)) !important;
+    height: calc(36 * var(--u)) !important;
+    font-size: calc(11 * var(--u)) !important;
   }
 
   #contact .contact-panel-head-text h3,
   #contact .comments-head h3 {
-    font-size: calc(20 * var(--u)) !important;
+    font-size: calc(18.5 * var(--u)) !important;
   }
 
   #contact .contact-panel-head-text h3 {
-    margin-bottom: calc(3 * var(--u)) !important;
+    margin-bottom: calc(2 * var(--u)) !important;
   }
 
   #contact .contact-panel-head-text p {
-    font-size: calc(10.5 * var(--u)) !important;
+    font-size: calc(10 * var(--u)) !important;
   }
 
   #contact .message-layout {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: calc(14 * var(--u)) !important;
-    min-height: calc(420 * var(--u)) !important;
+    gap: calc(12 * var(--u)) !important;
+    min-height: calc(316 * var(--u)) !important;
   }
 
   #contact .message-compose,
   #contact .message-comments {
     min-width: 0 !important;
-    min-height: calc(420 * var(--u)) !important;
+    min-height: calc(316 * var(--u)) !important;
     height: auto !important;
-    padding: calc(13 * var(--u)) !important;
+    padding: calc(10 * var(--u)) calc(11 * var(--u)) !important;
     border-radius: calc(9 * var(--u)) !important;
   }
 
   #contact .message-comments {
-    gap: calc(10 * var(--u)) !important;
+    gap: calc(8 * var(--u)) !important;
   }
 
   #contact .contact-form {
-    gap: calc(10.5 * var(--u)) !important;
-    min-height: calc(394 * var(--u)) !important;
+    flex: 1 1 auto !important;
+    gap: calc(7.5 * var(--u)) !important;
+    min-height: 0 !important;
   }
 
   #contact .form-group {
-    gap: calc(6 * var(--u)) !important;
+    gap: calc(4 * var(--u)) !important;
   }
 
   #contact .form-group label {
-    font-size: calc(11.5 * var(--u)) !important;
+    font-size: calc(11 * var(--u)) !important;
   }
 
   #contact .form-group input,
   #contact .form-group textarea {
-    padding: calc(9 * var(--u)) calc(12 * var(--u)) !important;
-    font-size: calc(11.8 * var(--u)) !important;
-    border-radius: calc(6 * var(--u)) !important;
-  }
-
-  #contact .form-group input {
-    height: calc(38 * var(--u)) !important;
-  }
-
-  #contact .form-group textarea {
-    height: calc(70 * var(--u)) !important;
-    min-height: calc(70 * var(--u)) !important;
-    max-height: calc(70 * var(--u)) !important;
-  }
-
-  #contact .contact-submit {
-    flex: 0 0 calc(38 * var(--u)) !important;
-    height: calc(38 * var(--u)) !important;
+    padding: calc(6.5 * var(--u)) calc(10 * var(--u)) !important;
     font-size: calc(11.5 * var(--u)) !important;
     border-radius: calc(6 * var(--u)) !important;
   }
 
+  #contact .form-group input {
+    height: calc(32 * var(--u)) !important;
+  }
+
+  #contact .form-group textarea {
+    height: calc(52 * var(--u)) !important;
+    min-height: calc(52 * var(--u)) !important;
+    max-height: calc(52 * var(--u)) !important;
+  }
+
+  #contact .contact-submit {
+    flex: 0 0 calc(33 * var(--u)) !important;
+    height: calc(33 * var(--u)) !important;
+    font-size: calc(11.2 * var(--u)) !important;
+    border-radius: calc(6 * var(--u)) !important;
+  }
+
   #contact .contact-ghost {
-    min-height: calc(50 * var(--u)) !important;
-    margin-top: calc(4 * var(--u)) !important;
+    min-height: calc(34 * var(--u)) !important;
+    margin-top: calc(2 * var(--u)) !important;
   }
 
   #contact .contact-ghost img {
-    width: calc(62 * var(--u)) !important;
+    width: calc(44 * var(--u)) !important;
   }
 
   #contact .comments-eyebrow {
-    font-size: calc(10 * var(--u)) !important;
+    font-size: calc(9.5 * var(--u)) !important;
   }
 
   #contact .comment-count {
@@ -784,12 +785,34 @@
     min-height: calc(30 * var(--u)) !important;
     padding: 0 calc(14 * var(--u)) !important;
     gap: calc(6 * var(--u)) !important;
-    font-size: calc(12.5 * var(--u)) !important;
+    font-size: calc(12.2 * var(--u)) !important;
+  }
+
+  #contact .comment-count-border {
+    inset: calc(2 * var(--u)) !important;
+    width: calc(100% - calc(4 * var(--u))) !important;
+    height: calc(100% - calc(4 * var(--u))) !important;
   }
 
   #contact .comment-count-border rect {
-    rx: calc(11.5 * var(--u));
-    ry: calc(11.5 * var(--u));
+    x: calc(2 * var(--u));
+    y: calc(2 * var(--u));
+    width: calc(100% - calc(4 * var(--u)));
+    height: calc(100% - calc(4 * var(--u)));
+    rx: calc(11 * var(--u));
+    ry: calc(11 * var(--u));
+  }
+
+  #contact .comment-count-border .comment-orbit-track {
+    stroke-width: calc(1 * var(--u)) !important;
+  }
+
+  #contact .comment-count-border .comment-orbit-arcs {
+    stroke-width: calc(1.65 * var(--u)) !important;
+  }
+
+  #contact .comment-count-border .comment-orbit-dots {
+    stroke-width: calc(2.5 * var(--u)) !important;
   }
 
   #contact .comment-count-dot {
@@ -799,39 +822,39 @@
   }
 
   #contact .comments-empty {
-    min-height: calc(320 * var(--u)) !important;
-    padding: calc(14 * var(--u)) !important;
+    min-height: calc(230 * var(--u)) !important;
+    padding: calc(12 * var(--u)) !important;
   }
 
   #contact .comments-empty-icon {
-    font-size: calc(24 * var(--u)) !important;
-    margin-bottom: calc(10 * var(--u)) !important;
+    font-size: calc(22 * var(--u)) !important;
+    margin-bottom: calc(8 * var(--u)) !important;
   }
 
   #contact .comments-empty strong {
-    font-size: calc(12 * var(--u)) !important;
+    font-size: calc(11.5 * var(--u)) !important;
   }
 
   #contact .comments-empty p {
-    font-size: calc(10.5 * var(--u)) !important;
+    font-size: calc(10 * var(--u)) !important;
   }
 
   #contact .comments-list {
-    max-height: calc(340 * var(--u)) !important;
-    gap: calc(10 * var(--u)) !important;
+    max-height: calc(265 * var(--u)) !important;
+    gap: calc(8 * var(--u)) !important;
   }
 
   #contact .comment-card {
-    grid-template-columns: calc(40 * var(--u)) minmax(0, 1fr) !important;
-    gap: calc(11 * var(--u)) !important;
-    padding: calc(12 * var(--u)) calc(13 * var(--u)) !important;
-    border-radius: calc(13 * var(--u)) !important;
+    grid-template-columns: calc(38 * var(--u)) minmax(0, 1fr) !important;
+    gap: calc(10 * var(--u)) !important;
+    padding: calc(10 * var(--u)) calc(12 * var(--u)) !important;
+    border-radius: calc(12 * var(--u)) !important;
   }
 
   #contact .comment-avatar {
-    width: calc(40 * var(--u)) !important;
-    height: calc(40 * var(--u)) !important;
-    font-size: calc(13 * var(--u)) !important;
+    width: calc(38 * var(--u)) !important;
+    height: calc(38 * var(--u)) !important;
+    font-size: calc(12.5 * var(--u)) !important;
   }
 
   #contact .comment-owner-check {
@@ -1317,6 +1340,7 @@
   }
 
   #contact .contact-panel {
+    padding: 12px 14px !important;
     border: 2.4px solid #003E25 !important;
     border-radius: 18px !important;
     box-shadow: 5px 5px 0 #003E25 !important;
@@ -1324,9 +1348,60 @@
     overflow: visible !important;
   }
 
+  #contact .contact-panel-head {
+    min-height: 38px !important;
+    padding: 0 0 4px !important;
+    margin-bottom: 8px !important;
+  }
+
   #contact .message-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px !important;
+    gap: 12px !important;
+    min-height: 320px !important;
+  }
+
+  #contact .message-compose,
+  #contact .message-comments {
+    min-height: 320px !important;
+    padding: 10px 11px !important;
+  }
+
+  #contact .contact-form {
+    min-height: 0 !important;
+    gap: 7.5px !important;
+  }
+
+  #contact .form-group {
+    gap: 4px !important;
+  }
+
+  #contact .form-group input {
+    height: 32px !important;
+    padding: 6px 10px !important;
+  }
+
+  #contact .form-group textarea {
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    padding: 7px 10px !important;
+  }
+
+  #contact .contact-submit {
+    flex: 0 0 34px !important;
+    height: 34px !important;
+  }
+
+  #contact .contact-ghost {
+    min-height: 34px !important;
+  }
+
+  #contact .contact-ghost img {
+    width: 44px !important;
+  }
+
+  #contact .comments-list {
+    max-height: 270px !important;
   }
 }
 

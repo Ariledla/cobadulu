@@ -788,22 +788,23 @@
 
 .cs-orbit-border {
   position: absolute;
-  inset: 2.5px;
-  width: calc(100% - 5px);
-  height: calc(100% - 5px);
+  inset: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
   pointer-events: none;
   overflow: visible;
   display: block;
 }
 
 .cs-orbit-border rect {
-  x: 1px;
-  y: 1px;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  rx: 11.5px;
-  ry: 11.5px;
+  x: 2px;
+  y: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  rx: 11px;
+  ry: 11px;
   fill: none;
+  vector-effect: none !important;
 }
 
 .cs-orbit-track {
@@ -880,8 +881,8 @@
 }
 
 .cs-m08-like > .cs-orbit-border rect {
-  rx: 14.5px;
-  ry: 14.5px;
+  rx: 14px;
+  ry: 14px;
 }
 
 .cs-m08-like-icon,

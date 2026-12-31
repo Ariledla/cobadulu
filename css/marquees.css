@@ -76,26 +76,26 @@
 @media screen and (min-width: 1000px) {
   #home .ticker-track,
   #contact .contact-end-track {
-    padding: calc(20 * var(--u, 1px)) 0 !important;
+    padding: calc(15 * var(--u, 1px)) 0 !important;
   }
 
   #home .ticker-track > .ticker-group,
   #home .ticker-item,
   #contact .contact-end-sequence {
-    gap: calc(32 * var(--u, 1px)) !important;
+    gap: calc(30 * var(--u, 1px)) !important;
   }
 
   #home .ticker-track > .ticker-group,
   #contact .contact-end-sequence {
-    padding-right: calc(32 * var(--u, 1px)) !important;
-    font-size: calc(17 * var(--u, 1px)) !important;
-    letter-spacing: calc(2 * var(--u, 1px)) !important;
+    padding-right: calc(30 * var(--u, 1px)) !important;
+    font-size: calc(15.5 * var(--u, 1px)) !important;
+    letter-spacing: calc(1.8 * var(--u, 1px)) !important;
   }
 
   #contact .contact-end-sequence b,
   #home .ticker-track .accent {
-    width: calc(14 * var(--u, 1px)) !important;
-    height: calc(14 * var(--u, 1px)) !important;
+    width: calc(13 * var(--u, 1px)) !important;
+    height: calc(13 * var(--u, 1px)) !important;
   }
 }
 

@@ -239,14 +239,14 @@
    automatic geometric right clearance for the floating Back Home pill */
 @media screen and (min-width: 1000px) {
   #footer-root .site-footer {
-    padding-top: calc(24 * var(--u, 1px)) !important;
-    padding-bottom: calc(24 * var(--u, 1px)) !important;
-    padding-left: calc(38 * var(--u, 1px)) !important;
+    padding-top: calc(18 * var(--u, 1px)) !important;
+    padding-bottom: calc(18 * var(--u, 1px)) !important;
+    padding-left: calc(36 * var(--u, 1px)) !important;
     padding-right: max(
-      calc(38 * var(--u, 1px)),
+      calc(36 * var(--u, 1px)),
       calc(clamp(96px, calc(106 * var(--u, 1px)), 132px) + 36px - (100vw - var(--section-content-width)) / 2)
     ) !important;
-    border-radius: calc(34 * var(--u, 1px)) calc(34 * var(--u, 1px)) 0 0 !important;
+    border-radius: calc(32 * var(--u, 1px)) calc(32 * var(--u, 1px)) 0 0 !important;
   }
 
   #footer-root .site-footer .footer-card {

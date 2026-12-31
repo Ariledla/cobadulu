@@ -87,22 +87,23 @@
 
 #contact .comment-count-border {
   position: absolute !important;
-  inset: 2.5px !important;
-  width: calc(100% - 5px) !important;
-  height: calc(100% - 5px) !important;
+  inset: 2px !important;
+  width: calc(100% - 4px) !important;
+  height: calc(100% - 4px) !important;
   pointer-events: none !important;
   overflow: visible !important;
   display: block !important;
 }
 
 #contact .comment-count-border rect {
-  x: 1px;
-  y: 1px;
-  width: calc(100% - 2px);
-  height: calc(100% - 2px);
-  rx: 11.5px;
-  ry: 11.5px;
+  x: 2px;
+  y: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  rx: 11px;
+  ry: 11px;
   fill: none !important;
+  vector-effect: none !important;
 }
 
 #contact .comment-count-border .comment-orbit-track {

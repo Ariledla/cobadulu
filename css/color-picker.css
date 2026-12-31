@@ -451,69 +451,97 @@
 
 @media screen and (min-width: 1000px) {
   #contact .profile-builder {
-    gap: calc(10 * var(--u, 1px)) !important;
-    padding: calc(11 * var(--u, 1px)) calc(13 * var(--u, 1px)) !important;
+    gap: calc(7 * var(--u, 1px)) !important;
+    padding: calc(8.5 * var(--u, 1px)) calc(11 * var(--u, 1px)) !important;
     border-radius: calc(8 * var(--u, 1px)) !important;
   }
 
   #contact .profile-builder-head {
-    gap: calc(11 * var(--u, 1px)) !important;
+    gap: calc(9.5 * var(--u, 1px)) !important;
   }
 
   #contact .avatar-circle-editor {
-    flex: 0 0 calc(42 * var(--u, 1px)) !important;
-    width: calc(42 * var(--u, 1px)) !important;
-    height: calc(42 * var(--u, 1px)) !important;
+    flex: 0 0 calc(36 * var(--u, 1px)) !important;
+    width: calc(36 * var(--u, 1px)) !important;
+    height: calc(36 * var(--u, 1px)) !important;
   }
 
   #contact .avatar-circle-editor .avatar-circle-input {
-    font-size: calc(14 * var(--u, 1px)) !important;
+    font-size: calc(12.5 * var(--u, 1px)) !important;
   }
 
   #contact .avatar-edit-badge {
-    width: calc(18 * var(--u, 1px)) !important;
-    height: calc(18 * var(--u, 1px)) !important;
+    width: calc(16 * var(--u, 1px)) !important;
+    height: calc(16 * var(--u, 1px)) !important;
   }
 
   #contact .avatar-edit-badge svg {
-    width: calc(10 * var(--u, 1px)) !important;
-    height: calc(10 * var(--u, 1px)) !important;
+    width: calc(9 * var(--u, 1px)) !important;
+    height: calc(9 * var(--u, 1px)) !important;
   }
 
   #contact .profile-builder-copy strong {
-    font-size: calc(13.5 * var(--u, 1px)) !important;
+    font-size: calc(12.5 * var(--u, 1px)) !important;
   }
 
   #contact .profile-builder-copy p {
-    font-size: calc(11.5 * var(--u, 1px)) !important;
+    font-size: calc(10.8 * var(--u, 1px)) !important;
   }
 
   #contact .profile-builder-copy p.profile-lock-note {
-    font-size: calc(10.5 * var(--u, 1px)) !important;
+    font-size: calc(9.8 * var(--u, 1px)) !important;
   }
 
   #contact .field-lock-badge,
   #contact .profile-lock-badge {
-    font-size: calc(9.5 * var(--u, 1px)) !important;
-    padding: calc(2 * var(--u, 1px)) calc(7 * var(--u, 1px)) !important;
+    font-size: calc(9 * var(--u, 1px)) !important;
+    padding: calc(2 * var(--u, 1px)) calc(6.5 * var(--u, 1px)) !important;
   }
 
   #contact .avatar-colors {
-    grid-template-columns: repeat(7, calc(28 * var(--u, 1px))) !important;
+    grid-template-columns: repeat(7, calc(24 * var(--u, 1px))) !important;
+    padding: 0 !important;
   }
 
   #contact .avatar-color,
   #contact .custom-color-wrap,
   #contact .custom-color-button {
-    width: calc(28 * var(--u, 1px)) !important;
-    height: calc(28 * var(--u, 1px)) !important;
-    min-width: calc(28 * var(--u, 1px)) !important;
-    min-height: calc(28 * var(--u, 1px)) !important;
+    width: calc(24 * var(--u, 1px)) !important;
+    height: calc(24 * var(--u, 1px)) !important;
+    min-width: calc(24 * var(--u, 1px)) !important;
+    min-height: calc(24 * var(--u, 1px)) !important;
   }
 
   #contact .custom-color-plus svg {
-    width: calc(12 * var(--u, 1px)) !important;
-    height: calc(12 * var(--u, 1px)) !important;
+    width: calc(11 * var(--u, 1px)) !important;
+    height: calc(11 * var(--u, 1px)) !important;
+  }
+}
+
+@media screen and (768px <= width < 1000px) and (height > 500px), screen and (932px < width < 1000px), screen and (768px <= width < 1000px) and (pointer: fine) {
+  #contact .profile-builder {
+    gap: 7px !important;
+    padding: 8.5px 11px !important;
+  }
+
+  #contact .avatar-circle-editor {
+    flex: 0 0 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  #contact .avatar-colors {
+    grid-template-columns: repeat(7, 24px) !important;
+    padding: 0 !important;
+  }
+
+  #contact .avatar-color,
+  #contact .custom-color-wrap,
+  #contact .custom-color-button {
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 24px !important;
+    min-height: 24px !important;
   }
 }
 
