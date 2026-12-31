@@ -726,15 +726,15 @@
 
             <div class="cs-m08-well"></div>
 
-            <form class="cs-m08-form" novalidate>
+            <form class="cs-m08-form" novalidate autocomplete="off" writingsuggestions="false" data-ms-editor="false">
               <div class="cs-m08-composer">
                 <div class="cs-m08-row-top">
                   <span class="cs-m08-av-preview" aria-hidden="true">U</span>
-                  <input type="text" class="cs-p01-name-inp" maxlength="36" placeholder="Your name..." autocomplete="off" spellcheck="false" aria-label="Your name">
+                  <input type="text" class="cs-p01-name-inp" maxlength="36" placeholder="Your name..." autocomplete="off" spellcheck="false" writingsuggestions="false" data-ms-editor="false" aria-label="Your name">
                   <span class="cs-m08-lock-badge" hidden>${LOCK_SVG}<span>Locked</span></span>
                 </div>
                 <div class="cs-m08-row-bot">
-                  <input type="text" class="cs-p01-msg-inp" maxlength="240" placeholder="Write a comment..." autocomplete="off" aria-label="Write a comment">
+                  <input type="text" class="cs-p01-msg-inp" maxlength="240" placeholder="Write a comment..." autocomplete="off" spellcheck="false" writingsuggestions="false" data-ms-editor="false" aria-label="Write a comment">
                   <button type="submit" class="cs-m08-post">Post</button>
                 </div>
               </div>
