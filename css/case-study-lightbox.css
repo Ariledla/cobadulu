@@ -849,19 +849,20 @@
   line-height: 1;
 }
 
-/* Image 3 Interactive Like Pill inside M08 Header */
+/* Orbit-style Interactive Like Pill inside M08 Header (matching Contact orbit pill, without orange dot) */
 .cs-m08-like {
+  position: relative;
   appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   height: 36px;
-  padding: 0 12px;
+  padding: 0 15px;
   border-radius: 999px;
-  background: #FBF5E8;
-  border: 1.6px solid #003E25;
-  color: #003E25;
+  background: #003E25;
+  border: 0;
+  color: #FFFFFF;
   font-family: "Manrope", Arial, sans-serif;
   font-size: 12.5px;
   font-weight: 800;
@@ -869,34 +870,57 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   cursor: pointer;
+  overflow: visible;
   outline: none !important;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
-.cs-m08-like svg {
+.cs-m08-like > .cs-orbit-border rect {
+  rx: 14.5px;
+  ry: 14.5px;
+}
+
+.cs-m08-like-icon,
+.cs-m08-like-num {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-m08-like-icon svg {
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
+  display: block;
   pointer-events: none;
 }
 
 .cs-m08-like.is-liked {
-  background: #FDE9DF;
-  border-color: #FD6325;
-  color: #C24110;
+  background: #003E25;
+  color: #FFFFFF;
 }
 
-.cs-m08-like.is-liked svg {
+.cs-m08-like.is-liked .cs-m08-like-icon svg {
   fill: #FD6325;
+  stroke: #FD6325;
+}
+
+.cs-m08-like.is-liked .cs-orbit-arcs,
+.cs-m08-like.is-liked .cs-orbit-dots {
   stroke: #FD6325;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cs-m08-like:not(.is-liked):hover {
-    background: #FDE9DF;
-    border-color: #FD6325;
-    color: #C24110;
+    background: #065234;
+    color: #FFFFFF;
+  }
+
+  .cs-m08-like:not(.is-liked):hover .cs-m08-like-icon svg {
+    stroke: #FD6325;
   }
 }
 

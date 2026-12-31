@@ -23,6 +23,9 @@
   const OWNER_NAME_KEY = 'udin saipudin';
   const AVATAR_PALETTE = ['#003E25', '#2E6495', '#7A2816', '#B57B3F', '#5E7C69', '#A84256'];
 
+  const OLD_OWNER_P01_TEXT = 'Have any questions about the SQL model or Power BI Star Schema? Drop them here!';
+  const SHORT_OWNER_P01_TEXT = 'Questions on the SQL or Power BI model? Drop them here!';
+
   const OWNER_PINNED_COMMENTS = {
     'project-01': {
       id: 'owner-pinned-p01',
@@ -31,7 +34,7 @@
       color: '#003E25',
       isOwner: true,
       pinned: true,
-      text: 'Have any questions about the SQL model or Power BI Star Schema? Drop them here!',
+      text: SHORT_OWNER_P01_TEXT,
       likes: 0,
       liked: false,
       createdAt: '2026-12-31T00:00:00.000Z'
@@ -810,6 +813,11 @@
               </div>
               <div class="cs-m08-head-actions">
                 <button type="button" class="cs-m08-like ${state.liked ? 'is-liked' : ''}" aria-pressed="${state.liked ? 'true' : 'false'}" aria-label="Like project">
+                  <svg class="cs-orbit-border" aria-hidden="true">
+                    <rect class="cs-orbit-track" pathLength="100"></rect>
+                    <rect class="cs-orbit-arcs" pathLength="100"></rect>
+                    <rect class="cs-orbit-dots" pathLength="100"></rect>
+                  </svg>
                   <span class="cs-m08-like-icon">${state.liked ? HEART_FILL : HEART_OUTLINE}</span>
                   <span class="cs-m08-like-num">${state.likes}</span>
                 </button>
@@ -922,6 +930,7 @@
         const owner = Boolean(c.isOwner) || isOwnerName(c.name);
         const avBg = owner ? '#003E25' : (c.color || '#003E25');
         const avTxt = owner ? 'US' : (c.initials || getInitials(c.name));
+        const displayText = owner && c.pinned && c.text === OLD_OWNER_P01_TEXT ? SHORT_OWNER_P01_TEXT : c.text;
         return `
         <article class="cs-p01-card ${owner ? 'is-owner' : ''}" data-cidx="${idx}">
           <div class="cs-p01-av ${!owner && isLightHex(avBg) ? 'is-light-bg' : ''}" style="background:${escapeHtml(avBg)};">${escapeHtml(avTxt)}${owner ? `<span class="cs-owner-check" aria-hidden="true">${OWNER_CHECK_SVG}</span>` : ''}</div>
@@ -929,9 +938,9 @@
             <div class="cs-p01-ctop">
               <span class="cs-p01-cname">${escapeHtml(c.name)}</span>
               ${owner ? `<span class="cs-owner-badge">${OWNER_STAR_SVG}<span>OWNER</span></span>` : ''}
-              <span class="cs-p01-ctime">&middot; ${escapeHtml(formatShortDate(c.createdAt))}</span>
+              ${owner ? '' : `<span class="cs-p01-ctime">&middot; ${escapeHtml(formatShortDate(c.createdAt))}</span>`}
             </div>
-            <p class="cs-p01-cmsg">${escapeHtml(c.text)}</p>
+            <p class="cs-p01-cmsg">${escapeHtml(displayText)}</p>
           </div>
           <button type="button" class="cs-p01-cheart ${c.liked ? 'is-liked' : ''}" data-like-comment="${idx}" aria-label="Like comment">
             ${c.liked ? HEART_FILL : HEART_OUTLINE}

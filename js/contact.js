@@ -32,6 +32,12 @@
   const OWNER_PIN_SVG =
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3l5 5-2 2-2.5-.5-3.5 3.5.5 4-2 2-4-4-4.5 4.5-1.5-1.5L7 13.5l-4-4 2-2 4 .5 3.5-3.5L12 2l4 1z"/></svg>';
 
+  const OLD_OWNER_CONTACT_TEXT =
+    "Welcome! Thanks for stopping by my portfolio. Feel free to leave feedback, ask a question, or just say hi here!";
+
+  const SHORT_OWNER_CONTACT_TEXT =
+    "Thanks for visiting! Drop feedback or say hi below.";
+
   const OWNER_PINNED_MESSAGE = {
     id: "owner-pinned-welcome",
     name: "Udin Saipudin",
@@ -40,8 +46,7 @@
     isOwner: true,
     pinned: true,
     createdAt: "2026-12-31T00:00:00.000Z",
-    message:
-      "Welcome! Thanks for stopping by my portfolio. Feel free to leave feedback, ask a question, or just say hi here!"
+    message: SHORT_OWNER_CONTACT_TEXT
   };
 
   function isOwnerName(name) {
@@ -1769,7 +1774,9 @@
 
 
       text.textContent =
-        message.message;
+        owner && message.pinned && message.message === OLD_OWNER_CONTACT_TEXT
+          ? SHORT_OWNER_CONTACT_TEXT
+          : message.message;
 
 
       const header = document.createElement('div');
@@ -1779,24 +1786,22 @@
       const metaRight = document.createElement('div');
       metaRight.className = 'comment-meta-right';
 
-      if (owner && message.pinned) {
-        const pin = document.createElement('span');
-        pin.className = 'comment-pin-tag';
-        pin.innerHTML = `${OWNER_PIN_SVG}<span>Pinned</span>`;
-        const dot = document.createElement('span');
-        dot.className = 'comment-meta-dot';
-        dot.setAttribute('aria-hidden', 'true');
-        dot.textContent = '·';
-        metaRight.append(pin, dot);
-      }
-
-      const date = new Date(message.createdAt ?? message.id);
-      if (!Number.isNaN(date.getTime())) {
-        const time = document.createElement('time');
-        time.className = 'comment-date';
-        time.dateTime = date.toISOString();
-        time.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(date);
-        metaRight.append(time);
+      if (owner) {
+        if (message.pinned) {
+          const pin = document.createElement('span');
+          pin.className = 'comment-pin-tag';
+          pin.innerHTML = `${OWNER_PIN_SVG}<span>Pinned</span>`;
+          metaRight.append(pin);
+        }
+      } else {
+        const date = new Date(message.createdAt ?? message.id);
+        if (!Number.isNaN(date.getTime())) {
+          const time = document.createElement('time');
+          time.className = 'comment-date';
+          time.dateTime = date.toISOString();
+          time.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(date);
+          metaRight.append(time);
+        }
       }
 
       if (metaRight.childNodes.length) {
