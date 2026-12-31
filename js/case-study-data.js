@@ -14,6 +14,7 @@
   const CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>';
   const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
   const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+  const CLOSE_X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
   const AVATAR_PALETTE = ['#003E25', '#2E6495', '#7A2816', '#B57B3F', '#5E7C69', '#A84256'];
 
   const PROJECTS = {
@@ -653,27 +654,45 @@
         </div>
 
         <aside class="cs-comments-wrap" aria-label="Project comments">
-          <div class="cs-p01-panel">
-            <div class="cs-p01-head">
-              <div class="cs-p01-head-main">
-                <div class="cs-p01-head-top">
+          <div class="cs-m08-panel" tabindex="-1">
+            <div class="cs-m08-head">
+              <div class="cs-m08-head-left">
+                <div class="cs-m08-title-row">
                   <h4>Comments</h4>
-                  <span class="cs-p01-count">${state.comments.length}</span>
+                  <div class="cs-orbit-count" aria-label="Total comments">
+                    <svg class="cs-orbit-border" aria-hidden="true">
+                      <rect class="cs-orbit-track" pathLength="100"></rect>
+                      <rect class="cs-orbit-arcs" pathLength="100"></rect>
+                      <rect class="cs-orbit-dots" pathLength="100"></rect>
+                    </svg>
+                    <span class="cs-orbit-dot" aria-hidden="true"></span>
+                    <span class="cs-orbit-num">${state.comments.length}</span>
+                  </div>
                 </div>
-                <p class="cs-p01-sub">${escapeHtml(proj.title || fallbackTitle || '')}</p>
+                <p class="cs-m08-sub">${escapeHtml(proj.title || fallbackTitle || '')}</p>
               </div>
-              <button type="button" class="cs-p01-hide" aria-label="Hide comments">${CHEV_R}</button>
+              <div class="cs-m08-head-actions">
+                <button type="button" class="cs-m08-like ${state.liked ? 'is-liked' : ''}" aria-pressed="${state.liked ? 'true' : 'false'}" aria-label="Like project">
+                  <span class="cs-m08-like-icon">${state.liked ? HEART_FILL : HEART_OUTLINE}</span>
+                  <span class="cs-m08-like-num">${state.likes}</span>
+                </button>
+                <button type="button" class="cs-m08-hide" aria-label="Hide comments">${CHEV_R}</button>
+                <button type="button" class="cs-m08-close" aria-label="Close comments">${CLOSE_X_SVG}</button>
+              </div>
             </div>
 
-            <div class="cs-p01-list"></div>
+            <div class="cs-m08-well"></div>
 
-            <form class="cs-p01-foot" novalidate>
-              <div class="cs-p01-name-row">
-                <input type="text" class="cs-p01-name-inp" maxlength="36" placeholder="Your name..." autocomplete="off" spellcheck="false" aria-label="Your name">
-              </div>
-              <div class="cs-p01-composer">
-                <input type="text" class="cs-p01-msg-inp" maxlength="240" placeholder="Write a comment..." autocomplete="off" aria-label="Write a comment">
-                <button type="submit" class="cs-p01-post">Post</button>
+            <form class="cs-m08-form" novalidate>
+              <div class="cs-m08-composer">
+                <div class="cs-m08-row-top">
+                  <span class="cs-m08-av-preview" aria-hidden="true">U</span>
+                  <input type="text" class="cs-p01-name-inp" maxlength="36" placeholder="Your name..." autocomplete="off" spellcheck="false" aria-label="Your name">
+                </div>
+                <div class="cs-m08-row-bot">
+                  <input type="text" class="cs-p01-msg-inp" maxlength="240" placeholder="Write a comment..." autocomplete="off" aria-label="Write a comment">
+                  <button type="submit" class="cs-m08-post">Post</button>
+                </div>
               </div>
               <p class="cs-p01-err" hidden></p>
             </form>
@@ -688,10 +707,15 @@
     const prevBtn = root.querySelector('.cs-prev-btn');
     const nextBtn = root.querySelector('.cs-next-btn');
     const countEl = root.querySelector('.cs-step-count');
-    const p01Count = root.querySelector('.cs-p01-count');
-    const hideBtn = root.querySelector('.cs-p01-hide');
-    const listEl = root.querySelector('.cs-p01-list');
-    const formEl = root.querySelector('.cs-p01-foot');
+    const orbitNum = root.querySelector('.cs-orbit-num');
+    const modalLikeBtn = root.querySelector('.cs-m08-like');
+    const modalLikeIcon = root.querySelector('.cs-m08-like-icon');
+    const modalLikeNum = root.querySelector('.cs-m08-like-num');
+    const hideBtn = root.querySelector('.cs-m08-hide');
+    const closeM08Btn = root.querySelector('.cs-m08-close');
+    const listEl = root.querySelector('.cs-m08-well');
+    const formEl = root.querySelector('.cs-m08-form');
+    const avPreview = root.querySelector('.cs-m08-av-preview');
     const nameInp = root.querySelector('.cs-p01-name-inp');
     const msgInp = root.querySelector('.cs-p01-msg-inp');
     const errEl = root.querySelector('.cs-p01-err');
@@ -706,15 +730,15 @@
 
     function renderComments() {
       const n = state.comments.length;
-      p01Count.textContent = String(n);
+      orbitNum.textContent = String(n);
       syncCoverCard(id);
 
       if (!n) {
         listEl.innerHTML = `
-          <div class="cs-p01-empty">
-            <div class="cs-p01-empty-icon">${CHAT_SVG}</div>
-            <strong>No comments yet</strong>
-            <p>Share feedback or ask a question about this analysis below.</p>
+          <div class="cs-m08-empty">
+            <img class="cs-m08-ghost" src="logo/hantu.gif" alt="" aria-hidden="true" draggable="false">
+            <strong>Still quiet here...</strong>
+            <p>Say hello or drop feedback about this analysis below!</p>
           </div>
         `;
         return;
@@ -750,6 +774,23 @@
     prevBtn.addEventListener('click', () => updateSlide(index - 1));
     nextBtn.addEventListener('click', () => updateSlide(index + 1));
 
+    modalLikeBtn.addEventListener('click', () => {
+      state.liked = !state.liked;
+      state.likes = Math.max(0, state.likes + (state.liked ? 1 : -1));
+      saveState(id, state);
+      modalLikeBtn.classList.toggle('is-liked', state.liked);
+      modalLikeBtn.setAttribute('aria-pressed', state.liked ? 'true' : 'false');
+      modalLikeIcon.innerHTML = state.liked ? HEART_FILL : HEART_OUTLINE;
+      modalLikeNum.textContent = String(state.likes);
+      syncCoverCard(id);
+    });
+
+    nameInp.addEventListener('input', () => {
+      const val = nameInp.value.trim();
+      avPreview.textContent = val ? getInitials(val) : 'U';
+      avPreview.style.background = val ? pickColor(val) : '#003E25';
+    });
+
     root.addEventListener('click', e => {
       if (e.target.closest('[data-open-side-comments]')) {
         setSideCommentsOpen(true);
@@ -757,6 +798,9 @@
     });
 
     hideBtn.addEventListener('click', () => setSideCommentsOpen(false));
+    closeM08Btn.addEventListener('click', () => {
+      if (typeof options.onClose === 'function') options.onClose();
+    });
 
     listEl.addEventListener('click', e => {
       const btn = e.target.closest('[data-like-comment]');

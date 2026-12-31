@@ -284,13 +284,17 @@
 
       modal.dataset.projectTitle = projectTitle;
       modal.dataset.projectId = projectId;
+      modal.classList.toggle("is-comments-modal", mode === "comments");
 
       if (content) {
         content.replaceChildren();
         panel?.removeAttribute('aria-labelledby');
         panel?.setAttribute('aria-label', projectTitle);
         if (typeof window.renderCaseStudyLightbox === 'function') {
-          window.renderCaseStudyLightbox(content, projectId, projectTitle, { mode });
+          window.renderCaseStudyLightbox(content, projectId, projectTitle, {
+            mode,
+            onClose: closeCaseStudy
+          });
         }
       }
 
@@ -313,9 +317,14 @@
         "case-study-open"
       );
 
-      closeButton?.focus();
+      const initialFocus =
+        mode === "comments"
+          ? content?.querySelector(".cs-m08-panel")
+          : closeButton;
+
+      initialFocus?.focus({ preventScroll: true });
       requestAnimationFrame(() => {
-        if (modal.classList.contains('is-open')) closeButton?.focus();
+        if (modal.classList.contains('is-open')) initialFocus?.focus({ preventScroll: true });
       });
     }
 
@@ -328,7 +337,7 @@
         return;
       }
 
-      modal.classList.remove("is-open");
+      modal.classList.remove("is-open", "is-comments-modal");
 
       modal.setAttribute(
         "aria-hidden",
