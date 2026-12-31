@@ -278,8 +278,6 @@
   --anim-delay: 0s;
   animation: aboutStickerFloat 4.2s ease-in-out infinite;
   animation-delay: var(--anim-delay);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -296,8 +294,6 @@
   pointer-events: none;
   animation: aboutShadowPulse 4.2s ease-in-out infinite;
   animation-delay: var(--anim-delay);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 #about .about-sticker::after {
@@ -851,9 +847,9 @@
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(560px, calc(100vw - 32px));
-  max-width: calc(100vw - 32px);
-  max-height: calc(100dvh - 32px);
+  width: min(560px, calc(100% - 32px));
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 28px);
   padding: 0;
   border: 0;
   background: transparent;
@@ -882,9 +878,6 @@
   padding: clamp(20px, 2.5vw, 28px);
   font-family: "Manrope", Arial, sans-serif;
   outline: none !important;
-  isolation: isolate;
-  contain: layout paint;
-  transform: translate3d(0, 0, 0);
 }
 
 .journey-modal-card:focus,

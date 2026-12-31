@@ -514,9 +514,9 @@
   inset: 0 !important;
   z-index: 999999 !important;
   display: flex !important;
-  align-items: center !important;
+  align-items: safe center !important;
   justify-content: center !important;
-  padding: 30px !important;
+  padding: clamp(12px, 2.5dvh, 30px) clamp(12px, 2.5vw, 30px) !important;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -540,8 +540,9 @@
   z-index: 2;
   width: min(1180px, 88vw) !important;
   height: min(760px, 84vh) !important;
+  max-height: calc(100dvh - clamp(24px, 5dvh, 60px)) !important;
   min-height: 0 !important;
-  margin: 0 !important;
+  margin: auto 0 !important;
   background: #E2D7B9;
   border: 2px solid #004636;
   border-radius: 24px;

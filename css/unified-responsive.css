@@ -1917,12 +1917,10 @@
   transform: translate3d(-150%, 0, 0) skewX(-24deg);
   opacity: 0;
   animation: none !important;
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 #contact .contact-list .contact-shine.is-shining::before {
+  will-change: transform, opacity;
   animation: contactShineOnce 4s cubic-bezier(0.28, 0.04, 0.28, 0.96) forwards !important;
 }
 
@@ -2047,7 +2045,7 @@
   inset: 0;
   z-index: 1;
   overflow: hidden;
-  contain: layout style paint;
+  contain: layout style;
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;

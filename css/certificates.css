@@ -36,8 +36,8 @@
 }
 #about .certificate-dialog {
   position: fixed; inset: 0; margin: auto !important;
-  max-width: calc(100vw - 32px);
-  max-height: calc(100dvh - 32px);
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 28px);
   padding: 0;
 }
 #about .certificate-dialog:not([open]) {

@@ -10,11 +10,11 @@
   inset: 0 !important;
   z-index: 999999 !important;
   display: flex !important;
-  align-items: center !important;
+  align-items: stretch !important;
   justify-content: center !important;
-  width: 100vw !important;
-  height: 100dvh !important;
-  padding: 20px 24px !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
   margin: 0 !important;
   background: transparent !important;
   opacity: 0;
@@ -33,8 +33,8 @@
   position: fixed !important;
   inset: 0 !important;
   background: rgba(12, 30, 22, 0.68) !important;
-  backdrop-filter: blur(5px) !important;
-  -webkit-backdrop-filter: blur(5px) !important;
+  backdrop-filter: blur(2.5px) !important;
+  -webkit-backdrop-filter: blur(2.5px) !important;
 }
 
 /* Transparent stage for floating M08 Comments card only */
@@ -51,9 +51,9 @@
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  overflow: visible !important;
+  overflow: hidden !important;
   display: flex !important;
-  align-items: center !important;
+  align-items: stretch !important;
   justify-content: center !important;
   pointer-events: none !important;
 }
@@ -62,13 +62,15 @@
   width: 100% !important;
   height: 100% !important;
   margin: 0 !important;
-  padding: 0 !important;
+  padding: clamp(14px, 2.5dvh, 24px) clamp(12px, 2.5vw, 24px) !important;
   background: transparent !important;
-  overflow: visible !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
   display: flex !important;
-  align-items: center !important;
+  align-items: safe center !important;
   justify-content: center !important;
-  pointer-events: none !important;
+  pointer-events: auto !important;
 }
 
 /* Hide outer modal close button for M08 (uses integrated header X button) */
@@ -634,6 +636,8 @@
 .cs-lightbox.is-comments-only {
   gap: 0;
   padding-top: 0;
+  width: min(480px, 100%);
+  margin: auto 0;
 }
 
 .cs-lightbox.is-comments-only .cs-carousel-col {
@@ -641,14 +645,15 @@
 }
 
 .cs-lightbox.is-comments-only .cs-comments-wrap {
-  width: min(480px, calc(100vw - 32px));
+  width: 100%;
   height: auto;
-  max-height: min(620px, calc(100dvh - 48px));
+  max-height: none;
   overflow: visible;
   opacity: 1;
   pointer-events: auto;
   box-shadow: none;
-  transform: translate3d(0, 0, 0);
+  transform: none;
+  transition: none;
 }
 
 .cs-lightbox.is-comments-only .cs-m08-panel {
@@ -657,6 +662,18 @@
   max-height: min(620px, calc(100dvh - 48px));
   border-radius: 24px;
   box-shadow: 8px 8px 0 #003E25;
+}
+
+@media screen and (max-height: 540px) {
+  .cs-lightbox.is-comments-only .cs-m08-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .cs-lightbox.is-comments-only .cs-m08-well {
+    min-height: 104px;
+    max-height: 220px;
+  }
 }
 
 .cs-lightbox.is-comments-only .cs-m08-hide {
@@ -695,7 +712,6 @@
   gap: 14px;
   color: #003E25;
   outline: none !important;
-  isolation: isolate;
 }
 
 .cs-m08-head {
@@ -1614,12 +1630,19 @@
     transform: translate3d(0, 0, 0);
   }
 
+  .cs-lightbox.is-comments-only {
+    width: min(420px, 100%);
+    margin: auto 0;
+  }
+
   .cs-lightbox.is-comments-only .cs-comments-wrap {
-    width: min(420px, calc(100vw - 24px));
+    width: 100%;
     height: auto;
-    max-height: calc(100dvh - 44px);
+    max-height: none;
     overflow: visible;
     box-shadow: none;
+    transform: none;
+    transition: none;
   }
 
   .cs-lightbox.is-comments-only .cs-m08-panel {
