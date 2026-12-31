@@ -384,7 +384,7 @@
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
-    padding: calc(68 * var(--u)) 0 calc(28 * var(--u)) !important;
+    padding: calc(104 * var(--u)) 0 0 !important;
   }
 
   #faq.faq-slide .faq-wrap {
@@ -460,14 +460,14 @@
      navbar (zero FAQ leak), LET'S CONNECT flush top-aligned with right panel */
   #contact {
     --contact-unit: var(--u);
-    scroll-margin-top: 0 !important;
+    scroll-margin-top: calc(66 * var(--u)) !important;
   }
 
   #contact.slide {
     display: flex !important;
     flex-direction: column !important;
-    min-height: calc(100svh - calc(98 * var(--u))) !important;
-    padding: calc(var(--nav-h) + calc(6 * var(--u))) 0 0 !important;
+    min-height: calc(100svh - calc(147 * var(--u))) !important;
+    padding: 0 !important;
   }
 
   #contact .contact-end-marquee {
@@ -1116,7 +1116,7 @@
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
-    padding: 48px 0 26px !important;
+    padding: 72px 0 0 !important;
   }
 
   #faq.faq-slide .faq-wrap {
@@ -1186,14 +1186,14 @@
 
   /* CONTACT: U27 full-frame marquee-below-navbar + centered content on Tablet */
   #contact {
-    scroll-margin-top: 0 !important;
+    scroll-margin-top: 62px !important;
   }
 
   #contact.slide {
     display: flex !important;
     flex-direction: column !important;
-    min-height: calc(100svh - 174px) !important;
-    padding: calc(var(--nav-h) + 6px) 0 0 !important;
+    min-height: calc(100svh - 236px) !important;
+    padding: 0 !important;
   }
 
   #contact .contact-end-marquee {
