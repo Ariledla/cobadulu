@@ -235,10 +235,76 @@
   white-space: nowrap !important;
 }
 
-/* Clear floating Back Home button cleanly on narrower laptop widths (1000px-1380px) */
-@media screen and (min-width: 1000px) and (max-width: 1420px) {
+/* Continuous 2D auto-scale on Desktop/Laptop/Monitor (1000px+) with
+   automatic geometric right clearance for the floating Back Home pill */
+@media screen and (min-width: 1000px) {
   #footer-root .site-footer {
-    padding: 24px 104px 24px 32px !important;
+    padding-top: calc(24 * var(--u, 1px)) !important;
+    padding-bottom: calc(24 * var(--u, 1px)) !important;
+    padding-left: calc(38 * var(--u, 1px)) !important;
+    padding-right: max(
+      calc(38 * var(--u, 1px)),
+      calc(clamp(96px, calc(106 * var(--u, 1px)), 132px) + 36px - (100vw - var(--section-content-width)) / 2)
+    ) !important;
+    border-radius: calc(34 * var(--u, 1px)) calc(34 * var(--u, 1px)) 0 0 !important;
+  }
+
+  #footer-root .site-footer .footer-card {
+    gap: calc(28 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-name {
+    font-size: calc(24 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-rights {
+    font-size: calc(11 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-quote {
+    max-width: calc(580 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-quote p {
+    font-size: calc(13.8 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-quote cite {
+    margin-top: calc(7 * var(--u, 1px)) !important;
+    padding: calc(3 * var(--u, 1px)) calc(11 * var(--u, 1px)) !important;
+    font-size: calc(10 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-status {
+    gap: calc(10 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-stat {
+    min-height: calc(36 * var(--u, 1px)) !important;
+    padding: calc(8 * var(--u, 1px)) calc(15 * var(--u, 1px)) !important;
+    gap: calc(7 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-stat-icon,
+  #footer-root .site-footer .footer-eye svg {
+    width: calc(15 * var(--u, 1px)) !important;
+    height: calc(15 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer .footer-clock-icon {
+    flex: 0 0 calc(8 * var(--u, 1px)) !important;
+    width: calc(8 * var(--u, 1px)) !important;
+    min-width: calc(8 * var(--u, 1px)) !important;
+    max-width: calc(8 * var(--u, 1px)) !important;
+    height: calc(8 * var(--u, 1px)) !important;
+    min-height: calc(8 * var(--u, 1px)) !important;
+    max-height: calc(8 * var(--u, 1px)) !important;
+  }
+
+  #footer-root .site-footer #visitorCount,
+  #footer-root .site-footer #visitorLabel,
+  #footer-root .site-footer #footerTime {
+    font-size: calc(12 * var(--u, 1px)) !important;
   }
 }
 

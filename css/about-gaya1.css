@@ -1173,79 +1173,182 @@
 }
 
 /* ============================================================================
-   RESPONSIVE: DESKTOP & LAPTOP (1000px+)
-   Keep Row 2 (Google Colab | Tableau | VS Code | Excel) cleanly on 2 rows
-   inside the locked 1320px container so 90%/75% zoom never shifts layout.
+   RESPONSIVE: DESKTOP / LAPTOP / MONITOR (1000px+)
+   Continuous 2D proportional scaling via --u = min(vw, svh) so small laptops,
+   3:2 Surface, 16:9 gaming laptops, 1080p/2K/4K monitors, & ultrawides all
+   keep identical 1:1 proportions and exact 2-row toolkit with zero overflow.
    ============================================================================ */
 @media screen and (min-width: 1000px) {
-  #about .about-sticker-list {
-    --tk-gap-x: clamp(6px, 0.62vw, 10px);
-    --tk-gap-y: 12px;
-  }
-
-  #about .about-sticker {
-    padding: 8px clamp(8px, 0.78vw, 12px);
-    gap: 5.5px;
-    border-radius: 12px;
-  }
-
-  #about .about-sticker img {
-    width: 18px;
-    height: 18px;
-  }
-
-  #about .about-sticker span {
-    font-size: clamp(11px, 0.9vw, 12.5px);
-  }
-}
-
-/* ============================================================================
-   RESPONSIVE: SMALL LAPTOP (1000px - 1180px)
-   Keep Tight C merged card crisp with zero overflow.
-   ============================================================================ */
-@media screen and (max-width: 1180px) and (min-width: 1000px) {
-  #about .about-merged-group {
-    --m-photo-w: 170px;
-    --m-journey-w: 468px;
+  #about.about-section {
+    padding: calc(96 * var(--u, 1px)) 0 calc(56 * var(--u, 1px)) !important;
   }
 
   #about .about-g1-layout {
-    gap: 22px !important;
+    gap: calc(34 * var(--u, 1px)) !important;
   }
 
-  #about .about-journey-card {
-    padding: 10px 12px;
-    gap: 10px;
+  #about .about-merged-group {
+    --m-photo-w: calc(202 * var(--u, 1px));
+    --m-journey-w: calc(514 * var(--u, 1px));
   }
 
-  #about .about-journey-text h3 {
-    font-size: 14px;
+  #about .about-polaroid {
+    padding: calc(22 * var(--u, 1px)) calc(20 * var(--u, 1px)) calc(18 * var(--u, 1px)) calc(20 * var(--u, 1px));
+  }
+
+  #about .about-polaroid-caption {
+    margin-top: calc(12 * var(--u, 1px));
+    font-size: calc(12 * var(--u, 1px));
+  }
+
+  #about .about-g1-side {
+    gap: calc(26 * var(--u, 1px));
+  }
+
+  #about .about-profile-open {
+    gap: calc(12 * var(--u, 1px));
+  }
+
+  #about .about-role-pill {
+    font-size: calc(12.5 * var(--u, 1px));
+    padding: calc(7 * var(--u, 1px)) calc(14 * var(--u, 1px));
+  }
+
+  #about .about-profile-open .about-name {
+    font-size: calc(48 * var(--u, 1px)) !important;
+  }
+
+  #about .about-bio {
+    font-size: max(12.5px, calc(15 * var(--u, 1px)));
+  }
+
+  #about .about-display-heading {
+    font-size: calc(26 * var(--u, 1px)) !important;
+    margin: 0 0 calc(15 * var(--u, 1px));
   }
 
   #about .about-sticker-list {
-    --tk-gap-x: 6px;
-    --tk-gap-y: 11px;
+    --tk-gap-x: calc(9 * var(--u, 1px));
+    --tk-gap-y: calc(12 * var(--u, 1px));
   }
 
   #about .about-sticker {
-    padding: 7px 7.5px;
-    gap: 4px;
-    border-radius: 11px;
+    padding: calc(8.5 * var(--u, 1px)) calc(11 * var(--u, 1px));
+    gap: calc(6 * var(--u, 1px));
+    border-radius: calc(12.5 * var(--u, 1px));
   }
 
   #about .about-sticker img {
-    width: 15px;
-    height: 15px;
+    width: calc(19 * var(--u, 1px));
+    height: calc(19 * var(--u, 1px));
   }
 
   #about .about-sticker span {
-    font-size: 10.5px;
+    font-size: calc(12.5 * var(--u, 1px));
+  }
+
+  #about .about-folder-tabs {
+    gap: calc(6 * var(--u, 1px));
+    padding-left: calc(22 * var(--u, 1px));
+  }
+
+  #about .about-folder-tab {
+    font-size: calc(13.8 * var(--u, 1px));
+    padding: calc(10 * var(--u, 1px)) calc(20 * var(--u, 1px));
+  }
+
+  #about .about-folder-body {
+    --folder-pad: calc(22 * var(--u, 1px));
+    --rail-pad: calc(22 * var(--u, 1px));
+    padding: calc(22 * var(--u, 1px));
+  }
+
+  #about .about-journey-list,
+  #about .about-cert-list {
+    gap: calc(15 * var(--u, 1px));
+  }
+
+  #about .about-journey-row:not(:first-child)::before {
+    top: calc(-15 * var(--u, 1px));
+  }
+
+  #about .about-journey-row:not(:last-child)::after {
+    bottom: calc(-15 * var(--u, 1px));
+  }
+
+  #about .about-timeline-dot,
+  #about .about-timeline-dot.is-orange {
+    width: calc(14 * var(--u, 1px));
+    height: calc(14 * var(--u, 1px));
+  }
+
+  #about .about-journey-card,
+  #about .about-cert-row {
+    gap: calc(12 * var(--u, 1px));
+    padding: calc(12 * var(--u, 1px)) calc(14 * var(--u, 1px));
+  }
+
+  #about .about-journey-main {
+    gap: calc(13 * var(--u, 1px));
+  }
+
+  #about .about-journey-logo {
+    width: calc(44 * var(--u, 1px));
+    height: calc(44 * var(--u, 1px));
+    padding: calc(5 * var(--u, 1px));
+    border-radius: calc(11 * var(--u, 1px));
+  }
+
+  #about .about-journey-head {
+    gap: calc(7 * var(--u, 1px));
+  }
+
+  #about .about-journey-text h3,
+  #about .about-cert-text h3 {
+    font-size: calc(15.2 * var(--u, 1px));
+  }
+
+  #about .about-journey-text p,
+  #about .about-cert-text p {
+    margin-top: calc(3 * var(--u, 1px));
+    font-size: calc(12.6 * var(--u, 1px));
+  }
+
+  #about .about-stamp {
+    font-size: calc(9.5 * var(--u, 1px));
+    padding: calc(2 * var(--u, 1px)) calc(6 * var(--u, 1px));
+  }
+
+  #about .about-journey-actions,
+  #about .about-cert-actions {
+    gap: calc(7 * var(--u, 1px));
+  }
+
+  #about .about-journey-period,
+  #about .about-cert-meta {
+    font-size: calc(11.4 * var(--u, 1px));
+  }
+
+  #about .about-action-btn,
+  #about .about-detail-btn,
+  #about .about-cert-btn {
+    font-size: calc(12 * var(--u, 1px));
+    padding: calc(7 * var(--u, 1px)) calc(12 * var(--u, 1px));
+    gap: calc(5 * var(--u, 1px));
+  }
+
+  #about .about-action-btn svg,
+  #about .about-detail-btn svg,
+  #about .about-cert-btn svg {
+    width: calc(13 * var(--u, 1px));
+    height: calc(13 * var(--u, 1px));
+    flex: 0 0 calc(13 * var(--u, 1px));
   }
 }
 
 /* ============================================================================
    RESPONSIVE: TABLET PORTRAIT / SQUARE (768px - 999px)
-   Clean stacked Tight C: Merged Card snug on top, Bio + MY TOOLKIT below.
+   Clean stacked Tight C scaled continuously by Tablet --u.
    ============================================================================ */
 @media screen and (max-width: 999px) and (min-width: 768px) {
   /* Tablet (768px - 999px): EXACTLY 2 ROWS (Google Colab moved to Row 2)
@@ -1262,34 +1365,55 @@
   #about .about-sticker-list .tk-break-2 { display: none; }
 
   #about .about-sticker {
-    padding: 10px 15px;
-    gap: 8px;
+    padding: calc(10 * var(--u, 1px)) calc(15 * var(--u, 1px));
+    gap: calc(8 * var(--u, 1px));
   }
 
   #about .about-sticker img {
-    width: 24px;
-    height: 24px;
+    width: calc(24 * var(--u, 1px));
+    height: calc(24 * var(--u, 1px));
   }
 
   #about .about-sticker span {
-    font-size: 14px;
+    font-size: calc(14 * var(--u, 1px));
   }
 
   #about .about-g1-layout {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 30px !important;
+    gap: calc(30 * var(--u, 1px)) !important;
     justify-items: center;
   }
 
   #about .about-merged-group {
-    --m-photo-w: 196px;
-    --m-journey-w: minmax(0, 480px);
-    width: min(100%, 676px);
+    --m-photo-w: calc(184 * var(--u, 1px));
+    --m-journey-w: minmax(0, calc(534 * var(--u, 1px)));
+    width: min(100%, calc(718 * var(--u, 1px)));
+  }
+
+  #about .about-journey-card,
+  #about .about-cert-row {
+    padding: calc(11 * var(--u, 1px)) calc(12 * var(--u, 1px));
+    gap: calc(10 * var(--u, 1px));
+  }
+
+  #about .about-journey-text h3,
+  #about .about-cert-text h3 {
+    font-size: calc(14 * var(--u, 1px));
+  }
+
+  #about .about-journey-period,
+  #about .about-cert-meta {
+    font-size: calc(10.5 * var(--u, 1px));
+  }
+
+  #about .about-stamp {
+    font-size: calc(8.8 * var(--u, 1px));
+    padding: 2px 5px;
   }
 
   #about .about-g1-side {
     width: 100%;
-    gap: 24px;
+    gap: calc(24 * var(--u, 1px));
   }
 }
 

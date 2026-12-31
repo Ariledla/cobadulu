@@ -449,6 +449,74 @@
   box-shadow: inset 0 0 0 2.2px #003E25, inset 0 0 0 4.4px #FBF5E8 !important;
 }
 
+@media screen and (min-width: 1000px) {
+  #contact .profile-builder {
+    gap: calc(10 * var(--u, 1px)) !important;
+    padding: calc(11 * var(--u, 1px)) calc(13 * var(--u, 1px)) !important;
+    border-radius: calc(8 * var(--u, 1px)) !important;
+  }
+
+  #contact .profile-builder-head {
+    gap: calc(11 * var(--u, 1px)) !important;
+  }
+
+  #contact .avatar-circle-editor {
+    flex: 0 0 calc(42 * var(--u, 1px)) !important;
+    width: calc(42 * var(--u, 1px)) !important;
+    height: calc(42 * var(--u, 1px)) !important;
+  }
+
+  #contact .avatar-circle-editor .avatar-circle-input {
+    font-size: calc(14 * var(--u, 1px)) !important;
+  }
+
+  #contact .avatar-edit-badge {
+    width: calc(18 * var(--u, 1px)) !important;
+    height: calc(18 * var(--u, 1px)) !important;
+  }
+
+  #contact .avatar-edit-badge svg {
+    width: calc(10 * var(--u, 1px)) !important;
+    height: calc(10 * var(--u, 1px)) !important;
+  }
+
+  #contact .profile-builder-copy strong {
+    font-size: calc(13.5 * var(--u, 1px)) !important;
+  }
+
+  #contact .profile-builder-copy p {
+    font-size: calc(11.5 * var(--u, 1px)) !important;
+  }
+
+  #contact .profile-builder-copy p.profile-lock-note {
+    font-size: calc(10.5 * var(--u, 1px)) !important;
+  }
+
+  #contact .field-lock-badge,
+  #contact .profile-lock-badge {
+    font-size: calc(9.5 * var(--u, 1px)) !important;
+    padding: calc(2 * var(--u, 1px)) calc(7 * var(--u, 1px)) !important;
+  }
+
+  #contact .avatar-colors {
+    grid-template-columns: repeat(7, calc(28 * var(--u, 1px))) !important;
+  }
+
+  #contact .avatar-color,
+  #contact .custom-color-wrap,
+  #contact .custom-color-button {
+    width: calc(28 * var(--u, 1px)) !important;
+    height: calc(28 * var(--u, 1px)) !important;
+    min-width: calc(28 * var(--u, 1px)) !important;
+    min-height: calc(28 * var(--u, 1px)) !important;
+  }
+
+  #contact .custom-color-plus svg {
+    width: calc(12 * var(--u, 1px)) !important;
+    height: calc(12 * var(--u, 1px)) !important;
+  }
+}
+
 @media screen and (max-width: 370px) {
   #contact .avatar-colors {
     grid-template-columns: repeat(7, 25px) !important;

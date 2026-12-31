@@ -26,12 +26,14 @@
    ============================================================================ */
 @media screen and (min-width: 1000px) and (height > 500px), screen and (min-width: 1000px) {
   :root {
-    --nav-h: clamp(74px, 5.6vw, 84px);
-    --section-content-width: min(1320px, calc(100% - clamp(48px, 8vw, 128px)));
+    --u: clamp(0.72px, min(0.0725vw, 0.142vh), 1.45px);
+    --u: clamp(0.72px, min(0.0725vw, 0.142svh), 1.45px);
+    --nav-h: calc(78 * var(--u));
+    --section-content-width: min(calc(1320 * var(--u)), calc(100% - clamp(36px, 5.2vw, 128px)));
   }
 
   section[id] {
-    scroll-margin-top: calc(var(--nav-h) + 12px);
+    scroll-margin-top: calc(var(--nav-h) + calc(12 * var(--u)));
   }
 
   /* Consistent outer left/right edge for every section + footer */
@@ -48,7 +50,7 @@
 
   /* HERO: full viewport height with top clearance under floating transparent nav */
   .hero {
-    min-height: clamp(540px, 100svh, 1080px) !important;
+    min-height: max(540px, 100svh) !important;
     padding-top: var(--nav-h) !important;
   }
 
@@ -56,7 +58,7 @@
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: 0 24px !important;
+    padding: 0 calc(24 * var(--u)) !important;
   }
 
   #home .hero-main::before,
@@ -66,8 +68,8 @@
   }
 
   .portfolio-title {
-    font-size: clamp(140px, min(25.5vw, 46svh), 360px) !important;
-    top: clamp(-24px, -2svh, -10px) !important;
+    font-size: clamp(140px, min(25.5vw, 46svh), calc(355 * var(--u))) !important;
+    top: clamp(-26px, -2svh, -10px) !important;
   }
 
   #home .hero-mobile-lead,
@@ -78,12 +80,12 @@
   #home .hero-scroll-cue {
     position: absolute !important;
     left: 50% !important;
-    bottom: clamp(18px, 2.6vh, 30px) !important;
+    bottom: clamp(18px, 2.6vh, 34px) !important;
     z-index: 5 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    gap: 5px !important;
+    gap: calc(5 * var(--u)) !important;
     margin: 0 !important;
     --cue-x: -50%;
     color: #FD6325 !important;
@@ -95,17 +97,42 @@
 
   #home .hero-scroll-label {
     font-family: "Manrope", Arial, sans-serif !important;
-    font-size: 10px !important;
+    font-size: calc(10.5 * var(--u)) !important;
     font-weight: 800 !important;
     line-height: 1 !important;
-    letter-spacing: 2.8px !important;
+    letter-spacing: calc(2.8 * var(--u)) !important;
     text-transform: uppercase !important;
   }
 
   #home .hero-scroll-chevron {
-    width: 22px !important;
-    height: 22px !important;
+    width: calc(22 * var(--u)) !important;
+    height: calc(22 * var(--u)) !important;
     display: block !important;
+  }
+
+  /* MARQUEE RIBBONS (Home ticker & Contact end marquee scale proportionally together) */
+  #home .ticker-track,
+  #contact .contact-end-track {
+    padding: calc(20 * var(--u)) 0 !important;
+  }
+
+  #home .ticker-track > .ticker-group,
+  #home .ticker-item,
+  #contact .contact-end-sequence {
+    gap: calc(32 * var(--u)) !important;
+  }
+
+  #home .ticker-track > .ticker-group,
+  #contact .contact-end-sequence {
+    padding-right: calc(32 * var(--u)) !important;
+    font-size: calc(17 * var(--u)) !important;
+    letter-spacing: calc(2 * var(--u)) !important;
+  }
+
+  #home .ticker-track .accent,
+  #contact .contact-end-sequence b {
+    width: calc(14 * var(--u)) !important;
+    height: calc(14 * var(--u)) !important;
   }
 
   /* ABOUT: clear top breathing room below floating transparent navbar */
@@ -217,26 +244,23 @@
     padding: 6px 10px !important;
   }
 
-  /* PROJECTS: zero negative margin overlap, proportional ~60% card + 40% peek locked to 1320px grid */
+  /* PROJECTS: zero negative margin overlap, proportional ~60% card + 40% peek driven by --u */
   #projects {
     margin-top: 0 !important;
-    padding: clamp(48px, 5.5vh, 72px) 0 clamp(48px, 5.5vh, 72px) !important;
-    --slide-w: min(790px, 57vw);
-    --slide-gap: clamp(20px, 2vw, 30px);
-  }
-  @media (width < 1200px) {
-    #projects { --slide-w: 66vw; }
+    padding: calc(56 * var(--u)) 0 calc(56 * var(--u)) !important;
+    --slide-w: min(calc(790 * var(--u)), 64vw);
+    --slide-gap: calc(26 * var(--u));
   }
 
   #projects .section-title-row {
     width: 100% !important;
     max-width: none !important;
-    margin: 0 0 clamp(20px, 2.4vh, 28px) !important;
+    margin: 0 0 calc(24 * var(--u)) !important;
     padding: 0 !important;
   }
 
   #projects .section-title {
-    font-size: clamp(46px, 4.1vw, 62px) !important;
+    font-size: calc(58 * var(--u)) !important;
   }
 
   #projects .projects-static {
@@ -250,12 +274,37 @@
     flex: 0 0 var(--slide-w) !important;
     width: var(--slide-w) !important;
     max-width: var(--slide-w) !important;
-    padding: clamp(24px, 2.2vw, 38px) clamp(26px, 2.5vw, 42px) !important;
+    padding: calc(28 * var(--u)) calc(32 * var(--u)) !important;
     scroll-snap-align: center;
   }
 
   #projects .projects-static > .project-tile:first-child {
     scroll-snap-align: start;
+  }
+
+  #projects .pc-navigation {
+    margin-top: calc(14 * var(--u)) !important;
+  }
+
+  #projects .pc-tabs {
+    gap: calc(10 * var(--u)) !important;
+  }
+
+  #projects .pc-tab {
+    min-height: calc(38 * var(--u)) !important;
+    padding: 0 calc(15 * var(--u)) !important;
+    gap: calc(7 * var(--u)) !important;
+    border-radius: calc(10 * var(--u)) !important;
+  }
+
+  #projects .pc-tab-number,
+  #projects .pc-tab-label {
+    font-size: calc(11.5 * var(--u)) !important;
+  }
+
+  #projects .pc-hint {
+    margin-top: calc(7 * var(--u)) !important;
+    font-size: calc(11.5 * var(--u)) !important;
   }
 
   #projects .pc-slide-title {
@@ -330,24 +379,24 @@
     padding-top: 20px !important;
   }
 
-  /* FAQ: Opsi 1 Split 2-Col (Heading Left + 5 Accordion Cards Right, no CTA button) */
+  /* FAQ: Opsi 1 Split 2-Col (Heading Left + 5 Accordion Cards Right, scaled 2D by --u) */
   #faq,
   #faq.slide,
   #faq.faq-slide {
     min-height: 0 !important;
-    padding: clamp(56px, 6.2vh, 88px) 0 clamp(24px, 2.8vh, 32px) !important;
+    padding: calc(68 * var(--u)) 0 calc(28 * var(--u)) !important;
   }
 
   #faq.faq-slide .faq-wrap {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    gap: clamp(32px, 3.6vw, 56px) !important;
+    gap: calc(44 * var(--u)) !important;
     align-items: start !important;
   }
 
   #faq.faq-slide .faq-heading {
     margin: 0 !important;
-    padding-top: 6px !important;
+    padding-top: calc(6 * var(--u)) !important;
     text-align: left !important;
     min-width: 0 !important;
   }
@@ -356,7 +405,7 @@
     margin: 0 !important;
     max-width: none !important;
     text-align: left !important;
-    font-size: clamp(48px, 4.4vw, 66px) !important;
+    font-size: calc(60 * var(--u)) !important;
     line-height: 0.94 !important;
     letter-spacing: -0.03em !important;
   }
@@ -368,10 +417,10 @@
 
   #faq.faq-slide .faq-subtitle {
     display: block !important;
-    margin: clamp(14px, 1.6vh, 20px) 0 0 !important;
-    max-width: 420px !important;
+    margin: calc(18 * var(--u)) 0 0 !important;
+    max-width: calc(430 * var(--u)) !important;
     font-family: "Manrope", Arial, sans-serif !important;
-    font-size: clamp(14px, 1.02vw, 15.5px) !important;
+    font-size: calc(15 * var(--u)) !important;
     font-weight: 600 !important;
     line-height: 1.62 !important;
     color: #35594B !important;
@@ -380,74 +429,75 @@
 
   #faq.faq-slide .faq-list {
     width: 100% !important;
-    max-width: min(560px, 42vw) !important;
+    max-width: min(calc(580 * var(--u)), 100%) !important;
     justify-self: end !important;
     min-width: 0 !important;
-    gap: clamp(9px, 1vh, 12px) !important;
+    gap: calc(11 * var(--u)) !important;
   }
 
   #faq.faq-slide .faq-item {
-    --faq-outer-radius: 20px !important;
-    --faq-text-inset: clamp(18px, 1.4vw, 20px) !important;
+    --faq-outer-radius: calc(20 * var(--u)) !important;
+    --faq-text-inset: calc(20 * var(--u)) !important;
   }
 
   #faq.faq-slide .faq-item > summary {
-    min-height: clamp(52px, 4vw, 58px) !important;
-    padding-block: 12px !important;
+    min-height: calc(56 * var(--u)) !important;
+    padding-block: calc(12 * var(--u)) !important;
   }
 
   #faq.faq-slide .faq-question {
-    font-size: clamp(15px, 1.1vw, 16.5px) !important;
+    font-size: calc(16 * var(--u)) !important;
     line-height: 1.35 !important;
   }
 
   #faq.faq-slide .faq-answer p {
-    font-size: clamp(14px, 1vw, 15.5px) !important;
+    font-size: calc(14.8 * var(--u)) !important;
     line-height: 1.6 !important;
   }
 
   /* CONTACT: normal document flow (zero translateY(-60px) overlap!),
-     identical 2-column laptop composition locked proportionally to 1320px grid */
+     proportional 2D scaling across every laptop, monitor, & ultrawide */
   #contact {
-    --contact-unit: clamp(0.96px, 0.068vw, 1.02px);
+    --contact-unit: var(--u);
   }
 
   #contact .contact-end-marquee {
     transform: none !important;
-    margin: 0 0 clamp(24px, 2.8vh, 32px) 0 !important;
+    margin: 0 0 calc(28 * var(--u)) 0 !important;
   }
 
   #contact .contact-shell {
     transform: none !important;
-    padding: 0 0 clamp(44px, 5vh, 64px) !important;
+    padding: 0 0 calc(54 * var(--u)) !important;
   }
 
   #contact .contact-layout {
     display: grid !important;
     grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr) !important;
-    gap: clamp(24px, 2.6vw, 42px) !important;
+    gap: calc(36 * var(--u)) !important;
     align-items: center !important;
   }
 
   #contact .contact-title {
-    font-size: clamp(46px, 4.4vw, 66px) !important;
-    line-height: 0.96 !important;
+    font-size: calc(62 * var(--u)) !important;
+    line-height: 0.95 !important;
   }
 
   #contact .contact-intro {
-    font-size: clamp(13.5px, 0.98vw, 15px) !important;
-    max-width: 420px !important;
+    font-size: calc(14.5 * var(--u)) !important;
+    max-width: calc(430 * var(--u)) !important;
+    margin: calc(18 * var(--u)) 0 !important;
   }
 
-  /* OPSI 5: Fit-Content Retro Stickers (0px dead space, bold desktop scale) */
+  /* OPSI 5: Fit-Content Retro Stickers (0px dead space, bold 2D desktop scale) */
   #contact .contact-list {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: clamp(14px, 1.25vw, 18px) !important;
+    gap: calc(16 * var(--u)) !important;
     width: 100% !important;
-    margin: clamp(22px, 2.6vh, 30px) 0 0 !important;
+    margin: calc(24 * var(--u)) 0 0 !important;
     padding: 4px 6px 6px 0 !important;
     background: transparent !important;
     border: 0 !important;
@@ -476,12 +526,12 @@
     min-height: 0 !important;
     height: auto !important;
     gap: 0 !important;
-    padding: clamp(14px, 1.15vw, 17px) clamp(20px, 1.65vw, 25px) !important;
+    padding: calc(15.5 * var(--u)) calc(22 * var(--u)) !important;
     background: transparent !important;
     border: 0 !important;
-    border-radius: 16px !important;
+    border-radius: calc(16 * var(--u)) !important;
     --sh-size: 5px;
-    --sh-r: 16px;
+    --sh-r: calc(16 * var(--u));
     box-shadow: none !important;
     animation: contactStickerFloat 4.2s ease-in-out infinite;
     animation-delay: var(--anim-delay, 0s);
@@ -553,15 +603,15 @@
     flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: clamp(10px, 0.9vw, 13px) !important;
+    gap: calc(11 * var(--u)) !important;
     width: auto !important;
     padding-right: 0 !important;
   }
 
   #contact .contact-list .contact-item-logo {
-    flex: 0 0 clamp(26px, 2vw, 31px) !important;
-    width: clamp(26px, 2vw, 31px) !important;
-    height: clamp(26px, 2vw, 31px) !important;
+    flex: 0 0 calc(28 * var(--u)) !important;
+    width: calc(28 * var(--u)) !important;
+    height: calc(28 * var(--u)) !important;
     min-width: 0 !important;
     padding: 0 !important;
     background: transparent !important;
@@ -584,7 +634,7 @@
 
   #contact .contact-list .contact-item-text h3 {
     font-family: "Manrope", Arial, sans-serif !important;
-    font-size: clamp(17.5px, 1.38vw, 21px) !important;
+    font-size: calc(19.5 * var(--u)) !important;
     font-weight: 800 !important;
     line-height: 1 !important;
     letter-spacing: -0.02em !important;
@@ -601,9 +651,9 @@
   #contact .contact-list .contact-item-main::after {
     content: "" !important;
     display: inline-block !important;
-    flex: 0 0 clamp(16.5px, 1.28vw, 19.5px) !important;
-    width: clamp(16.5px, 1.28vw, 19.5px) !important;
-    height: clamp(16.5px, 1.28vw, 19.5px) !important;
+    flex: 0 0 calc(18 * var(--u)) !important;
+    width: calc(18 * var(--u)) !important;
+    height: calc(18 * var(--u)) !important;
     margin: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
@@ -623,6 +673,7 @@
 
   #contact .contact-panel {
     width: 100% !important;
+    padding: calc(16 * var(--u)) !important;
     border: 2.4px solid #003E25 !important;
     border-radius: 18px !important;
     box-shadow: 7px 7px 0 #003E25 !important;
@@ -630,46 +681,252 @@
     overflow: visible !important;
   }
 
+  #contact .contact-panel-head {
+    gap: calc(12 * var(--u)) !important;
+    min-height: calc(50 * var(--u)) !important;
+    padding: 0 0 calc(8 * var(--u)) !important;
+    margin-bottom: calc(10 * var(--u)) !important;
+  }
+
+  #contact .contact-avatar {
+    flex: 0 0 calc(42 * var(--u)) !important;
+    width: calc(42 * var(--u)) !important;
+    height: calc(42 * var(--u)) !important;
+    font-size: calc(12 * var(--u)) !important;
+  }
+
+  #contact .contact-panel-head-text h3,
+  #contact .comments-head h3 {
+    font-size: calc(20 * var(--u)) !important;
+  }
+
+  #contact .contact-panel-head-text h3 {
+    margin-bottom: calc(3 * var(--u)) !important;
+  }
+
+  #contact .contact-panel-head-text p {
+    font-size: calc(10.5 * var(--u)) !important;
+  }
+
   #contact .message-layout {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: clamp(12px, 1.2vw, 18px) !important;
+    gap: calc(14 * var(--u)) !important;
+    min-height: calc(420 * var(--u)) !important;
   }
 
   #contact .message-compose,
   #contact .message-comments {
     min-width: 0 !important;
+    min-height: calc(420 * var(--u)) !important;
     height: auto !important;
+    padding: calc(13 * var(--u)) !important;
+    border-radius: calc(9 * var(--u)) !important;
   }
 
-  #contact .contact-panel-head-text h3,
-  #contact .comments-head h3 {
-    font-size: clamp(17px, 1.35vw, 23px) !important;
+  #contact .message-comments {
+    gap: calc(10 * var(--u)) !important;
+  }
+
+  #contact .contact-form {
+    gap: calc(10.5 * var(--u)) !important;
+    min-height: calc(394 * var(--u)) !important;
+  }
+
+  #contact .form-group {
+    gap: calc(6 * var(--u)) !important;
+  }
+
+  #contact .form-group label {
+    font-size: calc(11.5 * var(--u)) !important;
+  }
+
+  #contact .form-group input,
+  #contact .form-group textarea {
+    padding: calc(9 * var(--u)) calc(12 * var(--u)) !important;
+    font-size: calc(11.8 * var(--u)) !important;
+    border-radius: calc(6 * var(--u)) !important;
+  }
+
+  #contact .form-group input {
+    height: calc(38 * var(--u)) !important;
+  }
+
+  #contact .form-group textarea {
+    height: calc(70 * var(--u)) !important;
+    min-height: calc(70 * var(--u)) !important;
+    max-height: calc(70 * var(--u)) !important;
+  }
+
+  #contact .contact-submit {
+    flex: 0 0 calc(38 * var(--u)) !important;
+    height: calc(38 * var(--u)) !important;
+    font-size: calc(11.5 * var(--u)) !important;
+    border-radius: calc(6 * var(--u)) !important;
+  }
+
+  #contact .contact-ghost {
+    min-height: calc(50 * var(--u)) !important;
+    margin-top: calc(4 * var(--u)) !important;
+  }
+
+  #contact .contact-ghost img {
+    width: calc(62 * var(--u)) !important;
+  }
+
+  #contact .comments-eyebrow {
+    font-size: calc(10 * var(--u)) !important;
+  }
+
+  #contact .comment-count {
+    min-width: calc(54 * var(--u)) !important;
+    height: calc(30 * var(--u)) !important;
+    min-height: calc(30 * var(--u)) !important;
+    padding: 0 calc(14 * var(--u)) !important;
+    gap: calc(6 * var(--u)) !important;
+    font-size: calc(12.5 * var(--u)) !important;
+  }
+
+  #contact .comment-count-border rect {
+    rx: calc(11.5 * var(--u));
+    ry: calc(11.5 * var(--u));
+  }
+
+  #contact .comment-count-dot {
+    flex: 0 0 calc(6.5 * var(--u)) !important;
+    width: calc(6.5 * var(--u)) !important;
+    height: calc(6.5 * var(--u)) !important;
+  }
+
+  #contact .comments-empty {
+    min-height: calc(320 * var(--u)) !important;
+    padding: calc(14 * var(--u)) !important;
+  }
+
+  #contact .comments-empty-icon {
+    font-size: calc(24 * var(--u)) !important;
+    margin-bottom: calc(10 * var(--u)) !important;
+  }
+
+  #contact .comments-empty strong {
+    font-size: calc(12 * var(--u)) !important;
+  }
+
+  #contact .comments-empty p {
+    font-size: calc(10.5 * var(--u)) !important;
+  }
+
+  #contact .comments-list {
+    max-height: calc(340 * var(--u)) !important;
+    gap: calc(10 * var(--u)) !important;
+  }
+
+  #contact .comment-card {
+    grid-template-columns: calc(40 * var(--u)) minmax(0, 1fr) !important;
+    gap: calc(11 * var(--u)) !important;
+    padding: calc(12 * var(--u)) calc(13 * var(--u)) !important;
+    border-radius: calc(13 * var(--u)) !important;
+  }
+
+  #contact .comment-avatar {
+    width: calc(40 * var(--u)) !important;
+    height: calc(40 * var(--u)) !important;
+    font-size: calc(13 * var(--u)) !important;
+  }
+
+  #contact .comment-owner-check {
+    width: calc(15 * var(--u)) !important;
+    height: calc(15 * var(--u)) !important;
+  }
+
+  #contact .comment-owner-check svg {
+    width: calc(8.5 * var(--u)) !important;
+    height: calc(8.5 * var(--u)) !important;
+  }
+
+  #contact .comment-header {
+    gap: calc(3 * var(--u)) calc(10 * var(--u)) !important;
+    margin-bottom: calc(5 * var(--u)) !important;
+  }
+
+  #contact .comment-name {
+    font-size: calc(14 * var(--u)) !important;
+  }
+
+  #contact .comment-owner-badge {
+    font-size: calc(9.5 * var(--u)) !important;
+    padding: calc(3 * var(--u)) calc(8 * var(--u)) !important;
+    gap: calc(3.5 * var(--u)) !important;
+  }
+
+  #contact .comment-owner-badge svg {
+    width: calc(9.5 * var(--u)) !important;
+    height: calc(9.5 * var(--u)) !important;
+    flex-basis: calc(9.5 * var(--u)) !important;
+  }
+
+  #contact .comment-pin-tag {
+    font-size: calc(10.5 * var(--u)) !important;
+  }
+
+  #contact .comment-pin-tag svg {
+    width: calc(10 * var(--u)) !important;
+    height: calc(10 * var(--u)) !important;
+  }
+
+  #contact .comment-date {
+    font-size: calc(11 * var(--u)) !important;
+  }
+
+  #contact .comment-message {
+    font-size: calc(12.5 * var(--u)) !important;
+  }
+
+  #contact .contact-form-notice {
+    font-size: calc(11.5 * var(--u)) !important;
+    padding: calc(7 * var(--u)) calc(10 * var(--u)) !important;
+  }
+
+  /* BACK HOME PILL: gentle proportional scaling on monitors */
+  .back-home {
+    width: clamp(96px, calc(106 * var(--u)), 132px) !important;
+    height: clamp(38px, calc(43 * var(--u)), 52px) !important;
+    padding: 0 clamp(9px, calc(10 * var(--u)), 13px) !important;
+    gap: clamp(6px, calc(8 * var(--u)), 10px) !important;
+    font-size: clamp(9.5px, calc(10.5 * var(--u)), 12.5px) !important;
+  }
+
+  .back-home .home-icon {
+    width: clamp(24px, calc(27 * var(--u)), 33px) !important;
+    height: clamp(24px, calc(27 * var(--u)), 33px) !important;
+    flex: 0 0 clamp(24px, calc(27 * var(--u)), 33px) !important;
   }
 
   /* FOOTER: single clean row matching laptop & aligned with content edges */
   .site-footer {
-    padding: clamp(20px, 2.4vh, 30px) 0 !important;
+    padding: calc(24 * var(--u)) 0 !important;
   }
 
   .site-footer .footer-card {
     display: grid !important;
     grid-template-columns: minmax(200px, 0.9fr) minmax(300px, 1.4fr) auto !important;
     align-items: center !important;
-    gap: clamp(18px, 2.2vw, 36px) !important;
+    gap: calc(28 * var(--u)) !important;
   }
 }
 
 /* ============================================================================
    2. TABLET PORTRAIT / SQUARE (768px <= width < 1000px)
       Covers: iPad portrait (768x1024, 820x1180, 834x1194) & square windows.
-      Preserves exact laptop colors, typography & hierarchy with balanced
-      columns and ZERO tiny left-stuck cards or spillover.
+      Preserves exact laptop colors, typography & hierarchy with smooth 2D --u
+      scaling across every tablet size and ZERO spillover.
    ============================================================================ */
 @media screen and (768px <= width < 1000px) and (height > 500px), screen and (932px < width < 1000px), screen and (768px <= width < 1000px) and (pointer: fine) {
   :root {
-    --nav-h: 74px;
-    --section-content-width: calc(100% - 48px);
+    --u: clamp(0.88px, min(0.114vw, 0.135vh), 1.08px);
+    --u: clamp(0.88px, min(0.114vw, 0.135svh), 1.08px);
+    --nav-h: calc(74 * var(--u));
+    --section-content-width: calc(100% - clamp(36px, 5.5vw, 56px));
   }
 
   #main-root > #about > .about-layout,
@@ -1134,10 +1391,10 @@
   .site-nav .brand {
     display: inline-flex !important;
     align-items: center !important;
-    gap: clamp(10px, 0.85vw, 12px) !important;
+    gap: calc(11 * var(--u, 1px)) !important;
     margin-right: auto !important;
-    margin-left: -5.5px !important;
-    padding: 3px 14px 3px 4px !important;
+    margin-left: calc(-5.5 * var(--u, 1px)) !important;
+    padding: calc(3 * var(--u, 1px)) calc(14 * var(--u, 1px)) calc(3 * var(--u, 1px)) calc(4 * var(--u, 1px)) !important;
     border: 1.5px solid transparent !important;
     border-radius: 999px !important;
     background: transparent !important;
@@ -1159,14 +1416,14 @@
   }
 
   .site-nav .brand-circle {
-    flex: 0 0 clamp(34px, 2.6vw, 38px) !important;
-    width: clamp(34px, 2.6vw, 38px) !important;
-    height: clamp(34px, 2.6vw, 38px) !important;
+    flex: 0 0 calc(36 * var(--u, 1px)) !important;
+    width: calc(36 * var(--u, 1px)) !important;
+    height: calc(36 * var(--u, 1px)) !important;
     border-radius: 50% !important;
     background: #003E25 !important;
     color: #F4EBD7 !important;
     font-family: "Manrope", "Trebuchet MS", Arial, sans-serif !important;
-    font-size: clamp(11.5px, 0.9vw, 13px) !important;
+    font-size: calc(12.5 * var(--u, 1px)) !important;
     font-weight: 800 !important;
     letter-spacing: -0.02em !important;
     box-shadow: none !important;
@@ -1179,7 +1436,7 @@
 
   .site-nav .brand-name {
     font-family: "Manrope", "Trebuchet MS", Arial, sans-serif !important;
-    font-size: clamp(16px, 1.2vw, 18.5px) !important;
+    font-size: calc(17.5 * var(--u, 1px)) !important;
     font-weight: 800 !important;
     letter-spacing: -0.025em !important;
     line-height: 1.1 !important;
@@ -1200,15 +1457,15 @@
     flex: 0 0 auto !important;
     width: auto !important;
     min-width: 0 !important;
-    height: clamp(38px, 3vw, 42px) !important;
-    padding: 0 clamp(16px, 1.3vw, 20px) !important;
-    gap: 6px !important;
+    height: calc(40 * var(--u, 1px)) !important;
+    padding: 0 calc(18 * var(--u, 1px)) !important;
+    gap: calc(6.5 * var(--u, 1px)) !important;
     background: #003E25 !important;
     border: 1.8px solid #003E25 !important;
     border-radius: 999px !important;
     color: #F4EBD7 !important;
     font-family: "Manrope", "Trebuchet MS", Arial, sans-serif !important;
-    font-size: clamp(13px, 0.96vw, 14.5px) !important;
+    font-size: calc(13.8 * var(--u, 1px)) !important;
     font-weight: 800 !important;
     line-height: 1 !important;
     letter-spacing: -0.01em !important;
@@ -1224,10 +1481,10 @@
 
   .site-nav .resume-link svg {
     display: block !important;
-    width: 15px !important;
-    height: 15px !important;
-    min-width: 15px !important;
-    flex: 0 0 15px !important;
+    width: calc(15 * var(--u, 1px)) !important;
+    height: calc(15 * var(--u, 1px)) !important;
+    min-width: calc(15 * var(--u, 1px)) !important;
+    flex: 0 0 calc(15 * var(--u, 1px)) !important;
     color: inherit !important;
     transition: transform 160ms ease, color 160ms ease !important;
   }
@@ -1254,16 +1511,16 @@
     align-items: center !important;
     justify-content: center !important;
     flex: 0 0 auto !important;
-    gap: 8px !important;
-    height: clamp(38px, 3vw, 42px) !important;
-    padding: 0 clamp(16px, 1.3vw, 20px) !important;
+    gap: calc(8 * var(--u, 1px)) !important;
+    height: calc(40 * var(--u, 1px)) !important;
+    padding: 0 calc(18 * var(--u, 1px)) !important;
     margin: 0 !important;
     background: #003E25 !important;
     border: 1.6px solid #003E25 !important;
     border-radius: 999px !important;
     color: #F4EBD7 !important;
     font-family: "Manrope", "Trebuchet MS", Arial, sans-serif !important;
-    font-size: clamp(13px, 0.96vw, 14.5px) !important;
+    font-size: calc(13.8 * var(--u, 1px)) !important;
     font-weight: 800 !important;
     line-height: 1 !important;
     letter-spacing: -0.01em !important;
@@ -1300,9 +1557,9 @@
   }
 
   .site-nav .mobile-menu-toggle svg {
-    width: 15px !important;
-    height: 15px !important;
-    flex: 0 0 15px !important;
+    width: calc(15 * var(--u, 1px)) !important;
+    height: calc(15 * var(--u, 1px)) !important;
+    flex: 0 0 calc(15 * var(--u, 1px)) !important;
   }
 
   /* Clean Right-Aligned Symmetrical Dropdown Card (Same Language as Mobile 2B) */
@@ -1350,11 +1607,11 @@
   }
 
   .mobile-nav-sheet {
-    width: 224px;
-    padding: 10px;
+    width: calc(224 * var(--u, 1px));
+    padding: calc(10 * var(--u, 1px));
     background: #F4EBD7;
     border: 1.8px solid #003E25;
-    border-radius: 20px;
+    border-radius: calc(20 * var(--u, 1px));
     box-shadow: 0 16px 34px rgba(0, 62, 37, 0.16);
     pointer-events: auto;
     text-align: center;
@@ -1363,20 +1620,20 @@
   .mobile-nav-links {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: calc(4 * var(--u, 1px));
     width: 100%;
   }
 
   .mobile-nav-links a {
     display: block;
     width: 100%;
-    padding: 10px 14px;
-    border-radius: 12px;
+    padding: calc(10 * var(--u, 1px)) calc(14 * var(--u, 1px));
+    border-radius: calc(12 * var(--u, 1px));
     color: #003E25;
     background: transparent;
     text-decoration: none;
     font-family: "Manrope", "Trebuchet MS", Arial, sans-serif;
-    font-size: 14.5px;
+    font-size: calc(14.5 * var(--u, 1px));
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;

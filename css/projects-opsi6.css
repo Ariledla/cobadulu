@@ -476,6 +476,122 @@
 }
 
 /* ============================================================================
+   DESKTOP / LAPTOP / MONITOR (1000px+): CONTINUOUS 2D AUTO-SCALE (--u)
+   Scales card width, height, typography, KPI folder, orbit pills & CTA 1:1.
+   ============================================================================ */
+@media screen and (min-width: 1000px) {
+  #projects .projects-static > .project-tile {
+    padding: calc(28 * var(--u, 1px)) calc(32 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-grid {
+    gap: calc(28 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-left {
+    gap: calc(18 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-top {
+    gap: calc(12 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-kicker-row {
+    gap: calc(10 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-num {
+    font-size: calc(30 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-stamp {
+    font-size: calc(10.5 * var(--u, 1px)) !important;
+    padding: calc(3 * var(--u, 1px)) calc(8 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-title {
+    font-size: calc(28 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-bullets {
+    gap: calc(9.5 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-bullets li {
+    padding-left: calc(18 * var(--u, 1px)) !important;
+    font-size: calc(14.5 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-bullets li::before {
+    top: calc(7 * var(--u, 1px)) !important;
+    width: calc(7 * var(--u, 1px)) !important;
+    height: calc(7 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-tools {
+    gap: calc(8 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-tool {
+    font-size: calc(12.2 * var(--u, 1px)) !important;
+    padding: calc(7 * var(--u, 1px)) calc(12 * var(--u, 1px)) !important;
+    border-radius: calc(9 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-right {
+    gap: calc(13 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-engage {
+    gap: calc(8 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-eng-pill {
+    height: calc(32 * var(--u, 1px)) !important;
+    padding: 0 calc(14 * var(--u, 1px)) !important;
+    gap: calc(6 * var(--u, 1px)) !important;
+    font-size: calc(12 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-orbit-border rect {
+    rx: calc(12.5 * var(--u, 1px));
+    ry: calc(12.5 * var(--u, 1px));
+  }
+
+  #projects .p6-eng-pill > .p6-eng-icon {
+    width: calc(14 * var(--u, 1px)) !important;
+    height: calc(14 * var(--u, 1px)) !important;
+    flex: 0 0 calc(14 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-kpis-tab {
+    margin-left: calc(14 * var(--u, 1px)) !important;
+    padding: calc(5 * var(--u, 1px)) calc(14 * var(--u, 1px)) calc(4 * var(--u, 1px)) !important;
+    font-size: calc(10 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-kpis-body {
+    gap: calc(11.5 * var(--u, 1px)) !important;
+    padding: calc(14 * var(--u, 1px)) calc(18 * var(--u, 1px)) !important;
+    border-radius: calc(15 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-kpi strong {
+    font-size: calc(26 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-kpi span {
+    font-size: calc(13 * var(--u, 1px)) !important;
+  }
+
+  #projects .p6-cta.project-link {
+    min-height: calc(47 * var(--u, 1px)) !important;
+    font-size: calc(14 * var(--u, 1px)) !important;
+    padding: 0 calc(16 * var(--u, 1px)) !important;
+  }
+}
+
+/* ============================================================================
    TABLET PORTRAIT / SQUARE (768px - 999px)
    Compact vertical spacing + visible peeking next slide for left/right drag.
    ============================================================================ */
@@ -483,9 +599,9 @@
   #projects,
   #projects.slide {
     min-height: 0 !important;
-    padding: 40px 0 44px !important;
-    --slide-w: 84% !important;
-    --slide-gap: 18px !important;
+    padding: calc(40 * var(--u, 1px)) 0 calc(44 * var(--u, 1px)) !important;
+    --slide-w: 78vw !important;
+    --slide-gap: calc(18 * var(--u, 1px)) !important;
   }
 
   #projects .projects-static {
@@ -506,11 +622,11 @@
 
   #projects .p6-grid {
     grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr) !important;
-    gap: 18px !important;
+    gap: calc(18 * var(--u, 1px)) !important;
   }
 
   #projects .p6-title {
-    font-size: 22px !important;
+    font-size: calc(23 * var(--u, 1px)) !important;
   }
 }
 
