@@ -15,7 +15,7 @@
 #about .about-g1-layout {
   display: grid !important;
   grid-template-columns: auto minmax(0, 1fr) !important;
-  gap: clamp(28px, 3.2vw, 52px) !important;
+  gap: clamp(26px, 2.8vw, 44px) !important;
   align-items: center !important;
 }
 
@@ -1173,18 +1173,19 @@
 }
 
 /* ============================================================================
-   RESPONSIVE: LAPTOP (1000px - 1440px)
-   Keep Row 2 (Google Colab | Tableau | VS Code | Excel) cleanly on 2 rows.
+   RESPONSIVE: DESKTOP & LAPTOP (1000px+)
+   Keep Row 2 (Google Colab | Tableau | VS Code | Excel) cleanly on 2 rows
+   inside the locked 1320px container so 90%/75% zoom never shifts layout.
    ============================================================================ */
-@media screen and (min-width: 1000px) and (max-width: 1440px) {
+@media screen and (min-width: 1000px) {
   #about .about-sticker-list {
-    --tk-gap-x: clamp(6px, 0.62vw, 9px);
+    --tk-gap-x: clamp(6px, 0.62vw, 10px);
     --tk-gap-y: 12px;
   }
 
   #about .about-sticker {
-    padding: 8px clamp(8px, 0.78vw, 11px);
-    gap: 5px;
+    padding: 8px clamp(8px, 0.78vw, 12px);
+    gap: 5.5px;
     border-radius: 12px;
   }
 
@@ -1194,7 +1195,7 @@
   }
 
   #about .about-sticker span {
-    font-size: clamp(11px, 0.9vw, 12.2px);
+    font-size: clamp(11px, 0.9vw, 12.5px);
   }
 }
 
