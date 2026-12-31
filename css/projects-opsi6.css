@@ -331,40 +331,51 @@
 
 @media (hover: hover) and (pointer: fine) {
   #projects .project-tile.pc-active .p6-eng-pill:hover {
-    background: #003E25 !important;
-    color: #FD6325 !important;
+    background: #FD6325 !important;
+    color: #FFFFFF !important;
   }
 
   #projects .project-tile.pc-active .p6-eng-pill:hover > .p6-eng-icon {
-    stroke: #FD6325 !important;
+    stroke: #FFFFFF !important;
+  }
+
+  #projects .project-tile.pc-active .p6-eng-like.is-liked:hover > .p6-eng-icon {
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
   }
 
   #projects .project-tile.pc-active .p6-eng-pill:hover .p6-orbit-track {
-    stroke: rgba(253, 99, 37, 0.28) !important;
+    stroke: rgba(255, 255, 255, 0.3) !important;
   }
 
   #projects .project-tile.pc-active .p6-eng-pill:hover .p6-orbit-arcs,
   #projects .project-tile.pc-active .p6-eng-pill:hover .p6-orbit-dots {
-    stroke: #FD6325 !important;
+    stroke: #FFFFFF !important;
   }
 }
 
-#projects .p6-eng-pill:active {
-  background: #003E25 !important;
-  color: #FD6325 !important;
+#projects .p6-eng-pill:active,
+#projects .p6-eng-like.is-liked:active {
+  background: #FD6325 !important;
+  color: #FFFFFF !important;
 }
 
 #projects .p6-eng-pill:active > .p6-eng-icon {
-  stroke: #FD6325 !important;
+  stroke: #FFFFFF !important;
+}
+
+#projects .p6-eng-like.is-liked:active > .p6-eng-icon {
+  fill: #FFFFFF !important;
+  stroke: #FFFFFF !important;
 }
 
 #projects .p6-eng-pill:active .p6-orbit-track {
-  stroke: rgba(253, 99, 37, 0.28) !important;
+  stroke: rgba(255, 255, 255, 0.3) !important;
 }
 
 #projects .p6-eng-pill:active .p6-orbit-arcs,
 #projects .p6-eng-pill:active .p6-orbit-dots {
-  stroke: #FD6325 !important;
+  stroke: #FFFFFF !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
