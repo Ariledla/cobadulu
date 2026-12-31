@@ -158,16 +158,16 @@
 /* Concentric inner and outer corners keep the outline the same thickness. */
 #faq.faq-slide .faq-item {
   --faq-outer-radius: 28px;
-  border: 2px solid var(--green);
+  border: 3px solid var(--green) !important;
   border-radius: var(--faq-outer-radius);
   background-color: var(--green);
 }
 #faq.faq-slide .faq-item > summary {
   border: 0;
-  border-radius: calc(var(--faq-outer-radius) - 2px);
+  border-radius: calc(var(--faq-outer-radius) - 3px);
 }
 #faq.faq-slide .faq-item[open] > summary {
-  border-radius: calc(var(--faq-outer-radius) - 2px) calc(var(--faq-outer-radius) - 2px) 0 0;
+  border-radius: calc(var(--faq-outer-radius) - 3px) calc(var(--faq-outer-radius) - 3px) 0 0;
 }
 #faq.faq-slide .faq-item[open] .faq-answer {
   min-height: var(--faq-row-height, 68px);

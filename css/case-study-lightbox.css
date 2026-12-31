@@ -865,6 +865,7 @@
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background-color: #FFFFFF;
+  transform: translate(0.35px, 0.5px);
   animation: csDotCycle 2.4s ease-in-out infinite;
 }
 
@@ -876,7 +877,7 @@
   line-height: 1;
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
-  transform: translateY(0.5px);
+  transform: translate(0.35px, 0.5px);
 }
 
 /* Orbit-style Interactive Like Pill inside M08 Header (matching Contact orbit pill, without orange dot) */

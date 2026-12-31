@@ -737,6 +737,7 @@
     min-height: calc(384 * var(--u)) !important;
     height: auto !important;
     padding: calc(12 * var(--u)) calc(13 * var(--u)) !important;
+    border: 2.4px solid #003E25 !important;
     border-radius: calc(9 * var(--u)) !important;
   }
 
@@ -762,7 +763,12 @@
   #contact .form-group textarea {
     padding: calc(8.5 * var(--u)) calc(11 * var(--u)) !important;
     font-size: calc(11.8 * var(--u)) !important;
+    border: 2.2px solid #003E25 !important;
     border-radius: calc(6 * var(--u)) !important;
+  }
+
+  #contact .profile-builder {
+    border: 2.2px solid #003E25 !important;
   }
 
   #contact .form-group input {
@@ -1390,6 +1396,7 @@
   #contact .message-comments {
     min-height: 390px !important;
     padding: 12px 13px !important;
+    border: 2.4px solid #003E25 !important;
   }
 
   #contact .contact-form {
@@ -1404,6 +1411,7 @@
   #contact .form-group input {
     height: 36px !important;
     padding: 8px 11px !important;
+    border: 2.2px solid #003E25 !important;
   }
 
   #contact .form-group textarea {
@@ -1411,6 +1419,11 @@
     min-height: 66px !important;
     max-height: 66px !important;
     padding: 8px 11px !important;
+    border: 2.2px solid #003E25 !important;
+  }
+
+  #contact .profile-builder {
+    border: 2.2px solid #003E25 !important;
   }
 
   #contact .contact-submit {
@@ -1506,9 +1519,9 @@
   }
 
   html.is-scrolled .site-nav .brand {
-    background: rgba(244, 235, 215, 0.94) !important;
-    border-color: rgba(0, 62, 37, 0.24) !important;
-    box-shadow: 0 4px 14px rgba(0, 62, 37, 0.14) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
   }
 
   html.is-scrolled .site-nav .resume-link,

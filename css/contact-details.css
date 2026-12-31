@@ -145,6 +145,7 @@
   aspect-ratio: 1 / 1;
   border-radius: 50% !important;
   background-color: #FFFFFF;
+  transform: translate(0.75px, 0.5px);
   animation: commentDotCycle 2.4s ease-in-out infinite !important;
 }
 
@@ -156,7 +157,7 @@
   line-height: 1 !important;
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
-  transform: translateY(0.25px);
+  transform: translate(0.75px, 0.25px);
 }
 
 @media (prefers-reduced-motion: reduce) {

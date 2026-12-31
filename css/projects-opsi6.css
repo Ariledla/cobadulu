@@ -191,6 +191,11 @@
   to   { stroke-dashoffset: -39.5; }
 }
 
+@keyframes p6OrbitArcsWide {
+  from { stroke-dashoffset: 13; }
+  to   { stroke-dashoffset: -37; }
+}
+
 @keyframes p6OrbitDots {
   from { stroke-dashoffset: -35; }
   to   { stroke-dashoffset: -85; }
@@ -276,6 +281,12 @@
   stroke-dashoffset: 10.5;
   animation: p6OrbitArcs 3.6s linear infinite;
   transition: stroke 160ms ease;
+}
+
+#projects .p6-eng-comment .p6-orbit-arcs {
+  stroke-dasharray: 46 4;
+  stroke-dashoffset: 13;
+  animation-name: p6OrbitArcsWide;
 }
 
 #projects .p6-orbit-dots {

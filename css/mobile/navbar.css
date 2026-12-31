@@ -116,9 +116,9 @@
   }
 
   html.is-scrolled .site-nav .brand {
-    background: rgba(244, 235, 215, 0.94);
-    border-color: rgba(0, 62, 37, 0.24);
-    box-shadow: 0 4px 12px rgba(0, 62, 37, 0.14);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
   }
 
   html.is-scrolled .site-nav .resume-link,

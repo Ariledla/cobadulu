@@ -294,7 +294,7 @@
 #projects .p6-cta.project-link {
   position: relative !important;
   --sh-d: 4px;
-  --sh-face-b: 2px;
+  --sh-face-b: 3px;
   --sh-r: 13px;
   --sh-bg: #FBF5E8;
   --sh-border: #003E25;
