@@ -809,6 +809,7 @@
 .cs-orbit-track {
   stroke: rgba(255, 255, 255, 0.2);
   stroke-width: 1px;
+  transition: stroke 160ms ease;
 }
 
 .cs-orbit-arcs {
@@ -818,6 +819,7 @@
   stroke-dasharray: 41 9;
   stroke-dashoffset: 10.5;
   animation: csOrbitArcs 3.6s linear infinite;
+  transition: stroke 160ms ease;
 }
 
 .cs-orbit-dots {
@@ -827,6 +829,7 @@
   stroke-dasharray: 0.1 49.9;
   stroke-dashoffset: -35;
   animation: csOrbitDots 3.6s linear infinite;
+  transition: stroke 160ms ease;
 }
 
 .cs-orbit-dot {
@@ -896,6 +899,7 @@
   flex: 0 0 14px;
   display: block;
   pointer-events: none;
+  transition: stroke 160ms ease, fill 160ms ease;
 }
 
 .cs-m08-like.is-liked {
@@ -908,20 +912,42 @@
   stroke: #FD6325;
 }
 
-.cs-m08-like.is-liked .cs-orbit-arcs,
-.cs-m08-like.is-liked .cs-orbit-dots {
+@media (hover: hover) and (pointer: fine) {
+  .cs-m08-like:hover {
+    background: #003E25;
+    color: #FD6325;
+  }
+
+  .cs-m08-like:hover .cs-m08-like-icon svg {
+    stroke: #FD6325;
+  }
+
+  .cs-m08-like:hover .cs-orbit-track {
+    stroke: rgba(253, 99, 37, 0.28);
+  }
+
+  .cs-m08-like:hover .cs-orbit-arcs,
+  .cs-m08-like:hover .cs-orbit-dots {
+    stroke: #FD6325;
+  }
+}
+
+.cs-m08-like:active {
+  background: #003E25;
+  color: #FD6325;
+}
+
+.cs-m08-like:active .cs-m08-like-icon svg {
   stroke: #FD6325;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .cs-m08-like:not(.is-liked):hover {
-    background: #065234;
-    color: #FFFFFF;
-  }
+.cs-m08-like:active .cs-orbit-track {
+  stroke: rgba(253, 99, 37, 0.28);
+}
 
-  .cs-m08-like:not(.is-liked):hover .cs-m08-like-icon svg {
-    stroke: #FD6325;
-  }
+.cs-m08-like:active .cs-orbit-arcs,
+.cs-m08-like:active .cs-orbit-dots {
+  stroke: #FD6325;
 }
 
 /* Integrated Zero-Flicker Close X & Side Hide Button */
