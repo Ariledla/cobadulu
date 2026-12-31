@@ -11,16 +11,16 @@
      ======================================================= */
 
   const VISITOR_COUNT_KEY =
-    "portfolioVisitorCount";
+    "portfolioVisitorCount_v2";
 
 
   const VISITOR_SESSION_KEY =
-    "portfolioVisitorCountedSession";
+    "portfolioVisitorCountedSession_v2";
 
 
 
   /* =======================================================
-     02. VISITOR COUNTER
+     02. GLOBAL VISITOR COUNTER (SUPABASE + GRACEFUL FALLBACK)
      ======================================================= */
 
   function initVisitorCounter() {
@@ -41,81 +41,42 @@
       return;
     }
 
+    function renderCount(n) {
+      const safe = Math.max(0, Number(n) || 0);
+      visitorCount.textContent = String(safe);
+      if (visitorLabel) {
+        visitorLabel.textContent = safe === 1 ? "Visitor" : "Visitors";
+      }
+    }
 
-    let count = 0;
-
-
+    let cachedCount = 0;
     try {
+      const saved = Number(localStorage.getItem(VISITOR_COUNT_KEY));
+      if (Number.isFinite(saved) && saved > 0) cachedCount = saved;
+    } catch {}
 
-      const savedCount =
-        Number(
-          localStorage.getItem(
-            VISITOR_COUNT_KEY
-          )
-        );
+    renderCount(cachedCount || 1);
 
+    (async () => {
+      if (!window.PortfolioDB) return;
+      let alreadyCounted = false;
+      try {
+        alreadyCounted = Boolean(sessionStorage.getItem(VISITOR_SESSION_KEY));
+      } catch {}
 
-      count =
-        Number.isFinite(savedCount)
-          ? savedCount
-          : 0;
-
-
-      const alreadyCounted =
-        sessionStorage.getItem(
-          VISITOR_SESSION_KEY
-        );
-
-
-      /*
-         Tambah visitor hanya sekali
-         dalam satu browser session.
-      */
-
-      if (!alreadyCounted) {
-
-        count += 1;
-
-
-        localStorage.setItem(
-          VISITOR_COUNT_KEY,
-          String(count)
-        );
-
-
-        sessionStorage.setItem(
-          VISITOR_SESSION_KEY,
-          "1"
-        );
-
+      let res;
+      if (!alreadyCounted && typeof window.PortfolioDB.incrementVisitorCount === "function") {
+        try { sessionStorage.setItem(VISITOR_SESSION_KEY, "1"); } catch {}
+        res = await window.PortfolioDB.incrementVisitorCount();
+      } else if (typeof window.PortfolioDB.fetchVisitorCount === "function") {
+        res = await window.PortfolioDB.fetchVisitorCount();
       }
 
-
-    } catch (error) {
-
-      count = 1;
-
-    }
-
-
-    visitorCount.textContent =
-      String(count);
-
-
-    /*
-       Grammar:
-       1 Visitor
-       2 Visitors
-    */
-
-    if (visitorLabel) {
-
-      visitorLabel.textContent =
-        count === 1
-          ? "Visitor"
-          : "Visitors";
-
-    }
+      if (res && res.ok && Number.isFinite(res.count)) {
+        renderCount(res.count);
+        try { localStorage.setItem(VISITOR_COUNT_KEY, String(res.count)); } catch {}
+      }
+    })();
 
   }
 

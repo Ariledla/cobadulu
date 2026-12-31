@@ -1836,10 +1836,10 @@
       const savedMessages =
         getMessages();
 
-      const allMessages = [
-        OWNER_PINNED_MESSAGE,
-        ...[...savedMessages].reverse()
-      ];
+      const hasPinned = savedMessages.some(m => m && m.pinned);
+      const allMessages = hasPinned
+        ? savedMessages
+        : [OWNER_PINNED_MESSAGE, ...savedMessages];
 
 
       commentCount.textContent =
@@ -1874,16 +1874,52 @@
 
     }
 
+    async function syncMessagesFromDB() {
+      if (!window.PortfolioDB || typeof window.PortfolioDB.fetchContactMessages !== "function") {
+        return;
+      }
+      const res = await window.PortfolioDB.fetchContactMessages();
+      if (res.ok && Array.isArray(res.rows) && res.rows.length > 0) {
+        saveMessages(res.rows);
+        renderMessages();
+      }
+    }
+
+    let formNotice = form.querySelector("#contactFormNotice");
+    if (!formNotice) {
+      formNotice = document.createElement("p");
+      formNotice.id = "contactFormNotice";
+      formNotice.className = "contact-form-notice";
+      formNotice.hidden = true;
+      const submitBtnEl = form.querySelector('button[type="submit"]');
+      if (submitBtnEl) submitBtnEl.before(formNotice);
+      else form.appendChild(formNotice);
+    }
+
+    function showFormNotice(msg) {
+      if (!formNotice) return;
+      if (!msg) {
+        formNotice.hidden = true;
+        formNotice.textContent = "";
+      } else {
+        formNotice.textContent = msg;
+        formNotice.hidden = false;
+      }
+    }
+
 
     /* =====================================================
-       16. SUBMIT
+       16. SUBMIT (LIVE SUPABASE + PERMANENT PROFILE LOCK)
        ===================================================== */
+
+    let isSubmitting = false;
 
     form.addEventListener(
       "submit",
-      event => {
+      async event => {
 
         event.preventDefault();
+        if (isSubmitting) return;
 
 
         const activeProfile =
@@ -1897,6 +1933,8 @@
 
         const message =
           messageInput.value.trim();
+
+        showFormNotice("");
 
 
         /*
@@ -1928,6 +1966,12 @@
 
         }
 
+        if (isOwnerName(name)) {
+          showFormNotice("The name \"Udin Saipudin\" is reserved for the portfolio owner.");
+          if (!activeProfile) nameInput.focus();
+          return;
+        }
+
 
         const initials =
           activeProfile
@@ -1942,81 +1986,86 @@
             ? activeProfile.color
             : currentColor;
 
-        if (!activeProfile) {
-          lockedProfile = {
-            name,
-            initials,
-            color: avatarColor,
-            locked: true
-          };
-          saveLockedProfile(lockedProfile);
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const prevBtnText = submitBtn ? submitBtn.textContent : "";
+
+        isSubmitting = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
         }
 
+        try {
+          let insertedRow = null;
 
-        const messages =
-          getMessages();
+          if (window.PortfolioDB && typeof window.PortfolioDB.insertContactMessage === "function") {
+            const res = await window.PortfolioDB.insertContactMessage({
+              name,
+              initials,
+              color: avatarColor,
+              message
+            });
 
+            if (!res.ok) {
+              if (res.code === "42501") {
+                showFormNotice("The name \"Udin Saipudin\" is reserved for the portfolio owner.");
+              } else {
+                showFormNotice("Could not send right now. Please check your connection and try again.");
+              }
+              return;
+            }
+            insertedRow = res.row;
+          }
 
-        const owner = isOwnerName(name);
+          if (!activeProfile) {
+            lockedProfile = {
+              name,
+              initials,
+              color: avatarColor,
+              locked: true
+            };
+            saveLockedProfile(lockedProfile);
+          }
 
-        messages.push({
+          const current = getMessages();
+          const hasPinned = current.some(m => m && m.pinned);
+          const baseList = hasPinned ? [...current] : [OWNER_PINNED_MESSAGE, ...current];
+          const newEntry = insertedRow || {
+            id: Date.now(),
+            name,
+            message,
+            initials,
+            color: avatarColor,
+            isOwner: false,
+            pinned: false,
+            createdAt: new Date().toISOString()
+          };
 
-          id:
-            Date.now(),
+          const firstPinnedIdx = baseList.findIndex(m => m && m.pinned);
+          if (firstPinnedIdx === 0) {
+            baseList.splice(1, 0, newEntry);
+          } else {
+            baseList.unshift(newEntry);
+          }
 
-          name,
+          saveMessages(baseList.slice(0, 50));
 
-          message,
+          messageInput.value = "";
 
-          initials: owner ? "US" : initials,
-
-          color: owner ? "#003E25" : avatarColor,
-
-          isOwner: owner
-
-        });
-
-
-        /*
-           Maksimal simpan 20.
-        */
-
-        const trimmed =
-          messages.slice(
-            -20
+          applyLockedProfileState(
+            lockedProfile || activeProfile
           );
 
-
-        saveMessages(
-          trimmed
-        );
-
-
-        /*
-           Setelah berhasil:
-           Message kosong, Profil (Nama + PP) tetap terkunci permanen.
-        */
-
-        messageInput.value =
-          "";
-
-        applyLockedProfileState(
-          lockedProfile || activeProfile
-        );
-
-
-        /*
-           Semua guidance blink langsung berhenti.
-        */
-
-        syncFormGuidance();
-
-
-        /*
-           Render komentar terbaru.
-        */
-
-        renderMessages();
+          syncFormGuidance();
+          renderMessages();
+          syncMessagesFromDB();
+        } finally {
+          isSubmitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = prevBtnText || "Send Message";
+          }
+        }
 
       }
     );
@@ -2087,6 +2136,7 @@
 
 
     renderMessages();
+    syncMessagesFromDB();
 
 
     /* =====================================================

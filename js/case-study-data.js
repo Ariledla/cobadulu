@@ -601,23 +601,74 @@
     }
   };
 
+  const LIKED_FLAGS_KEY = 'portfolioWorkLikedFlags_v1';
+
+  function loadLikedFlags() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(LIKED_FLAGS_KEY) || 'null');
+      return {
+        projects: raw && typeof raw.projects === 'object' && raw.projects ? raw.projects : {},
+        comments: raw && typeof raw.comments === 'object' && raw.comments ? raw.comments : {}
+      };
+    } catch {
+      return { projects: {}, comments: {} };
+    }
+  }
+
+  function saveLikedFlags(flags) {
+    try {
+      localStorage.setItem(LIKED_FLAGS_KEY, JSON.stringify(flags));
+    } catch {}
+  }
+
   function loadState(projectId) {
-    let base = { liked: false, likes: 0, comments: [] };
+    const flags = loadLikedFlags();
+    let base = { liked: Boolean(flags.projects[projectId]), likes: 0, comments: [] };
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_PREFIX + projectId) || 'null');
       if (raw && typeof raw === 'object') {
         base = {
-          liked: Boolean(raw.liked),
+          liked: Boolean(flags.projects[projectId] ?? raw.liked),
           likes: Number.isFinite(raw.likes) ? raw.likes : 0,
           comments: Array.isArray(raw.comments) ? raw.comments : []
         };
       }
     } catch {}
     const pinnedOwner = OWNER_PINNED_COMMENTS[projectId];
-    if (pinnedOwner && !base.comments.some(c => c && c.id === pinnedOwner.id)) {
+    if (pinnedOwner && !base.comments.some(c => c && (c.id === pinnedOwner.id || (c.pinned && c.isOwner)))) {
       base.comments = [{ ...pinnedOwner }, ...base.comments];
     }
+    base.comments = base.comments.map(c => ({
+      ...c,
+      liked: c && c.id != null ? Boolean(flags.comments[String(c.id)]) : Boolean(c?.liked)
+    }));
     return base;
+  }
+
+  let activeModalSync = null;
+
+  async function syncAllProjectsFromDB() {
+    if (!window.PortfolioDB || typeof window.PortfolioDB.fetchAllProjectsEngagement !== 'function') {
+      return;
+    }
+    const res = await window.PortfolioDB.fetchAllProjectsEngagement();
+    if (!res.ok) return;
+    const flags = loadLikedFlags();
+    Object.keys(PROJECTS).forEach(pid => {
+      const remote = res.byProject[pid];
+      if (!remote) return;
+      const merged = {
+        liked: Boolean(flags.projects[pid]),
+        likes: Number(remote.likes) || 0,
+        comments: (remote.comments || []).map(c => ({
+          ...c,
+          liked: Boolean(flags.comments[String(c.id)])
+        }))
+      };
+      saveState(pid, merged);
+    });
+    window.syncAllProjectCovers?.();
+    if (typeof activeModalSync === 'function') activeModalSync();
   }
 
   function saveState(projectId, state) {
@@ -680,21 +731,36 @@
 
   window.initProjectCoverEngagement = function initProjectCoverEngagement() {
     window.syncAllProjectCovers();
+    syncAllProjectsFromDB();
     const projectsSec = document.getElementById('projects');
     if (!projectsSec || projectsSec.dataset.coverEngageReady) return;
     projectsSec.dataset.coverEngageReady = 'true';
 
-    projectsSec.addEventListener('click', e => {
+    projectsSec.addEventListener('click', async e => {
       const likeBtn = e.target.closest('[data-cover-like]');
       if (!likeBtn) return;
       e.preventDefault();
       e.stopPropagation();
       const id = likeBtn.dataset.coverLike || 'project-01';
       const state = loadState(id);
+      const delta = state.liked ? -1 : 1;
       state.liked = !state.liked;
-      state.likes = Math.max(0, state.likes + (state.liked ? 1 : -1));
+      state.likes = Math.max(0, state.likes + delta);
+      const flags = loadLikedFlags();
+      flags.projects[id] = state.liked;
+      saveLikedFlags(flags);
       saveState(id, state);
       syncCoverCard(id);
+
+      if (window.PortfolioDB && typeof window.PortfolioDB.toggleProjectLike === 'function') {
+        const res = await window.PortfolioDB.toggleProjectLike(id, delta);
+        if (res.ok) {
+          const latest = loadState(id);
+          latest.likes = res.likes;
+          saveState(id, latest);
+          syncCoverCard(id);
+        }
+      }
     });
   };
 
@@ -888,15 +954,46 @@
     prevBtn.addEventListener('click', () => updateSlide(index - 1));
     nextBtn.addEventListener('click', () => updateSlide(index + 1));
 
-    modalLikeBtn.addEventListener('click', () => {
+    function refreshModalFromState() {
+      state = loadState(id);
+      modalLikeBtn.classList.toggle('is-liked', state.liked);
+      modalLikeBtn.setAttribute('aria-pressed', state.liked ? 'true' : 'false');
+      modalLikeIcon.innerHTML = state.liked ? HEART_FILL : HEART_OUTLINE;
+      modalLikeNum.textContent = String(state.likes);
+      renderComments();
+    }
+
+    activeModalSync = () => {
+      if (!root.isConnected) {
+        activeModalSync = null;
+        return;
+      }
+      refreshModalFromState();
+    };
+
+    modalLikeBtn.addEventListener('click', async () => {
+      const delta = state.liked ? -1 : 1;
       state.liked = !state.liked;
-      state.likes = Math.max(0, state.likes + (state.liked ? 1 : -1));
+      state.likes = Math.max(0, state.likes + delta);
+      const flags = loadLikedFlags();
+      flags.projects[id] = state.liked;
+      saveLikedFlags(flags);
       saveState(id, state);
       modalLikeBtn.classList.toggle('is-liked', state.liked);
       modalLikeBtn.setAttribute('aria-pressed', state.liked ? 'true' : 'false');
       modalLikeIcon.innerHTML = state.liked ? HEART_FILL : HEART_OUTLINE;
       modalLikeNum.textContent = String(state.likes);
       syncCoverCard(id);
+
+      if (window.PortfolioDB && typeof window.PortfolioDB.toggleProjectLike === 'function') {
+        const res = await window.PortfolioDB.toggleProjectLike(id, delta);
+        if (res.ok) {
+          state.likes = res.likes;
+          saveState(id, state);
+          modalLikeNum.textContent = String(state.likes);
+          syncCoverCard(id);
+        }
+      }
     });
 
     nameInp.addEventListener('input', () => {
@@ -916,23 +1013,48 @@
 
     hideBtn.addEventListener('click', () => setSideCommentsOpen(false));
     closeM08Btn.addEventListener('click', () => {
+      activeModalSync = null;
       if (typeof options.onClose === 'function') options.onClose();
     });
 
-    listEl.addEventListener('click', e => {
+    listEl.addEventListener('click', async e => {
       const btn = e.target.closest('[data-like-comment]');
       if (!btn) return;
       const idx = Number(btn.dataset.likeComment);
       const item = state.comments[idx];
       if (!item) return;
+      const delta = item.liked ? -1 : 1;
       item.liked = !item.liked;
-      item.likes = Math.max(0, (item.likes || 0) + (item.liked ? 1 : -1));
+      item.likes = Math.max(0, (item.likes || 0) + delta);
+      const flags = loadLikedFlags();
+      if (item.id != null) {
+        flags.comments[String(item.id)] = item.liked;
+        saveLikedFlags(flags);
+      }
       saveState(id, state);
       renderComments();
+
+      if (
+        item.id != null &&
+        Number.isFinite(Number(item.id)) &&
+        window.PortfolioDB &&
+        typeof window.PortfolioDB.toggleCommentLike === 'function'
+      ) {
+        const res = await window.PortfolioDB.toggleCommentLike(item.id, delta);
+        if (res.ok) {
+          item.likes = res.likes;
+          saveState(id, state);
+          renderComments();
+        }
+      }
     });
 
-    formEl.addEventListener('submit', e => {
+    let postingComment = false;
+    const postBtn = formEl.querySelector('.cs-m08-post');
+
+    formEl.addEventListener('submit', async e => {
       e.preventDefault();
+      if (postingComment) return;
       const activeProfile = loadLockedProfile() || lockedProfile;
       const name = activeProfile ? activeProfile.name : nameInp.value.trim();
       const text = msgInp.value.trim();
@@ -940,6 +1062,12 @@
         errEl.textContent = 'Please enter your name (min. 2 characters).';
         errEl.hidden = false;
         nameInp.focus();
+        return;
+      }
+      if (isOwnerName(name)) {
+        errEl.textContent = 'The name "Udin Saipudin" is reserved for the portfolio owner.';
+        errEl.hidden = false;
+        if (!activeProfile) nameInp.focus();
         return;
       }
       if (text.length < 3) {
@@ -951,32 +1079,72 @@
       errEl.hidden = true;
       const initials = activeProfile ? activeProfile.initials : getInitials(name);
       const color = activeProfile ? activeProfile.color : pickColor(name);
-      if (!activeProfile) {
-        lockedProfile = { name, initials, color, locked: true };
-        saveLockedProfile(lockedProfile);
-        applyM08LockedProfile(lockedProfile);
+
+      postingComment = true;
+      const prevPostLabel = postBtn ? postBtn.textContent : 'Post';
+      if (postBtn) {
+        postBtn.disabled = true;
+        postBtn.textContent = '...';
       }
-      const owner = isOwnerName(name);
-      const entry = {
-        name,
-        initials: owner ? 'US' : initials,
-        color: owner ? '#003E25' : color,
-        isOwner: owner,
-        text,
-        likes: 0,
-        liked: false,
-        createdAt: new Date().toISOString()
-      };
-      const firstIsPinned = Boolean(state.comments[0]?.pinned);
-      if (firstIsPinned) {
-        state.comments.splice(1, 0, entry);
-      } else {
-        state.comments.unshift(entry);
+
+      try {
+        let inserted = null;
+        if (window.PortfolioDB && typeof window.PortfolioDB.insertProjectComment === 'function') {
+          const res = await window.PortfolioDB.insertProjectComment({
+            projectId: id,
+            name,
+            initials,
+            color,
+            text
+          });
+          if (!res.ok) {
+            errEl.textContent =
+              res.code === '42501'
+                ? 'The name "Udin Saipudin" is reserved for the portfolio owner.'
+                : 'Could not post right now. Please try again.';
+            errEl.hidden = false;
+            return;
+          }
+          inserted = res.row;
+        }
+
+        if (!activeProfile) {
+          lockedProfile = { name, initials, color, locked: true };
+          saveLockedProfile(lockedProfile);
+          applyM08LockedProfile(lockedProfile);
+        }
+
+        const entry = inserted
+          ? { ...inserted, liked: false }
+          : {
+              id: Date.now(),
+              name,
+              initials,
+              color,
+              isOwner: false,
+              text,
+              likes: 0,
+              liked: false,
+              createdAt: new Date().toISOString()
+            };
+        const firstIsPinned = Boolean(state.comments[0]?.pinned);
+        if (firstIsPinned) {
+          state.comments.splice(1, 0, entry);
+        } else {
+          state.comments.unshift(entry);
+        }
+        saveState(id, state);
+        msgInp.value = '';
+        renderComments();
+        listEl.scrollTop = 0;
+        syncAllProjectsFromDB();
+      } finally {
+        postingComment = false;
+        if (postBtn) {
+          postBtn.disabled = false;
+          postBtn.textContent = prevPostLabel || 'Post';
+        }
       }
-      saveState(id, state);
-      msgInp.value = '';
-      renderComments();
-      listEl.scrollTop = 0;
     });
 
     /* Touch swipe left/right on 4:5 carousel card */
@@ -1016,5 +1184,6 @@
 
     renderComments();
     if (!isCommentsOnly) updateSlide(0);
+    syncAllProjectsFromDB();
   };
 })();
