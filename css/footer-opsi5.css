@@ -421,6 +421,13 @@
   will-change: transform !important;
 }
 
+#footer-root.is-offscreen .site-footer .footer-clock-icon,
+#footer-root.is-offscreen .site-footer .footer-mobile-ghost img,
+html.is-resizing #footer-root .site-footer .footer-clock-icon,
+html.is-resizing #footer-root .site-footer .footer-mobile-ghost img {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #footer-root .site-footer .footer-mobile-ghost img {
     animation: none !important;

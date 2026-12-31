@@ -5,6 +5,22 @@
    or right-side dead space.
    ============================================================================ */
 
+/* Freeze animations & transitions cleanly during active browser zoom/resize
+   so Chromium snaps straight to the target zoom level without rubber-banding
+   or fighting 60fps main-thread repaints. */
+html.is-resizing *,
+html.is-resizing *::before,
+html.is-resizing *::after,
+html.is-resizing #main-root *,
+html.is-resizing #main-root *::before,
+html.is-resizing #main-root *::after,
+html.is-resizing #footer-root *,
+html.is-resizing #footer-root *::before,
+html.is-resizing #footer-root *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
 /* Global fix: let About cards & Certificates fill their grid columns cleanly
    at every viewport (including mobile) instead of clamping to 240-260px. */
 #about .record-item,

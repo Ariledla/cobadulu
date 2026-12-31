@@ -217,8 +217,8 @@
 
       const stepShow = () => {
         if (!layer || !slot.el.isConnected) return;
-        if (document.hidden) {
-          schedule(stepShow, rand(900, 1800));
+        if (document.hidden || document.documentElement.classList.contains("is-resizing")) {
+          schedule(stepShow, rand(700, 1400));
           return;
         }
 
@@ -281,7 +281,7 @@
       resizeTimer = 0;
       lastBuiltWidth = window.innerWidth;
       rebuild();
-    }, 320);
+    }, 380);
   }
 
   function boot() {

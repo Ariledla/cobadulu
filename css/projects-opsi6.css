@@ -389,6 +389,13 @@
   stroke: #FFFFFF !important;
 }
 
+#projects.is-offscreen .p6-orbit-arcs,
+#projects.is-offscreen .p6-orbit-dots,
+#projects .project-tile:not(.pc-active) .p6-orbit-arcs,
+#projects .project-tile:not(.pc-active) .p6-orbit-dots {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #projects .p6-orbit-arcs,
   #projects .p6-orbit-dots {

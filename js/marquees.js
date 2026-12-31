@@ -1,8 +1,47 @@
 /* Two identical, viewport-filling sequences make each loop visually seamless.
-   Offscreen marquees & hero scroll hints pause automatically via IntersectionObserver
-   to keep mobile scrolling smooth at 60-120fps. */
+   Offscreen marquees, SVG orbits & decorative animations pause automatically via
+   IntersectionObserver and pause cleanly during browser zoom/resize so scrolling
+   and zooming stay fast and crisp across every device. */
 (() => {
+  const marqueeAnims = [];
+  let resizeFreezeBound = false;
+  let resizeFreezeTimer = 0;
+  let lastZoomW = 0;
+  let lastZoomH = 0;
+
+  function bindResizeFreeze() {
+    if (resizeFreezeBound) return;
+    resizeFreezeBound = true;
+    lastZoomW = window.innerWidth;
+    lastZoomH = window.innerHeight;
+    const onResize = () => {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      if (Math.abs(nextW - lastZoomW) < 2 && Math.abs(nextH - lastZoomH) < 2) return;
+      lastZoomW = nextW;
+      lastZoomH = nextH;
+      if (!document.documentElement.classList.contains('is-resizing')) {
+        document.documentElement.classList.add('is-resizing');
+        for (const item of marqueeAnims) {
+          item.anim?.pause();
+        }
+      }
+      if (resizeFreezeTimer) window.clearTimeout(resizeFreezeTimer);
+      resizeFreezeTimer = window.setTimeout(() => {
+        resizeFreezeTimer = 0;
+        document.documentElement.classList.remove('is-resizing');
+        for (const item of marqueeAnims) {
+          if (item.inView && item.anim) item.anim.play();
+        }
+      }, 180);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    window.visualViewport?.addEventListener('resize', onResize, { passive: true });
+  }
+
   window.initMarquees = () => {
+    bindResizeFreeze();
+
     for (const selector of ['#home .ticker-track', '#contact .contact-end-track']) {
       const track = document.querySelector(selector);
       if (!track || track.dataset.loopReady) continue;
@@ -10,16 +49,17 @@
       const group = track.firstElementChild;
       if (!group) continue;
       const originals = [...group.children].map(child => child.cloneNode(true));
-      let animation;
+      const state = { anim: null, inView: true };
+      marqueeAnims.push(state);
       let previousWidth = 0;
-      let isInView = true;
       let rebuildTimer = 0;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       function build() {
         const viewportWidth = track.parentElement.clientWidth;
         if (!viewportWidth) return;
-        const progress = animation ? (animation.currentTime % animation.effect.getTiming().duration) / animation.effect.getTiming().duration : 0;
-        animation?.cancel();
+        const progress = state.anim ? (state.anim.currentTime % state.anim.effect.getTiming().duration) / state.anim.effect.getTiming().duration : 0;
+        state.anim?.cancel();
+        state.anim = null;
         group.replaceChildren(...originals.map(child => child.cloneNode(true)));
         const singleWidth = group.getBoundingClientRect().width;
         if (singleWidth > 0) {
@@ -42,19 +82,21 @@
         const distance = group.getBoundingClientRect().width;
         if (!reduced.matches && distance) {
           const duration = distance / 45 * 1000;
-          animation = track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${distance}px)` }], { duration, iterations: Infinity, easing: 'linear' });
-          animation.currentTime = progress * duration;
-          if (!isInView) animation.pause();
+          state.anim = track.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${distance}px)` }], { duration, iterations: Infinity, easing: 'linear' });
+          state.anim.currentTime = progress * duration;
+          if (!state.inView || document.documentElement.classList.contains('is-resizing')) {
+            state.anim.pause();
+          }
         }
         previousWidth = viewportWidth;
       }
       build();
       if (typeof IntersectionObserver !== 'undefined') {
         new IntersectionObserver(entries => {
-          isInView = entries[0]?.isIntersecting ?? true;
-          if (!animation) return;
-          if (isInView) animation.play();
-          else animation.pause();
+          state.inView = entries[0]?.isIntersecting ?? true;
+          if (!state.anim) return;
+          if (state.inView && !document.documentElement.classList.contains('is-resizing')) state.anim.play();
+          else state.anim.pause();
         }, { rootMargin: '120px 0px' }).observe(track.parentElement);
       }
       new ResizeObserver(() => {
@@ -64,15 +106,15 @@
         rebuildTimer = window.setTimeout(() => {
           rebuildTimer = 0;
           build();
-        }, 180);
+        }, 240);
       }).observe(track.parentElement);
       document.fonts?.ready.then(build);
       reduced.addEventListener('change', build);
     }
 
-    /* Pause decorative CSS animations while each section is offscreen */
+    /* Pause decorative & SVG CSS animations while each section is offscreen */
     if (typeof IntersectionObserver !== 'undefined') {
-      for (const secId of ['home', 'about', 'contact']) {
+      for (const secId of ['home', 'about', 'projects', 'contact', 'footer-root']) {
         const sec = document.getElementById(secId);
         if (!sec || sec.dataset.visObserved) continue;
         sec.dataset.visObserved = 'true';

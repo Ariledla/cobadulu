@@ -160,6 +160,15 @@
   transform: translate(0.75px, 0.25px);
 }
 
+#contact.is-offscreen .comment-count-border .comment-orbit-arcs,
+#contact.is-offscreen .comment-count-border .comment-orbit-dots,
+#contact.is-offscreen .comment-count-dot,
+html.is-resizing #contact .comment-count-border .comment-orbit-arcs,
+html.is-resizing #contact .comment-count-border .comment-orbit-dots,
+html.is-resizing #contact .comment-count-dot {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #contact .comment-count-border .comment-orbit-arcs,
   #contact .comment-count-border .comment-orbit-dots,

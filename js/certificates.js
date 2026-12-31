@@ -145,22 +145,47 @@
     if (rowH > 0) folder.style.setProperty('--about-row-lock-h', rowH + 'px');
   }
 
-  let resizeRaf = 0;
-  function queueSyncFolderLock() {
-    cancelAnimationFrame(resizeRaf);
-    resizeRaf = requestAnimationFrame(syncAboutFolderLock);
+  let resizeTimer = 0;
+  let folderSyncInited = false;
+  let lastAboutW = 0;
+
+  function queueSyncFolderLock(immediate) {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    if (immediate === true) {
+      resizeTimer = 0;
+      requestAnimationFrame(syncAboutFolderLock);
+      return;
+    }
+    resizeTimer = window.setTimeout(() => {
+      resizeTimer = 0;
+      requestAnimationFrame(syncAboutFolderLock);
+    }, 180);
   }
 
   function initFolderSync() {
+    if (folderSyncInited) return;
+    const about = document.getElementById('about');
+    if (!about || !about.querySelector('.about-journey-card')) return;
+    folderSyncInited = true;
+    lastAboutW = about.clientWidth;
     syncAboutFolderLock();
     if (document.fonts?.ready) {
-      document.fonts.ready.then(queueSyncFolderLock).catch(() => {});
+      document.fonts.ready.then(() => queueSyncFolderLock(true)).catch(() => {});
     }
-    window.addEventListener('resize', queueSyncFolderLock, { passive: true });
+    window.addEventListener('resize', () => {
+      const nextW = about.clientWidth;
+      if (Math.abs(nextW - lastAboutW) < 4) return;
+      lastAboutW = nextW;
+      queueSyncFolderLock(false);
+    }, { passive: true });
     if (typeof ResizeObserver === 'function') {
-      const ro = new ResizeObserver(queueSyncFolderLock);
-      const about = document.getElementById('about');
-      if (about) ro.observe(about);
+      const ro = new ResizeObserver(() => {
+        const nextW = about.clientWidth;
+        if (Math.abs(nextW - lastAboutW) < 4) return;
+        lastAboutW = nextW;
+        queueSyncFolderLock(false);
+      });
+      ro.observe(about);
     }
   }
 
