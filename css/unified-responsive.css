@@ -891,23 +891,25 @@
 
   #contact .comment-owner-badge {
     font-size: calc(9.5 * var(--u)) !important;
-    padding: calc(3 * var(--u)) calc(8 * var(--u)) !important;
-    gap: calc(3.5 * var(--u)) !important;
+    padding: calc(4 * var(--u)) calc(9 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)) !important;
+    gap: calc(4 * var(--u)) !important;
   }
 
   #contact .comment-owner-badge svg {
-    width: calc(9.5 * var(--u)) !important;
-    height: calc(9.5 * var(--u)) !important;
-    flex-basis: calc(9.5 * var(--u)) !important;
+    width: calc(8 * var(--u)) !important;
+    height: calc(8 * var(--u)) !important;
+    flex-basis: calc(8 * var(--u)) !important;
   }
 
   #contact .comment-pin-tag {
     font-size: calc(10.5 * var(--u)) !important;
+    gap: calc(3.5 * var(--u)) !important;
   }
 
   #contact .comment-pin-tag svg {
-    width: calc(10 * var(--u)) !important;
-    height: calc(10 * var(--u)) !important;
+    width: calc(11 * var(--u)) !important;
+    height: calc(11 * var(--u)) !important;
+    flex-basis: calc(11 * var(--u)) !important;
   }
 
   #contact .comment-date {
