@@ -793,27 +793,14 @@
   }
 
   #contact .comment-count {
+    --pill-h: calc(30 * var(--u));
+    --pill-inset: calc(4 * var(--u));
     min-width: calc(54 * var(--u)) !important;
-    height: calc(30 * var(--u)) !important;
-    min-height: calc(30 * var(--u)) !important;
+    height: var(--pill-h) !important;
+    min-height: var(--pill-h) !important;
     padding: 0 calc(14 * var(--u)) !important;
     gap: calc(6 * var(--u)) !important;
     font-size: calc(12.2 * var(--u)) !important;
-  }
-
-  #contact .comment-count-border {
-    inset: calc(2 * var(--u)) !important;
-    width: calc(100% - calc(4 * var(--u))) !important;
-    height: calc(100% - calc(4 * var(--u))) !important;
-  }
-
-  #contact .comment-count-border rect {
-    x: calc(2 * var(--u));
-    y: calc(2 * var(--u));
-    width: calc(100% - calc(4 * var(--u)));
-    height: calc(100% - calc(4 * var(--u)));
-    rx: calc(11 * var(--u));
-    ry: calc(11 * var(--u));
   }
 
   #contact .comment-count-border .comment-orbit-track {
@@ -829,9 +816,10 @@
   }
 
   #contact .comment-count-dot {
-    flex: 0 0 calc(6.5 * var(--u)) !important;
-    width: calc(6.5 * var(--u)) !important;
-    height: calc(6.5 * var(--u)) !important;
+    flex: 0 0 calc(7 * var(--u)) !important;
+    width: calc(7 * var(--u)) !important;
+    height: calc(7 * var(--u)) !important;
+    aspect-ratio: 1 / 1;
   }
 
   #contact .comments-empty {

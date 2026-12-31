@@ -207,13 +207,15 @@
 }
 
 #projects .p6-eng-pill {
+  --pill-h: 32px;
+  --pill-inset: 4px;
   position: relative !important;
   appearance: none !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 6px !important;
-  height: 32px !important;
+  height: var(--pill-h) !important;
   padding: 0 14px !important;
   border-radius: 999px !important;
   background: #003E25 !important;
@@ -224,12 +226,13 @@
   font-weight: 800 !important;
   line-height: 1 !important;
   letter-spacing: 0 !important;
-  font-variant-numeric: tabular-nums !important;
+  font-variant-numeric: normal !important;
   white-space: nowrap !important;
   cursor: pointer !important;
   overflow: visible !important;
   outline: none !important;
   box-shadow: none !important;
+  box-sizing: border-box !important;
   -webkit-tap-highlight-color: transparent !important;
   touch-action: manipulation !important;
   transition: background-color 140ms ease, color 140ms ease !important;
@@ -237,21 +240,24 @@
 
 #projects .p6-eng-pill > .p6-orbit-border {
   position: absolute !important;
-  inset: 2px !important;
-  width: calc(100% - 4px) !important;
-  height: calc(100% - 4px) !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
   pointer-events: none !important;
   overflow: visible !important;
   display: block !important;
+  shape-rendering: geometricPrecision !important;
 }
 
 #projects .p6-orbit-border rect {
-  x: 2px;
-  y: 2px;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
-  rx: 12px;
-  ry: 12px;
+  x: var(--pill-inset);
+  y: var(--pill-inset);
+  width: calc(100% - var(--pill-inset) * 2);
+  height: calc(100% - var(--pill-inset) * 2);
+  rx: calc(var(--pill-h) / 2 - var(--pill-inset));
+  ry: calc(var(--pill-h) / 2 - var(--pill-inset));
   fill: none;
   vector-effect: none !important;
 }
@@ -288,12 +294,29 @@
   z-index: 1 !important;
 }
 
+#projects .p6-eng-pill > span {
+  display: inline-block !important;
+  line-height: 1 !important;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  transform: translateY(0.35px);
+}
+
 #projects .p6-eng-pill > .p6-eng-icon {
   width: 14px !important;
   height: 14px !important;
   flex: 0 0 14px !important;
+  display: block !important;
   pointer-events: none !important;
   transition: stroke 160ms ease, fill 160ms ease;
+}
+
+#projects .p6-eng-like > .p6-eng-icon {
+  transform: translateY(0.35px);
+}
+
+#projects .p6-eng-comment > .p6-eng-icon {
+  transform: translateY(0.65px);
 }
 
 #projects .p6-eng-like.is-liked {
@@ -564,25 +587,12 @@
   }
 
   #projects .p6-eng-pill {
-    height: calc(32 * var(--u, 1px)) !important;
+    --pill-h: calc(32 * var(--u, 1px));
+    --pill-inset: calc(4 * var(--u, 1px));
+    height: var(--pill-h) !important;
     padding: 0 calc(14 * var(--u, 1px)) !important;
     gap: calc(6 * var(--u, 1px)) !important;
     font-size: calc(12 * var(--u, 1px)) !important;
-  }
-
-  #projects .p6-eng-pill > .p6-orbit-border {
-    inset: calc(2 * var(--u, 1px)) !important;
-    width: calc(100% - calc(4 * var(--u, 1px))) !important;
-    height: calc(100% - calc(4 * var(--u, 1px))) !important;
-  }
-
-  #projects .p6-orbit-border rect {
-    x: calc(2 * var(--u, 1px));
-    y: calc(2 * var(--u, 1px));
-    width: calc(100% - calc(4 * var(--u, 1px)));
-    height: calc(100% - calc(4 * var(--u, 1px)));
-    rx: calc(12 * var(--u, 1px));
-    ry: calc(12 * var(--u, 1px));
   }
 
   #projects .p6-orbit-track {
@@ -751,14 +761,11 @@
   }
 
   #projects .p6-eng-pill {
-    height: 30px !important;
+    --pill-h: 30px;
+    --pill-inset: 4px;
+    height: var(--pill-h) !important;
     padding: 0 12px !important;
     font-size: 11.5px !important;
-  }
-
-  #projects .p6-orbit-border rect {
-    rx: 11px;
-    ry: 11px;
   }
 
   #projects .p6-eng-pill > .p6-eng-icon {

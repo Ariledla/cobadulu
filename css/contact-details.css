@@ -55,6 +55,8 @@
 }
 
 #contact .comment-count {
+  --pill-h: 30px;
+  --pill-inset: 4px;
   position: relative !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -63,19 +65,20 @@
   flex: 0 0 auto !important;
   width: auto !important;
   min-width: 54px !important;
-  height: 30px !important;
-  min-height: 30px !important;
+  height: var(--pill-h) !important;
+  min-height: var(--pill-h) !important;
   padding: 0 14px !important;
   background: #003E25 !important;
   border: 0 !important;
   border-radius: 999px !important;
   box-shadow: none !important;
+  box-sizing: border-box !important;
   color: #FFFFFF !important;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-family: "Manrope", Arial, sans-serif !important;
   font-size: 12.5px !important;
   font-weight: 800 !important;
   line-height: 1 !important;
-  font-variant-numeric: tabular-nums !important;
+  font-variant-numeric: normal !important;
   white-space: nowrap !important;
   overflow: visible !important;
 }
@@ -87,21 +90,24 @@
 
 #contact .comment-count-border {
   position: absolute !important;
-  inset: 2px !important;
-  width: calc(100% - 4px) !important;
-  height: calc(100% - 4px) !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
   pointer-events: none !important;
   overflow: visible !important;
   display: block !important;
+  shape-rendering: geometricPrecision !important;
 }
 
 #contact .comment-count-border rect {
-  x: 2px;
-  y: 2px;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
-  rx: 11px;
-  ry: 11px;
+  x: var(--pill-inset);
+  y: var(--pill-inset);
+  width: calc(100% - var(--pill-inset) * 2);
+  height: calc(100% - var(--pill-inset) * 2);
+  rx: calc(var(--pill-h) / 2 - var(--pill-inset));
+  ry: calc(var(--pill-h) / 2 - var(--pill-inset));
   fill: none !important;
   vector-effect: none !important;
 }
@@ -133,9 +139,10 @@
   position: relative !important;
   z-index: 1 !important;
   display: block !important;
-  flex: 0 0 6.5px !important;
-  width: 6.5px !important;
-  height: 6.5px !important;
+  flex: 0 0 7px !important;
+  width: 7px !important;
+  height: 7px !important;
+  aspect-ratio: 1 / 1;
   border-radius: 50% !important;
   background-color: #FFFFFF;
   animation: commentDotCycle 2.4s ease-in-out infinite !important;
@@ -147,6 +154,9 @@
   display: inline-block !important;
   color: #FFFFFF !important;
   line-height: 1 !important;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  transform: translateY(0.25px);
 }
 
 @media (prefers-reduced-motion: reduce) {

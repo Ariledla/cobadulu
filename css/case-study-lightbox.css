@@ -765,6 +765,8 @@
 }
 
 .cs-orbit-count {
+  --pill-h: 30px;
+  --pill-inset: 4px;
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -772,37 +774,41 @@
   gap: 6px;
   flex: 0 0 auto;
   min-width: 54px;
-  height: 30px;
+  height: var(--pill-h);
   padding: 0 14px;
   background: #003E25;
   border-radius: 999px;
+  box-sizing: border-box;
   color: #FFFFFF;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: "Manrope", Arial, sans-serif;
   font-size: 12.5px;
   font-weight: 800;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
   white-space: nowrap;
   overflow: visible;
 }
 
 .cs-orbit-border {
   position: absolute;
-  inset: 2px;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   pointer-events: none;
   overflow: visible;
   display: block;
+  shape-rendering: geometricPrecision;
 }
 
 .cs-orbit-border rect {
-  x: 2px;
-  y: 2px;
-  width: calc(100% - 4px);
-  height: calc(100% - 4px);
-  rx: 11px;
-  ry: 11px;
+  x: var(--pill-inset);
+  y: var(--pill-inset);
+  width: calc(100% - var(--pill-inset) * 2);
+  height: calc(100% - var(--pill-inset) * 2);
+  rx: calc(var(--pill-h) / 2 - var(--pill-inset));
+  ry: calc(var(--pill-h) / 2 - var(--pill-inset));
   fill: none;
   vector-effect: none !important;
 }
@@ -837,9 +843,10 @@
   position: relative;
   z-index: 1;
   display: block;
-  flex: 0 0 6.5px;
-  width: 6.5px;
-  height: 6.5px;
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   background-color: #FFFFFF;
   animation: csDotCycle 2.4s ease-in-out infinite;
@@ -851,38 +858,39 @@
   display: inline-block;
   color: #FFFFFF;
   line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  transform: translateY(0.5px);
 }
 
 /* Orbit-style Interactive Like Pill inside M08 Header (matching Contact orbit pill, without orange dot) */
 .cs-m08-like {
+  --pill-h: 36px;
+  --pill-inset: 4px;
   position: relative;
   appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 36px;
+  height: var(--pill-h);
   padding: 0 15px;
   border-radius: 999px;
   background: #003E25;
   border: 0;
+  box-sizing: border-box;
   color: #FFFFFF;
   font-family: "Manrope", Arial, sans-serif;
   font-size: 12.5px;
   font-weight: 800;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: normal;
   white-space: nowrap;
   cursor: pointer;
   overflow: visible;
   outline: none !important;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 140ms ease, color 140ms ease;
-}
-
-.cs-m08-like > .cs-orbit-border rect {
-  rx: 14px;
-  ry: 14px;
 }
 
 .cs-m08-like-icon,
@@ -894,12 +902,25 @@
   justify-content: center;
 }
 
+.cs-m08-like-icon {
+  line-height: 0;
+}
+
+.cs-m08-like-num {
+  display: inline-block;
+  line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  transform: translateY(0.5px);
+}
+
 .cs-m08-like-icon svg {
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
   display: block;
   pointer-events: none;
+  transform: translateY(-0.25px);
   transition: stroke 160ms ease, fill 160ms ease;
 }
 
@@ -1612,8 +1633,10 @@
   }
 
   .cs-m08-like {
-    height: 34px;
-    padding: 0 10px;
+    --pill-h: 34px;
+    --pill-inset: 4px;
+    height: var(--pill-h);
+    padding: 0 13px;
     font-size: 12px;
   }
 
