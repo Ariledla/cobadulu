@@ -8,7 +8,8 @@
   'use strict';
 
   const STORAGE_PREFIX = 'portfolioWorkEngagement_v1_';
-  const PROFILE_STORAGE_KEY = 'portfolioVisitorProfile_v1';
+  const PROFILE_STORAGE_KEY = 'portfolioVisitorProfile_v2';
+  try { localStorage.removeItem('portfolioVisitorProfile_v1'); } catch {}
 
   const HEART_FILL = '<svg viewBox="0 0 24 24" fill="#FD6325" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35Z"/></svg>';
   const HEART_OUTLINE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 20.6l-1.35-1.23C5.8 14.95 2.6 12.05 2.6 8.5 2.6 5.65 4.82 3.5 7.6 3.5c1.62 0 3.18.78 4.4 2.05 1.22-1.27 2.78-2.05 4.4-2.05 2.78 0 5 2.15 5 5 0 3.55-3.2 6.45-8.05 10.87L12 20.6Z"/></svg>';

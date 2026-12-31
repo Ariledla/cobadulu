@@ -6,18 +6,25 @@
 
 (() => {
 
-  const LEGACY_STORAGE_KEY =
-    "portfolioContactMessages";
+  const LEGACY_STORAGE_KEYS = [
+    "portfolioContactMessages",
+    "portfolioContactMessages_v2"
+  ];
+
+  const LEGACY_PROFILE_KEYS = [
+    "portfolioVisitorProfile_v1"
+  ];
 
   const STORAGE_KEY =
-    "portfolioContactMessages_v2";
+    "portfolioContactMessages_v3";
 
   const PROFILE_STORAGE_KEY =
-    "portfolioVisitorProfile_v1";
+    "portfolioVisitorProfile_v2";
 
-  /* One-time cleanup of old demo/test messages */
+  /* One-time cleanup of old demo/test messages & test profile lock */
   try {
-    localStorage.removeItem(LEGACY_STORAGE_KEY);
+    LEGACY_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
+    LEGACY_PROFILE_KEYS.forEach(k => localStorage.removeItem(k));
   } catch {}
 
   function loadLockedProfile() {
@@ -1963,6 +1970,7 @@
 
       nameInput.value = profile.name;
       nameInput.readOnly = true;
+      nameInput.tabIndex = -1;
       nameInput.classList.add("is-profile-locked");
 
       initialsInput.value = profile.initials;

@@ -364,6 +364,9 @@
   background: #EFE6D1 !important;
   color: #003E25 !important;
   cursor: default !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
   opacity: 1 !important;
   -webkit-text-fill-color: #003E25 !important;
 }
