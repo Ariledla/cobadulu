@@ -455,30 +455,43 @@
     line-height: 1.6 !important;
   }
 
-  /* CONTACT: normal document flow (zero translateY(-60px) overlap!),
-     proportional 2D scaling across every laptop, monitor, & ultrawide */
+  /* CONTACT: exact Monitor U27 full-frame composition across every monitor,
+     laptop (incl. 3:2 Surface), & tablet landscape — marquee cleanly below
+     navbar (zero FAQ leak), LET'S CONNECT flush top-aligned with right panel */
   #contact {
     --contact-unit: var(--u);
+    scroll-margin-top: 0 !important;
+  }
+
+  #contact.slide {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(100svh - calc(98 * var(--u))) !important;
+    padding: calc(var(--nav-h) + calc(6 * var(--u))) 0 0 !important;
   }
 
   #contact .contact-end-marquee {
     transform: none !important;
-    margin: 0 0 calc(24 * var(--u)) 0 !important;
+    margin: 0 !important;
   }
 
   #contact .contact-shell {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
     transform: none !important;
-    padding: 0 0 calc(38 * var(--u)) !important;
+    padding: calc(14 * var(--u)) 0 calc(18 * var(--u)) !important;
   }
 
   #contact .contact-layout {
     display: grid !important;
     grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr) !important;
     gap: calc(32 * var(--u)) !important;
-    align-items: center !important;
+    align-items: start !important;
   }
 
   #contact .contact-title {
+    margin: calc(-4 * var(--u)) 0 0 !important;
     font-size: calc(62 * var(--u)) !important;
     line-height: 0.95 !important;
   }
@@ -667,7 +680,7 @@
   }
 
   #contact .contact-right {
-    padding: 2px 8px 8px 0 !important;
+    padding: 0 8px 8px 0 !important;
     overflow: visible !important;
   }
 
@@ -712,13 +725,13 @@
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: calc(13 * var(--u)) !important;
-    min-height: calc(395 * var(--u)) !important;
+    min-height: calc(384 * var(--u)) !important;
   }
 
   #contact .message-compose,
   #contact .message-comments {
     min-width: 0 !important;
-    min-height: calc(395 * var(--u)) !important;
+    min-height: calc(384 * var(--u)) !important;
     height: auto !important;
     padding: calc(12 * var(--u)) calc(13 * var(--u)) !important;
     border-radius: calc(9 * var(--u)) !important;
@@ -1169,20 +1182,38 @@
     line-height: 1.55 !important;
   }
 
-  /* CONTACT: tidy stacked top + side-by-side Compose & Comments on bottom */
+  /* CONTACT: U27 full-frame marquee-below-navbar + centered content on Tablet */
+  #contact {
+    scroll-margin-top: 0 !important;
+  }
+
+  #contact.slide {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(100svh - 174px) !important;
+    padding: calc(var(--nav-h) + 6px) 0 0 !important;
+  }
+
   #contact .contact-end-marquee {
     transform: none !important;
-    margin: 0 0 26px 0 !important;
+    margin: 0 !important;
   }
 
   #contact .contact-shell {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
     transform: none !important;
-    padding: 0 0 48px !important;
+    padding: 24px 0 32px !important;
   }
 
   #contact .contact-layout {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 28px !important;
+    gap: 24px !important;
+  }
+
+  #contact .contact-title {
+    margin-top: 0 !important;
   }
 
   #contact .contact-list {
