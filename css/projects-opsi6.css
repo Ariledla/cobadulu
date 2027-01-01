@@ -185,20 +185,25 @@
   min-width: 0 !important;
 }
 
-/* Orbit-style dark green pills (matching Contact orbit pill, without center orange dot) */
-@keyframes p6OrbitArcs {
-  from { stroke-dashoffset: 10.5; }
-  to   { stroke-dashoffset: -39.5; }
+/* Solid dark-green interactive pills: 3s green hold -> brief slow-mo orange pulse -> green */
+@keyframes p6PillOrangePulse {
+  0%, 66.7%, 100% {
+    background-color: #003E25;
+  }
+  79%, 85.5% {
+    background-color: #FD6325;
+  }
 }
 
-@keyframes p6OrbitArcsWide {
-  from { stroke-dashoffset: 13; }
-  to   { stroke-dashoffset: -37; }
-}
-
-@keyframes p6OrbitDots {
-  from { stroke-dashoffset: -35; }
-  to   { stroke-dashoffset: -85; }
+@keyframes p6LikedHeartPulse {
+  0%, 66.7%, 100% {
+    fill: #FD6325;
+    stroke: #FD6325;
+  }
+  79%, 85.5% {
+    fill: #FFFFFF;
+    stroke: #FFFFFF;
+  }
 }
 
 #projects .p6-engage {
@@ -213,7 +218,6 @@
 
 #projects .p6-eng-pill {
   --pill-h: 32px;
-  --pill-inset: 4px;
   position: relative !important;
   appearance: none !important;
   display: inline-flex !important;
@@ -221,9 +225,9 @@
   justify-content: center !important;
   gap: 6px !important;
   height: var(--pill-h) !important;
-  padding: 0 14px !important;
+  padding: 0 13px !important;
   border-radius: 999px !important;
-  background: #003E25 !important;
+  background-color: #003E25;
   border: 0 !important;
   color: #FFFFFF !important;
   font-family: "Manrope", Arial, sans-serif !important;
@@ -240,63 +244,12 @@
   box-sizing: border-box !important;
   -webkit-tap-highlight-color: transparent !important;
   touch-action: manipulation !important;
-  transition: background-color 140ms ease, color 140ms ease !important;
+  transition: background-color 180ms ease;
+  animation: p6PillOrangePulse 4.5s ease-in-out infinite;
 }
 
 #projects .p6-eng-pill > .p6-orbit-border {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  pointer-events: none !important;
-  overflow: visible !important;
-  display: block !important;
-  shape-rendering: geometricPrecision !important;
-}
-
-#projects .p6-orbit-border rect {
-  x: var(--pill-inset);
-  y: var(--pill-inset);
-  width: calc(100% - var(--pill-inset) * 2);
-  height: calc(100% - var(--pill-inset) * 2);
-  rx: calc(var(--pill-h) / 2 - var(--pill-inset));
-  ry: calc(var(--pill-h) / 2 - var(--pill-inset));
-  fill: none;
-  vector-effect: none !important;
-}
-
-#projects .p6-orbit-track {
-  stroke: rgba(255, 255, 255, 0.22);
-  stroke-width: 1px;
-  transition: stroke 160ms ease;
-}
-
-#projects .p6-orbit-arcs {
-  stroke: #FFFFFF;
-  stroke-width: 1.65px;
-  stroke-linecap: round;
-  stroke-dasharray: 41 9;
-  stroke-dashoffset: 10.5;
-  animation: p6OrbitArcs 3.6s linear infinite;
-  transition: stroke 160ms ease;
-}
-
-#projects .p6-eng-comment .p6-orbit-arcs {
-  stroke-dasharray: 46 4;
-  stroke-dashoffset: 13;
-  animation-name: p6OrbitArcsWide;
-}
-
-#projects .p6-orbit-dots {
-  stroke: #FFFFFF;
-  stroke-width: 2.5px;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 49.9;
-  stroke-dashoffset: -35;
-  animation: p6OrbitDots 3.6s linear infinite;
-  transition: stroke 160ms ease;
+  display: none !important;
 }
 
 #projects .p6-eng-pill > .p6-eng-icon,
@@ -310,7 +263,6 @@
   line-height: 1 !important;
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
-  transform: translateY(0.35px);
 }
 
 #projects .p6-eng-pill > .p6-eng-icon {
@@ -327,22 +279,23 @@
 }
 
 #projects .p6-eng-comment > .p6-eng-icon {
-  transform: translateY(0.65px);
+  transform: translateY(0.3px);
 }
 
 #projects .p6-eng-like.is-liked {
-  background: #003E25 !important;
   color: #FFFFFF !important;
 }
 
 #projects .p6-eng-like.is-liked > .p6-eng-icon {
-  fill: #FD6325 !important;
-  stroke: #FD6325 !important;
+  fill: #FD6325;
+  stroke: #FD6325;
+  animation: p6LikedHeartPulse 4.5s ease-in-out infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
   #projects .project-tile.pc-active .p6-eng-pill:hover {
-    background: #FD6325 !important;
+    animation: none !important;
+    background-color: #FD6325 !important;
     color: #FFFFFF !important;
   }
 
@@ -351,23 +304,16 @@
   }
 
   #projects .project-tile.pc-active .p6-eng-like.is-liked:hover > .p6-eng-icon {
+    animation: none !important;
     fill: #FFFFFF !important;
-    stroke: #FFFFFF !important;
-  }
-
-  #projects .project-tile.pc-active .p6-eng-pill:hover .p6-orbit-track {
-    stroke: rgba(255, 255, 255, 0.3) !important;
-  }
-
-  #projects .project-tile.pc-active .p6-eng-pill:hover .p6-orbit-arcs,
-  #projects .project-tile.pc-active .p6-eng-pill:hover .p6-orbit-dots {
     stroke: #FFFFFF !important;
   }
 }
 
 #projects .p6-eng-pill:active,
 #projects .p6-eng-like.is-liked:active {
-  background: #FD6325 !important;
+  animation: none !important;
+  background-color: #FD6325 !important;
   color: #FFFFFF !important;
 }
 
@@ -376,29 +322,23 @@
 }
 
 #projects .p6-eng-like.is-liked:active > .p6-eng-icon {
+  animation: none !important;
   fill: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
 
-#projects .p6-eng-pill:active .p6-orbit-track {
-  stroke: rgba(255, 255, 255, 0.3) !important;
-}
-
-#projects .p6-eng-pill:active .p6-orbit-arcs,
-#projects .p6-eng-pill:active .p6-orbit-dots {
-  stroke: #FFFFFF !important;
-}
-
-#projects.is-offscreen .p6-orbit-arcs,
-#projects.is-offscreen .p6-orbit-dots,
-#projects .project-tile:not(.pc-active) .p6-orbit-arcs,
-#projects .project-tile:not(.pc-active) .p6-orbit-dots {
+#projects.is-offscreen .p6-eng-pill,
+#projects.is-offscreen .p6-eng-like.is-liked > .p6-eng-icon,
+#projects .project-tile:not(.pc-active) .p6-eng-pill,
+#projects .project-tile:not(.pc-active) .p6-eng-like.is-liked > .p6-eng-icon,
+html.is-resizing #projects .p6-eng-pill,
+html.is-resizing #projects .p6-eng-like.is-liked > .p6-eng-icon {
   animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #projects .p6-orbit-arcs,
-  #projects .p6-orbit-dots {
+  #projects .p6-eng-pill,
+  #projects .p6-eng-like.is-liked > .p6-eng-icon {
     animation: none !important;
   }
 }
@@ -616,24 +556,11 @@
   }
 
   #projects .p6-eng-pill {
-    --pill-h: calc(32 * var(--u, 1px));
-    --pill-inset: calc(4 * var(--u, 1px));
+    --pill-h: round(nearest, calc(32 * var(--u, 1px)), 2px);
     height: var(--pill-h) !important;
-    padding: 0 calc(14 * var(--u, 1px)) !important;
+    padding: 0 calc(13 * var(--u, 1px)) !important;
     gap: calc(6 * var(--u, 1px)) !important;
     font-size: calc(12 * var(--u, 1px)) !important;
-  }
-
-  #projects .p6-orbit-track {
-    stroke-width: calc(1 * var(--u, 1px));
-  }
-
-  #projects .p6-orbit-arcs {
-    stroke-width: calc(1.65 * var(--u, 1px));
-  }
-
-  #projects .p6-orbit-dots {
-    stroke-width: calc(2.5 * var(--u, 1px));
   }
 
   #projects .p6-eng-pill > .p6-eng-icon {
@@ -791,7 +718,6 @@
 
   #projects .p6-eng-pill {
     --pill-h: 30px;
-    --pill-inset: 4px;
     height: var(--pill-h) !important;
     padding: 0 12px !important;
     font-size: 11.5px !important;

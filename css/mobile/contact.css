@@ -660,7 +660,7 @@
 
     background: var(--card);
 
-    border: 1.5px solid var(--green);
+    border: 2.2px solid #003E25;
     border-radius: 8px;
   }
 
@@ -745,7 +745,7 @@
 
     background: #FFFFFF;
 
-    border: 1.5px solid var(--green);
+    border: 2px solid #003E25;
     border-radius: 6px;
 
     color: var(--green);
@@ -803,7 +803,7 @@
 
     background: var(--profile);
 
-    border: 1.5px solid var(--green);
+    border: 2px solid #003E25;
     border-radius: 8px;
 
     animation: none;

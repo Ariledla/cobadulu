@@ -818,32 +818,32 @@ html.is-resizing #footer-root *::after {
   }
 
   #contact .comment-count {
-    --pill-h: calc(30 * var(--u));
-    --pill-inset: calc(4 * var(--u));
-    min-width: calc(54 * var(--u)) !important;
+    --pill-h: round(nearest, calc(30 * var(--u)), 2px);
+    --pill-inset: round(nearest, calc(4 * var(--u)), 1px);
+    min-width: round(nearest, calc(54 * var(--u)), 2px) !important;
     height: var(--pill-h) !important;
     min-height: var(--pill-h) !important;
-    padding: 0 calc(14 * var(--u)) !important;
+    padding: 0 calc(13.2 * var(--u)) 0 calc(14.8 * var(--u)) !important;
     gap: calc(6 * var(--u)) !important;
     font-size: calc(12.2 * var(--u)) !important;
   }
 
   #contact .comment-count-border .comment-orbit-track {
-    stroke-width: calc(1 * var(--u)) !important;
+    stroke-width: 1px !important;
   }
 
   #contact .comment-count-border .comment-orbit-arcs {
-    stroke-width: calc(1.65 * var(--u)) !important;
+    stroke-width: round(nearest, calc(1.7 * var(--u)), 0.2px) !important;
   }
 
   #contact .comment-count-border .comment-orbit-dots {
-    stroke-width: calc(2.5 * var(--u)) !important;
+    stroke-width: round(nearest, calc(2.5 * var(--u)), 0.2px) !important;
   }
 
   #contact .comment-count-dot {
-    flex: 0 0 calc(7 * var(--u)) !important;
-    width: calc(7 * var(--u)) !important;
-    height: calc(7 * var(--u)) !important;
+    flex: 0 0 round(nearest, calc(7.2 * var(--u)), 2px) !important;
+    width: round(nearest, calc(7.2 * var(--u)), 2px) !important;
+    height: round(nearest, calc(7.2 * var(--u)), 2px) !important;
     aspect-ratio: 1 / 1;
   }
 

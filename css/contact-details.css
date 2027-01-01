@@ -67,7 +67,7 @@
   min-width: 54px !important;
   height: var(--pill-h) !important;
   min-height: var(--pill-h) !important;
-  padding: 0 14px !important;
+  padding: 0 13.4px 0 14.6px !important;
   background: #003E25 !important;
   border: 0 !important;
   border-radius: 999px !important;
@@ -119,7 +119,7 @@
 
 #contact .comment-count-border .comment-orbit-arcs {
   stroke: #FFFFFF !important;
-  stroke-width: 1.65px !important;
+  stroke-width: 1.8px !important;
   stroke-linecap: round !important;
   stroke-dasharray: 41 9 !important;
   stroke-dashoffset: 10.5;
@@ -139,13 +139,13 @@
   position: relative !important;
   z-index: 1 !important;
   display: block !important;
-  flex: 0 0 7px !important;
-  width: 7px !important;
-  height: 7px !important;
+  flex: 0 0 8px !important;
+  width: 8px !important;
+  height: 8px !important;
   aspect-ratio: 1 / 1;
   border-radius: 50% !important;
   background-color: #FFFFFF;
-  transform: translate(0.75px, 0.5px);
+  transform: none !important;
   animation: commentDotCycle 2.4s ease-in-out infinite !important;
 }
 
@@ -157,7 +157,7 @@
   line-height: 1 !important;
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
-  transform: translate(0.75px, 0.25px);
+  transform: none !important;
 }
 
 #contact.is-offscreen .comment-count-border .comment-orbit-arcs,

@@ -791,7 +791,7 @@
   flex: 0 0 auto;
   min-width: 54px;
   height: var(--pill-h);
-  padding: 0 14px;
+  padding: 0 13.5px 0 14.5px;
   background: #003E25;
   border-radius: 999px;
   box-sizing: border-box;
@@ -837,7 +837,7 @@
 
 .cs-orbit-arcs {
   stroke: #FFFFFF;
-  stroke-width: 1.65px;
+  stroke-width: 1.8px;
   stroke-linecap: round;
   stroke-dasharray: 41 9;
   stroke-dashoffset: 10.5;
@@ -859,13 +859,13 @@
   position: relative;
   z-index: 1;
   display: block;
-  flex: 0 0 7px;
-  width: 7px;
-  height: 7px;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background-color: #FFFFFF;
-  transform: translate(0.35px, 0.5px);
+  transform: none;
   animation: csDotCycle 2.4s ease-in-out infinite;
 }
 
@@ -877,13 +877,32 @@
   line-height: 1;
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
-  transform: translate(0.35px, 0.5px);
+  transform: translateY(0.45px);
 }
 
-/* Orbit-style Interactive Like Pill inside M08 Header (matching Contact orbit pill, without orange dot) */
+/* Solid dark-green Like Pill inside M08 Header (no orbit ring; 3s green -> slow-mo orange pulse -> green) */
+@keyframes csLikeOrangePulse {
+  0%, 66.7%, 100% {
+    background-color: #003E25;
+  }
+  79%, 85.5% {
+    background-color: #FD6325;
+  }
+}
+
+@keyframes csLikedHeartPulse {
+  0%, 66.7%, 100% {
+    fill: #FD6325;
+    stroke: #FD6325;
+  }
+  79%, 85.5% {
+    fill: #FFFFFF;
+    stroke: #FFFFFF;
+  }
+}
+
 .cs-m08-like {
   --pill-h: 36px;
-  --pill-inset: 4px;
   position: relative;
   appearance: none;
   display: inline-flex;
@@ -891,9 +910,9 @@
   justify-content: center;
   gap: 6px;
   height: var(--pill-h);
-  padding: 0 15px;
+  padding: 0 14px;
   border-radius: 999px;
-  background: #003E25;
+  background-color: #003E25;
   border: 0;
   box-sizing: border-box;
   color: #FFFFFF;
@@ -907,7 +926,12 @@
   overflow: visible;
   outline: none !important;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 180ms ease;
+  animation: csLikeOrangePulse 4.5s ease-in-out infinite;
+}
+
+.cs-m08-like > .cs-orbit-border {
+  display: none !important;
 }
 
 .cs-m08-like-icon,
@@ -928,7 +952,7 @@
   line-height: 1;
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
-  transform: translateY(0.5px);
+  transform: none;
 }
 
 .cs-m08-like-icon svg {
@@ -937,24 +961,25 @@
   flex: 0 0 14px;
   display: block;
   pointer-events: none;
-  transform: translateY(-0.25px);
+  transform: none;
   transition: stroke 160ms ease, fill 160ms ease;
 }
 
 .cs-m08-like.is-liked {
-  background: #003E25;
   color: #FFFFFF;
 }
 
 .cs-m08-like.is-liked .cs-m08-like-icon svg {
   fill: #FD6325;
   stroke: #FD6325;
+  animation: csLikedHeartPulse 4.5s ease-in-out infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cs-m08-like:hover,
   .cs-m08-like.is-liked:hover {
-    background: #FD6325;
+    animation: none;
+    background-color: #FD6325;
     color: #FFFFFF;
   }
 
@@ -963,23 +988,16 @@
   }
 
   .cs-m08-like.is-liked:hover .cs-m08-like-icon svg {
+    animation: none;
     fill: #FFFFFF;
-    stroke: #FFFFFF;
-  }
-
-  .cs-m08-like:hover .cs-orbit-track {
-    stroke: rgba(255, 255, 255, 0.3);
-  }
-
-  .cs-m08-like:hover .cs-orbit-arcs,
-  .cs-m08-like:hover .cs-orbit-dots {
     stroke: #FFFFFF;
   }
 }
 
 .cs-m08-like:active,
 .cs-m08-like.is-liked:active {
-  background: #FD6325;
+  animation: none;
+  background-color: #FD6325;
   color: #FFFFFF;
 }
 
@@ -988,16 +1006,8 @@
 }
 
 .cs-m08-like.is-liked:active .cs-m08-like-icon svg {
+  animation: none;
   fill: #FFFFFF;
-  stroke: #FFFFFF;
-}
-
-.cs-m08-like:active .cs-orbit-track {
-  stroke: rgba(255, 255, 255, 0.3);
-}
-
-.cs-m08-like:active .cs-orbit-arcs,
-.cs-m08-like:active .cs-orbit-dots {
   stroke: #FFFFFF;
 }
 
@@ -1670,7 +1680,6 @@
 
   .cs-m08-like {
     --pill-h: 34px;
-    --pill-inset: 4px;
     height: var(--pill-h);
     padding: 0 13px;
     font-size: 12px;
@@ -1697,7 +1706,9 @@
 
   .cs-orbit-arcs,
   .cs-orbit-dots,
-  .cs-orbit-dot {
+  .cs-orbit-dot,
+  .cs-m08-like,
+  .cs-m08-like.is-liked .cs-m08-like-icon svg {
     animation: none !important;
   }
 }
