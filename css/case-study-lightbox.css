@@ -881,13 +881,24 @@
 }
 
 /* Solid dark-green Like Pill inside M08 Header (no orbit ring; 3s green -> slow-mo orange pulse -> green) */
+@property --cs-like-pulse-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #003E25;
+}
+
 @keyframes csLikeOrangePulse {
   0%, 66.7%, 100% {
-    background-color: #003E25;
+    --cs-like-pulse-bg: #003E25;
   }
   79%, 85.5% {
-    background-color: #FD6325;
+    --cs-like-pulse-bg: #FD6325;
   }
+}
+
+.cs-m08-head {
+  --cs-like-pulse-bg: #003E25;
+  animation: csLikeOrangePulse 4.5s ease-in-out infinite;
 }
 
 .cs-m08-like {
@@ -901,7 +912,7 @@
   height: var(--pill-h);
   padding: 0 14px;
   border-radius: 999px;
-  background-color: #003E25;
+  background-color: var(--cs-like-pulse-bg, #003E25);
   border: 0;
   box-sizing: border-box;
   color: #FFFFFF;
@@ -915,8 +926,6 @@
   overflow: visible;
   outline: none !important;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 180ms ease;
-  animation: csLikeOrangePulse 4.5s ease-in-out infinite;
 }
 
 .cs-m08-like > .cs-orbit-border {
@@ -955,7 +964,6 @@
 }
 
 .cs-m08-like.is-liked {
-  animation: none;
   background-color: #FD6325;
   color: #FFFFFF;
 }
@@ -968,7 +976,6 @@
 @media (hover: hover) and (pointer: fine) {
   .cs-m08-like:hover,
   .cs-m08-like.is-liked:hover {
-    animation: none;
     background-color: #FD6325;
     color: #FFFFFF;
   }
@@ -985,7 +992,6 @@
 
 .cs-m08-like:active,
 .cs-m08-like.is-liked:active {
-  animation: none;
   background-color: #FD6325;
   color: #FFFFFF;
 }
@@ -1695,7 +1701,7 @@
   .cs-orbit-arcs,
   .cs-orbit-dots,
   .cs-orbit-dot,
-  .cs-m08-like {
+  .cs-m08-head {
     animation: none !important;
   }
 }

@@ -185,17 +185,25 @@
   min-width: 0 !important;
 }
 
-/* Solid dark-green interactive pills: 3s green hold -> brief slow-mo orange pulse -> green */
+/* Shared animated color clock on .p6-engage so Like & Comment pills ALWAYS pulse in exact sync
+   (even after hover, active tap, or Like -> Unlike). */
+@property --p6-pulse-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #003E25;
+}
+
 @keyframes p6PillOrangePulse {
   0%, 66.7%, 100% {
-    background-color: #003E25;
+    --p6-pulse-bg: #003E25;
   }
   79%, 85.5% {
-    background-color: #FD6325;
+    --p6-pulse-bg: #FD6325;
   }
 }
 
 #projects .p6-engage {
+  --p6-pulse-bg: #003E25;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
@@ -203,6 +211,7 @@
   margin: 0 !important;
   padding: 0 !important;
   min-width: 0 !important;
+  animation: p6PillOrangePulse 4.5s ease-in-out infinite;
 }
 
 #projects .p6-eng-pill {
@@ -216,7 +225,7 @@
   height: var(--pill-h) !important;
   padding: 0 13px !important;
   border-radius: 999px !important;
-  background-color: #003E25;
+  background-color: var(--p6-pulse-bg, #003E25);
   border: 0 !important;
   color: #FFFFFF !important;
   font-family: "Manrope", Arial, sans-serif !important;
@@ -233,8 +242,6 @@
   box-sizing: border-box !important;
   -webkit-tap-highlight-color: transparent !important;
   touch-action: manipulation !important;
-  transition: background-color 180ms ease;
-  animation: p6PillOrangePulse 4.5s ease-in-out infinite;
 }
 
 #projects .p6-eng-pill > .p6-orbit-border {
@@ -272,20 +279,17 @@
 }
 
 #projects .p6-eng-like.is-liked {
-  animation: none !important;
   background-color: #FD6325 !important;
   color: #FFFFFF !important;
 }
 
 #projects .p6-eng-like.is-liked > .p6-eng-icon {
-  animation: none !important;
   fill: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
   #projects .project-tile.pc-active .p6-eng-pill:hover {
-    animation: none !important;
     background-color: #FD6325 !important;
     color: #FFFFFF !important;
   }
@@ -302,7 +306,6 @@
 
 #projects .p6-eng-pill:active,
 #projects .p6-eng-like.is-liked:active {
-  animation: none !important;
   background-color: #FD6325 !important;
   color: #FFFFFF !important;
 }
@@ -316,14 +319,14 @@
   stroke: #FFFFFF !important;
 }
 
-#projects.is-offscreen .p6-eng-pill,
-#projects .project-tile:not(.pc-active) .p6-eng-pill,
-html.is-resizing #projects .p6-eng-pill {
+#projects.is-offscreen .p6-engage,
+#projects .project-tile:not(.pc-active) .p6-engage,
+html.is-resizing #projects .p6-engage {
   animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #projects .p6-eng-pill {
+  #projects .p6-engage {
     animation: none !important;
   }
 }
