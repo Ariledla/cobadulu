@@ -873,7 +873,7 @@ html.is-resizing #footer-root *::after {
   #contact .comment-card {
     grid-template-columns: calc(38 * var(--u)) minmax(0, 1fr) !important;
     gap: calc(10 * var(--u)) !important;
-    padding: calc(10 * var(--u)) calc(12 * var(--u)) !important;
+    padding: calc(10.5 * var(--u)) calc(12 * var(--u)) calc(13.5 * var(--u)) !important;
     border-radius: calc(12 * var(--u)) !important;
   }
 
@@ -889,13 +889,13 @@ html.is-resizing #footer-root *::after {
   }
 
   #contact .comment-owner-check svg {
-    width: calc(8.5 * var(--u)) !important;
-    height: calc(8.5 * var(--u)) !important;
+    width: calc(9 * var(--u)) !important;
+    height: calc(9 * var(--u)) !important;
   }
 
   #contact .comment-header {
     gap: calc(3 * var(--u)) calc(10 * var(--u)) !important;
-    margin-bottom: calc(5 * var(--u)) !important;
+    margin-bottom: calc(7 * var(--u)) !important;
   }
 
   #contact .comment-name {
@@ -904,7 +904,7 @@ html.is-resizing #footer-root *::after {
 
   #contact .comment-owner-badge {
     font-size: calc(9.5 * var(--u)) !important;
-    padding: calc(4 * var(--u)) calc(9 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)) !important;
+    padding: calc(4.5 * var(--u)) calc(8.5 * var(--u)) !important;
     gap: calc(4 * var(--u)) !important;
   }
 

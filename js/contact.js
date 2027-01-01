@@ -27,7 +27,7 @@
     '<svg viewBox="2 2 20 20" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2C12.9 8.1 15.9 11.1 22 12C15.9 12.9 12.9 15.9 12 22C11.1 15.9 8.1 12.9 2 12C8.1 11.1 11.1 8.1 12 2Z"/></svg>';
 
   const OWNER_CHECK_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.8 4.8L19 7.5"/></svg>';
 
   const OWNER_PIN_SVG =
     '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="7.5" y="2" width="9" height="3.2" rx="1.6"/><path d="M9.4 4.8h5.2l.8 6H8.6l.8-6Z"/><rect x="5.5" y="10.2" width="13" height="3.4" rx="1.7"/><path d="M10.8 13.4h2.4l-.8 7.6a.4.4 0 0 1-.8 0l-.8-7.6Z"/></g></svg>';

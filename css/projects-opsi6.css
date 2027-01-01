@@ -728,40 +728,48 @@ html.is-resizing #projects .p6-engage {
 
   #projects .p6-kpis-tab {
     margin-left: 12px !important;
-    padding: 4px 12px 3.5px !important;
+    padding: 4.5px 11.5px 4px 12.5px !important;
     font-size: 9px !important;
     border-radius: 8px 8px 0 0 !important;
   }
 
   #projects .p6-kpis-body {
     flex: 0 0 auto !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
+    justify-content: space-evenly !important;
     gap: 6px !important;
-    padding: 10px 8px !important;
+    padding: 13px 6px !important;
     border-radius: 13px !important;
     box-shadow: inset 0 0 0 2.2px #003E25 !important;
   }
 
   #projects .p6-kpi {
+    flex: 0 0 auto !important;
     flex-direction: column !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 4px !important;
-    padding: 0 2px !important;
+    gap: 6px !important;
+    padding: 0 !important;
     text-align: center !important;
   }
 
   #projects .p6-kpi strong {
     font-size: clamp(16px, 4.6vw, 20px) !important;
+    line-height: 1 !important;
     text-align: center !important;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
   }
 
   #projects .p6-kpi span {
     font-size: 11px !important;
     font-weight: 800 !important;
+    line-height: 1 !important;
     text-align: center !important;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
   }
 
   #projects .p6-bullets {

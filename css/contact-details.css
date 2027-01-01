@@ -183,7 +183,7 @@ html.is-resizing #contact .comment-count-dot {
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: center;
   gap: 11px;
-  padding: 12px 13px;
+  padding: 11px 13px 13px;
   background: var(--paper);
   border: 1.2px solid var(--green);
   border-radius: 13px;
@@ -241,6 +241,8 @@ html.is-resizing #contact .comment-count-dot {
   font-size: 12.5px;
   line-height: 1.5;
   color: #315b4e;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
 }
 
 /* Option 6B — Warm Champagne Gold Owner Card + Dark Green OWNER Pill */
@@ -276,16 +278,20 @@ html.is-resizing #contact .comment-count-dot {
   pointer-events: none;
 }
 #contact .comment-owner-check svg {
-  width: 8.5px;
-  height: 8.5px;
+  width: 9px;
+  height: 9px;
   display: block;
+  overflow: visible;
+}
+#contact .comment-owner-check svg * {
+  vector-effect: none !important;
 }
 #contact .comment-owner-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 4px 9px 4px 8px;
+  padding: 4.5px 8.5px;
   border-radius: 999px;
   background: #003E25;
   color: #F4EBD7;
@@ -302,7 +308,7 @@ html.is-resizing #contact .comment-count-dot {
   height: 8px;
   flex: 0 0 8px;
   display: block;
-  transform: translateY(-0.2px);
+  transform: none;
 }
 #contact .comment-owner-badge span {
   display: inline-block;
@@ -310,7 +316,7 @@ html.is-resizing #contact .comment-count-dot {
   margin-right: -0.05em;
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
-  transform: translateY(-0.35px);
+  transform: none;
 }
 #contact .comment-pin-tag {
   display: inline-flex;
