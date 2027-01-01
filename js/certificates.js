@@ -26,13 +26,13 @@
       period: 'Nov 2025 – Feb 2026',
       logo: 'logo/dibimbing.png',
       summary:
-        'Supported the Research & Development team by preparing structured datasets, running exploratory & diagnostic analyses, and delivering clear KPI summaries for internal evaluation.',
+        'Supported the R&D Product team by analyzing internal product-needs survey data (960 respondents, 112 questions) to assess market feasibility across 4 candidate programs and guide launch priorities.',
       bullets: [
-        'Cleaned, validated, and structured multi-source operational datasets to maintain consistent reporting accuracy.',
-        'Conducted diagnostic exploration to identify recurring patterns, anomalies, and practical improvement opportunities.',
-        'Translated analytical outputs into concise visual summaries and actionable recommendations for cross-functional stakeholders.'
+        'Cleaned, deduplicated, and normalized multi-aspect survey responses across 6 research dimensions in Python (Pandas), resolving missing values and inconsistent entries into an analysis-ready dataset.',
+        'Profiled respondent demographics, learning preferences, and adoption potential to build a GO / HOLD / NO-GO feasibility framework informing program format, schedule, and pricing direction.',
+        'Built a reusable interactive BI dashboard template and executive insight deck enabling the R&D team to evaluate future survey waves without manual rework.'
       ],
-      tags: ['Data Cleaning', 'Diagnostic Analysis', 'KPI Reporting', 'SQL', 'Excel', 'Business Insights']
+      tags: ['Python (Pandas)', 'Google Colab', 'Data Cleaning', 'Survey Analytics', 'Market Feasibility', 'BI Dashboard']
     },
     'dibimbing-camp': {
       org: 'Dibimbing',
