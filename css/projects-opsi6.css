@@ -195,17 +195,6 @@
   }
 }
 
-@keyframes p6LikedHeartPulse {
-  0%, 66.7%, 100% {
-    fill: #FD6325;
-    stroke: #FD6325;
-  }
-  79%, 85.5% {
-    fill: #FFFFFF;
-    stroke: #FFFFFF;
-  }
-}
-
 #projects .p6-engage {
   display: flex !important;
   align-items: center !important;
@@ -283,13 +272,15 @@
 }
 
 #projects .p6-eng-like.is-liked {
+  animation: none !important;
+  background-color: #FD6325 !important;
   color: #FFFFFF !important;
 }
 
 #projects .p6-eng-like.is-liked > .p6-eng-icon {
-  fill: #FD6325;
-  stroke: #FD6325;
-  animation: p6LikedHeartPulse 4.5s ease-in-out infinite;
+  animation: none !important;
+  fill: #FFFFFF !important;
+  stroke: #FFFFFF !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -304,7 +295,6 @@
   }
 
   #projects .project-tile.pc-active .p6-eng-like.is-liked:hover > .p6-eng-icon {
-    animation: none !important;
     fill: #FFFFFF !important;
     stroke: #FFFFFF !important;
   }
@@ -322,23 +312,18 @@
 }
 
 #projects .p6-eng-like.is-liked:active > .p6-eng-icon {
-  animation: none !important;
   fill: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
 
 #projects.is-offscreen .p6-eng-pill,
-#projects.is-offscreen .p6-eng-like.is-liked > .p6-eng-icon,
 #projects .project-tile:not(.pc-active) .p6-eng-pill,
-#projects .project-tile:not(.pc-active) .p6-eng-like.is-liked > .p6-eng-icon,
-html.is-resizing #projects .p6-eng-pill,
-html.is-resizing #projects .p6-eng-like.is-liked > .p6-eng-icon {
+html.is-resizing #projects .p6-eng-pill {
   animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #projects .p6-eng-pill,
-  #projects .p6-eng-like.is-liked > .p6-eng-icon {
+  #projects .p6-eng-pill {
     animation: none !important;
   }
 }

@@ -890,17 +890,6 @@
   }
 }
 
-@keyframes csLikedHeartPulse {
-  0%, 66.7%, 100% {
-    fill: #FD6325;
-    stroke: #FD6325;
-  }
-  79%, 85.5% {
-    fill: #FFFFFF;
-    stroke: #FFFFFF;
-  }
-}
-
 .cs-m08-like {
   --pill-h: 36px;
   position: relative;
@@ -966,13 +955,14 @@
 }
 
 .cs-m08-like.is-liked {
+  animation: none;
+  background-color: #FD6325;
   color: #FFFFFF;
 }
 
 .cs-m08-like.is-liked .cs-m08-like-icon svg {
-  fill: #FD6325;
-  stroke: #FD6325;
-  animation: csLikedHeartPulse 4.5s ease-in-out infinite;
+  fill: #FFFFFF;
+  stroke: #FFFFFF;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -988,7 +978,6 @@
   }
 
   .cs-m08-like.is-liked:hover .cs-m08-like-icon svg {
-    animation: none;
     fill: #FFFFFF;
     stroke: #FFFFFF;
   }
@@ -1006,7 +995,6 @@
 }
 
 .cs-m08-like.is-liked:active .cs-m08-like-icon svg {
-  animation: none;
   fill: #FFFFFF;
   stroke: #FFFFFF;
 }
@@ -1707,8 +1695,7 @@
   .cs-orbit-arcs,
   .cs-orbit-dots,
   .cs-orbit-dot,
-  .cs-m08-like,
-  .cs-m08-like.is-liked .cs-m08-like-icon svg {
+  .cs-m08-like {
     animation: none !important;
   }
 }
