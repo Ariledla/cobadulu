@@ -488,7 +488,7 @@
       const initialFocus =
         mode === "comments"
           ? content?.querySelector(".cs-m08-panel")
-          : (content?.querySelector(".cs-deck-close") || closeButton);
+          : (content?.querySelector(".cs-deck-viewport") || closeButton);
 
       initialFocus?.focus({ preventScroll: true });
       requestAnimationFrame(() => {

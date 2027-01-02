@@ -1248,12 +1248,12 @@
         <div class="cs-deck-row">
           <button type="button" class="cs-deck-nav is-prev" aria-label="Previous slide" ${initialSlide === 0 ? 'disabled' : ''}>${DECK_CHEV_L}</button>
 
-          <div class="cs-deck-viewport" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(proj.title || fallbackTitle || 'Case study slides')}">
+          <div class="cs-deck-viewport" tabindex="-1" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(proj.title || fallbackTitle || 'Case study slides')}">
             <div class="cs-deck-stage">
               <div class="cs-deck-track">
                 ${slides.map((s, i) => `
                   <div class="cs-deck-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}">
-                    <img class="cs-deck-img" src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt || '')}" draggable="false" loading="${i <= initialSlide + 1 ? 'eager' : 'lazy'}" decoding="async">
+                    <img class="cs-deck-img" src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt || '')}" draggable="false" loading="eager" decoding="async">
                   </div>
                 `).join('')}
               </div>

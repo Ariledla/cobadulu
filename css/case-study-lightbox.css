@@ -1803,7 +1803,7 @@
   display: flex;
   width: 100%;
   height: 100%;
-  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 210ms cubic-bezier(0.2, 0.9, 0.3, 1);
   will-change: transform;
 }
 
@@ -1827,28 +1827,40 @@
   pointer-events: none;
 }
 
-/* Opsi 01 Close Button (inside top-right corner of 16:9 frame on Desktop; aligned with rail on Mobile) */
+/* Opsi 01 Flat Crisp Close Button (zero offset shadow, zero orange focus ring) */
 .cs-deck-close {
   appearance: none;
   position: absolute;
   top: clamp(10px, 1.2vw, 15px);
   right: clamp(10px, 1.2vw, 15px);
   z-index: 8;
-  width: clamp(32px, 2.7vw, 38px);
-  height: clamp(32px, 2.7vw, 38px);
+  width: clamp(32px, 2.7vw, 36px);
+  height: clamp(32px, 2.7vw, 36px);
   padding: 0;
-  border-radius: 10px;
-  border: 2px solid #003E25;
+  border-radius: 9px;
+  border: 1.8px solid #003E25;
   background: #F4EBD7;
   color: #003E25;
-  box-shadow: 3px 3px 0 #003E25;
+  box-shadow: none;
+  outline: none !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, transform 140ms ease, box-shadow 140ms ease;
+  transition: background-color 110ms ease, color 110ms ease, transform 80ms ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.cs-deck-close:focus,
+.cs-deck-close:focus-visible,
+.cs-deck-nav:focus,
+.cs-deck-nav:focus-visible,
+.cs-deck-num:focus,
+.cs-deck-num:focus-visible,
+.cs-deck-viewport:focus,
+.cs-deck-viewport:focus-visible {
+  outline: none !important;
 }
 
 .cs-deck-close svg {
@@ -1862,36 +1874,34 @@
   .cs-deck-close:hover {
     background: #003E25;
     color: #F4EBD7;
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0 #003E25;
   }
 }
 
 .cs-deck-close:active {
-  background: #FD6325;
-  color: #FFF8EE;
-  transform: translate(2.5px, 2.5px);
-  box-shadow: 0.5px 0.5px 0 #003E25;
+  background: #003E25;
+  color: #F4EBD7;
+  transform: scale(0.94);
 }
 
-/* Opsi 01 Side Navigation Buttons (Outside Left & Right of 16:9 Slide on Desktop) */
+/* Flat Crisp Side Navigation Buttons (Outside Left & Right of 16:9 Slide on Desktop) */
 .cs-deck-nav {
   appearance: none;
   flex: 0 0 auto;
-  width: clamp(38px, 3.2vw, 44px);
-  height: clamp(38px, 3.2vw, 44px);
+  width: clamp(38px, 3.1vw, 42px);
+  height: clamp(38px, 3.1vw, 42px);
   padding: 0;
-  border-radius: 11px;
-  border: 2.2px solid #003E25;
+  border-radius: 10px;
+  border: 1.8px solid #003E25;
   background: #F4EBD7;
   color: #003E25;
-  box-shadow: 3.5px 3.5px 0 #003E25;
+  box-shadow: none;
+  outline: none !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 140ms ease, box-shadow 140ms ease;
+  transition: background-color 110ms ease, color 110ms ease, opacity 110ms ease, transform 80ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1903,25 +1913,22 @@
 }
 
 .cs-deck-nav:disabled {
-  opacity: 0.34;
+  opacity: 0.32;
   pointer-events: none;
-  box-shadow: 2px 2px 0 #003E25;
+  box-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cs-deck-nav:not(:disabled):hover {
     background: #003E25;
     color: #F4EBD7;
-    transform: translate(1px, 1px);
-    box-shadow: 2.5px 2.5px 0 #003E25;
   }
 }
 
 .cs-deck-nav:not(:disabled):active {
-  background: #FD6325;
-  color: #FFF8EE;
-  transform: translate(2.5px, 2.5px);
-  box-shadow: 1px 1px 0 #003E25;
+  background: #003E25;
+  color: #F4EBD7;
+  transform: scale(0.94);
 }
 
 /* Mobile-only vertical rail counter (hidden on Desktop) */
@@ -1929,7 +1936,7 @@
   display: none;
 }
 
-/* Opsi 01 Numbered Page Buttons (Outside Below 16:9 Slide on Desktop) */
+/* Flat Crisp Numbered Page Buttons (Outside Below 16:9 Slide on Desktop) */
 .cs-deck-nums {
   display: inline-flex;
   align-items: center;
@@ -1943,10 +1950,11 @@
   height: 32px;
   padding: 0;
   border-radius: 8px;
-  border: 2px solid #003E25;
+  border: 1.8px solid #003E25;
   background: #F4EBD7;
   color: #003E25;
-  box-shadow: 2.5px 2.5px 0 #003E25;
+  box-shadow: none;
+  outline: none !important;
   font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
   font-size: 13.5px;
   font-weight: 800;
@@ -1956,7 +1964,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, transform 140ms ease, box-shadow 140ms ease;
+  transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease, transform 80ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -1964,16 +1972,18 @@
   .cs-deck-num:not(.is-active):hover {
     background: #003E25;
     color: #F4EBD7;
-    transform: translate(1px, 1px);
-    box-shadow: 1.5px 1.5px 0 #003E25;
   }
+}
+
+.cs-deck-num:not(.is-active):active {
+  transform: scale(0.94);
 }
 
 .cs-deck-num.is-active {
   background: #FD6325;
   color: #FFF8EE;
-  border-color: #003E25;
-  box-shadow: 2.5px 2.5px 0 #003E25;
+  border-color: #FD6325;
+  box-shadow: none;
 }
 
 /* Mobile Portrait: Auto-rotated FULLSCREEN landscape + M6 Right Vertical Rail (no bottom bar) */
@@ -2038,10 +2048,10 @@
     width: 34px;
     height: 34px;
     border-radius: 9px;
-    border: 2px solid #003E25;
+    border: 1.8px solid #003E25;
     background: #F4EBD7;
     color: #003E25;
-    box-shadow: 2.5px 2.5px 0 #003E25;
+    box-shadow: none;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-close svg {
@@ -2057,10 +2067,10 @@
     width: 34px;
     height: 34px;
     border-radius: 9px;
-    border: 2px solid #003E25;
+    border: 1.8px solid #003E25;
     background: #F4EBD7;
     color: #003E25;
-    box-shadow: 2.5px 2.5px 0 #003E25;
+    box-shadow: none;
     transform: translateY(-50%);
   }
 
@@ -2078,10 +2088,10 @@
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav:not(:disabled):active {
-    background: #FD6325;
-    color: #FFF8EE;
-    transform: translate(1.5px, calc(-50% + 1.5px));
-    box-shadow: 1px 1px 0 #003E25;
+    background: #003E25;
+    color: #F4EBD7;
+    transform: translateY(-50%) scale(0.94);
+    box-shadow: none;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-rail-counter {
@@ -2161,10 +2171,10 @@
     width: 34px;
     height: 34px;
     border-radius: 9px;
-    border: 2px solid #003E25;
+    border: 1.8px solid #003E25;
     background: #F4EBD7;
     color: #003E25;
-    box-shadow: 2.5px 2.5px 0 #003E25;
+    box-shadow: none;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav {
@@ -2175,10 +2185,10 @@
     width: 34px;
     height: 34px;
     border-radius: 9px;
-    border: 2px solid #003E25;
+    border: 1.8px solid #003E25;
     background: #F4EBD7;
     color: #003E25;
-    box-shadow: 2.5px 2.5px 0 #003E25;
+    box-shadow: none;
     transform: translateY(-50%);
   }
 
@@ -2191,10 +2201,10 @@
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav:not(:disabled):active {
-    background: #FD6325;
-    color: #FFF8EE;
-    transform: translate(1.5px, calc(-50% + 1.5px));
-    box-shadow: 1px 1px 0 #003E25;
+    background: #003E25;
+    color: #F4EBD7;
+    transform: translateY(-50%) scale(0.94);
+    box-shadow: none;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-rail-counter {
