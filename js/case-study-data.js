@@ -103,13 +103,12 @@
           title: 'Dataset Publik Olist (Kaggle)',
           subtitle: 'kaggle.com/datasets/olistbr/brazilian-ecommerce',
           url: 'https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce'
-        },
-        {
-          title: 'Profil Perusahaan Olist Brasil',
-          subtitle: 'olist.com (tentang model bisnis Olist)',
-          url: 'https://olist.com/'
         }
       ],
+      sourceContext: {
+        heading: 'Apa itu Olist?',
+        text: 'Olist adalah perusahaan perantara e-commerce di Brasil yang membantu toko kecil berjualan di banyak marketplace besar lewat satu sistem dan jaringan kurir.'
+      },
       deckSlides: [
         { src: 'assets/case-studies/project-01/slide-01.webp?v=20270102-v12', alt: 'Slide 1: Mengapa 1.682 Toko Mendapat Bintang 1-2?' },
         { src: 'assets/case-studies/project-01/slide-02.webp?v=20270102-v12', alt: 'Slide 2: 12.272 Pesanan Bintang 1-2 Mengancam Penjualan, Toko Mitra, dan Pembeli' },
@@ -1262,6 +1261,7 @@
     const initialSlide = Math.max(0, Math.min(total - 1, Number(options.initialSlide) || 0));
     const infoOverlay = proj.infoOverlay || null;
     const sources = Array.isArray(proj.sources) ? proj.sources : [];
+    const sourceContext = proj.sourceContext || null;
     const hasInfo = Boolean(infoOverlay && infoOverlay.src);
     const hasSources = sources.length > 0;
     let index = initialSlide;
@@ -1274,7 +1274,12 @@
         </span>
         <span class="cs-deck-src-ext" aria-hidden="true">${DECK_EXT_SVG}</span>
       </a>
-    `).join('');
+    `).join('') + (sourceContext ? `
+      <div class="cs-deck-src-context">
+        <strong class="cs-deck-src-ctx-h">${escapeHtml(sourceContext.heading)}</strong>
+        <p class="cs-deck-src-ctx-p">${escapeHtml(sourceContext.text)}</p>
+      </div>
+    ` : '');
 
     container.innerHTML = `
       <div class="cs-deck-shell">
@@ -1302,21 +1307,25 @@
             ${(hasInfo || hasSources) ? `
               <div class="cs-deck-mobile-tools">
                 ${hasInfo ? `<button type="button" class="cs-deck-mtool is-info" data-toggle-deck-info aria-expanded="false" aria-label="Apa itu Olist?">${DECK_INFO_SVG}</button>` : ''}
-                ${hasSources ? `<button type="button" class="cs-deck-mtool is-source" data-toggle-deck-source aria-expanded="false" aria-label="Sumber data resmi">${DECK_LINK_SVG}</button>` : ''}
+                ${hasSources ? `<button type="button" class="cs-deck-mtool is-source" data-toggle-deck-source aria-expanded="false" aria-label="Sumber dan konteks data">${DECK_LINK_SVG}</button>` : ''}
               </div>
             ` : ''}
 
             ${hasSources ? `
               <div class="cs-deck-src-scrim" aria-hidden="true">
-                <div class="cs-deck-src-sheet" role="dialog" aria-label="Validasi dan Sumber Data Resmi">
+                <div class="cs-deck-src-sheet" role="dialog" aria-label="Sumber dan Konteks Data">
                   <div class="cs-deck-src-head">
-                    <span class="cs-deck-src-title">Validasi &amp; Sumber Data Resmi</span>
+                    <span class="cs-deck-src-title">Sumber &amp; Konteks Data</span>
                     <button type="button" class="cs-deck-src-close" aria-label="Tutup sumber">${CLOSE_X_SVG}</button>
                   </div>
                   <div class="cs-deck-src-list">${sourceItemsHtml}</div>
                 </div>
               </div>
             ` : ''}
+
+            <div class="cs-deck-swipe-hint ${initialSlide === 0 ? '' : 'is-hidden'}" aria-hidden="true">
+              <span>Geser</span>${DECK_CHEV_R}
+            </div>
 
             <button type="button" class="cs-deck-close" aria-label="Close case study">${CLOSE_X_SVG}</button>
           </div>
@@ -1338,8 +1347,8 @@
           ${hasSources ? `
             <div class="cs-deck-src-wrap">
               <button type="button" class="cs-deck-tool is-source" data-toggle-deck-source aria-expanded="false">${DECK_LINK_SVG}<span>Sumber</span></button>
-              <div class="cs-deck-src-pop" role="dialog" aria-label="Validasi dan Sumber Data Resmi" aria-hidden="true">
-                <div class="cs-deck-src-title">Validasi &amp; Sumber Data Resmi</div>
+              <div class="cs-deck-src-pop" role="dialog" aria-label="Sumber dan Konteks Data" aria-hidden="true">
+                <div class="cs-deck-src-title">Sumber &amp; Konteks Data</div>
                 <div class="cs-deck-src-list">${sourceItemsHtml}</div>
               </div>
             </div>
@@ -1355,6 +1364,7 @@
     const nextBtn = container.querySelector('.cs-deck-nav.is-next');
     const deckCloseBtn = container.querySelector('.cs-deck-close');
     const curEl = container.querySelector('.cs-deck-cur');
+    const swipeHintEl = container.querySelector('.cs-deck-swipe-hint');
     const numBtns = Array.from(container.querySelectorAll('.cs-deck-num'));
     const infoBtns = Array.from(container.querySelectorAll('[data-toggle-deck-info]'));
     const sourceBtns = Array.from(container.querySelectorAll('[data-toggle-deck-source]'));
@@ -1402,6 +1412,7 @@
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === total - 1;
       if (curEl) curEl.textContent = String(index + 1);
+      swipeHintEl?.classList.toggle('is-hidden', index > 0);
       numBtns.forEach((btn, i) => {
         const active = i === index;
         btn.classList.toggle('is-active', active);
@@ -1473,11 +1484,11 @@
       const dy = e.clientY - startY;
       if (isPortraitRotated()) {
         /* When rotated 90deg CW (phone tilted left), natural left-right swipe runs along screen Y */
-        if (Math.abs(dy) > 36 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+        if (Math.abs(dy) > 28 && Math.abs(dy) > Math.abs(dx) * 1.15) {
           if (dy < 0) goTo(index + 1);
           else goTo(index - 1);
         }
-      } else if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      } else if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy) * 1.15) {
         if (dx < 0) goTo(index + 1);
         else goTo(index - 1);
       }
