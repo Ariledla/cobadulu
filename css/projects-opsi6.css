@@ -115,6 +115,15 @@
   text-transform: none !important;
 }
 
+#projects .p6-subtitle {
+  margin: -4px 0 2px !important;
+  font-family: "Manrope", Arial, sans-serif !important;
+  font-size: clamp(12px, 0.9vw, 13.5px) !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: #365749 !important;
+}
+
 #projects .p6-bullets {
   margin: 2px 0 0 !important;
   padding: 0 !important;

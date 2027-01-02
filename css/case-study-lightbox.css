@@ -2038,6 +2038,12 @@
     touch-action: none;
   }
 
+  /* Optically center the 16:9 slide in the clean area left of the M6 right rail (50/50 left & right gaps) */
+  .case-study-modal.is-deck-modal .cs-deck-stage {
+    width: calc(100% - (34px + var(--m6-rail-right))) !important;
+    height: 100% !important;
+  }
+
   .case-study-modal.is-deck-modal .cs-deck-nums {
     display: none !important;
   }
@@ -2159,6 +2165,12 @@
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+  }
+
+  /* Optically center the 16:9 slide in the clean area left of the M6 right rail */
+  .case-study-modal.is-deck-modal .cs-deck-stage {
+    width: calc(100% - (34px + var(--m6-rail-right))) !important;
+    height: 100% !important;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nums {
