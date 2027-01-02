@@ -18,7 +18,7 @@
   const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
   const DECK_CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.2 18 8.2 12 14.2 6"/></svg>';
   const DECK_CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9.8 18 15.8 12 9.8 6"/></svg>';
-  const DECK_INFO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor"/></svg>';
+  const DECK_INFO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="11.6" x2="12" y2="16.4" stroke-width="2.2"/><circle cx="12" cy="7.5" r="1.25" fill="currentColor" stroke="none"/></svg>';
   const DECK_EXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
   const CLOSE_X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
   const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V8Z"/></svg>';
@@ -1283,10 +1283,18 @@
               </div>
             </div>
 
-            ${hasInfoNote ? `
-              <div class="cs-deck-mobile-tools">
-                <button type="button" class="cs-deck-mtool is-note" data-toggle-deck-note aria-expanded="false" aria-label="Info Olist dan Sumber Data">${DECK_INFO_SVG}</button>
+            <div class="cs-deck-mobile-topleft">
+              <div class="cs-deck-rail-counter" aria-live="polite">
+                <span class="cs-deck-cur">${initialSlide + 1}</span><span class="cs-deck-sep">/</span><span class="cs-deck-tot">${total}</span>
               </div>
+              ${hasInfoNote ? `
+                <div class="cs-deck-mobile-tools">
+                  <button type="button" class="cs-deck-mtool is-note" data-toggle-deck-note aria-expanded="false" aria-label="Info Olist dan Sumber Data">${DECK_INFO_SVG}</button>
+                </div>
+              ` : ''}
+            </div>
+
+            ${hasInfoNote ? `
               <div class="cs-deck-note-pop is-mobile" role="dialog" aria-label="${escapeHtml(infoNote.title)}" aria-hidden="true">
                 ${infoCardInnerHtml}
               </div>
@@ -1297,10 +1305,6 @@
             </div>
 
             <button type="button" class="cs-deck-close" aria-label="Close case study">${CLOSE_X_SVG}</button>
-          </div>
-
-          <div class="cs-deck-rail-counter" aria-live="polite">
-            <span class="cs-deck-cur">${initialSlide + 1}</span><span class="cs-deck-sep">/</span><span class="cs-deck-tot">${total}</span>
           </div>
 
           <button type="button" class="cs-deck-nav is-next" aria-label="Next slide" ${total <= 1 || initialSlide === total - 1 ? 'disabled' : ''}>${DECK_CHEV_R}</button>
@@ -1337,6 +1341,7 @@
 
     function setNoteOpen(open) {
       if (!hasInfoNote) return;
+      if (open) shell.classList.add('is-note-seen');
       shell.classList.toggle('is-note-open', open);
       notePops.forEach(p => p.setAttribute('aria-hidden', open ? 'false' : 'true'));
       noteBtns.forEach(b => {
@@ -1347,7 +1352,11 @@
 
     function goTo(nextIdx, instant = false) {
       if (shell.classList.contains('is-note-open')) setNoteOpen(false);
-      index = Math.max(0, Math.min(total - 1, nextIdx));
+      const clamped = Math.max(0, Math.min(total - 1, nextIdx));
+      if (!instant && clamped !== index) {
+        shell.classList.add('is-swiped');
+      }
+      index = clamped;
       if (instant) {
         track.style.transition = 'none';
       }

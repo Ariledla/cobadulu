@@ -1789,6 +1789,12 @@
   initial-value: #003E25;
 }
 
+@property --cs-swipe-pulse-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(0, 62, 37, 0.56);
+}
+
 @keyframes csDeckNotePulse {
   0%, 66.7%, 100% {
     --cs-note-pulse-bg: #003E25;
@@ -1811,11 +1817,21 @@
   }
 }
 
+@keyframes csDeckSwipePulse {
+  0%, 62.5%, 100% {
+    --cs-swipe-pulse-fg: rgba(0, 62, 37, 0.56);
+  }
+  76%, 84% {
+    --cs-swipe-pulse-fg: #FD6325;
+  }
+}
+
 .cs-deck-shell {
   --cs-note-pulse-bg: #003E25;
   --cs-next-pulse-bg: #F4EBD7;
   --cs-next-pulse-bd: #003E25;
   --cs-next-pulse-fg: #003E25;
+  --cs-swipe-pulse-fg: rgba(0, 62, 37, 0.56);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1823,7 +1839,8 @@
   gap: clamp(12px, 1.8dvh, 18px);
   animation:
     csDeckNotePulse 4.5s ease-in-out infinite,
-    csDeckNextPulse 5s ease-in-out infinite;
+    csDeckNextPulse 5s ease-in-out infinite,
+    csDeckSwipePulse 4s ease-in-out infinite;
 }
 
 .case-study-modal:not(.is-open) .cs-deck-shell {
@@ -2128,6 +2145,11 @@
   color: #FFFFFF !important;
 }
 
+/* Stop Info & Sumber orange pulse after opened once in this deck session (restarts on modal reopen) */
+.cs-deck-shell.is-note-seen .cs-deck-tool.is-note {
+  background-color: #003E25;
+}
+
 .cs-deck-note-pop {
   position: absolute;
   right: 0;
@@ -2234,7 +2256,8 @@
   transform: scale(0.98);
 }
 
-/* Mobile-only trigger & quiet swipe hint (hidden on Desktop) */
+/* Mobile-only top-left controls & quiet swipe hint (hidden on Desktop) */
+.cs-deck-mobile-topleft,
 .cs-deck-mobile-tools,
 .cs-deck-swipe-hint {
   display: none;
@@ -2326,14 +2349,24 @@
     display: none !important;
   }
 
-  /* H3 Top-Left flat badge [ 1/7 ] */
-  .case-study-modal.is-deck-modal .cs-deck-rail-counter {
+  /* Top-Left group: [ 1/7 ] and [ i ] side by side */
+  .case-study-modal.is-deck-modal .cs-deck-mobile-topleft {
     position: absolute;
     top: 12px;
     left: var(--m6-rail-left);
+    z-index: 8;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* H3 Top-Left flat badge [ 1/7 ] */
+  .case-study-modal.is-deck-modal .cs-deck-rail-counter {
+    position: static;
+    top: auto;
+    left: auto;
     right: auto;
     transform: none;
-    z-index: 8;
     height: 34px;
     min-width: 48px;
     width: auto;
@@ -2358,19 +2391,18 @@
     color: #FD6325;
   }
 
-  /* H3 Bottom-Left side-by-side icons [ ? ] [ link ] */
+  /* [ i ] sits directly right of [ 1/7 ] inside top-left group */
   .case-study-modal.is-deck-modal .cs-deck-mobile-tools {
-    position: absolute;
+    position: static;
     top: auto;
-    bottom: 12px;
-    left: var(--m6-rail-left);
-    z-index: 8;
-    display: flex;
+    bottom: auto;
+    left: auto;
+    display: inline-flex;
     flex-direction: row;
     gap: 8px;
   }
 
-  /* H3 Bottom-Right quiet static "Geser >" on Slide 1 only */
+  /* H3 Bottom-Right "Geser >" pulses orange every 4s until user swipes (resets on modal reopen) */
   .case-study-modal.is-deck-modal .cs-deck-swipe-hint {
     position: absolute;
     right: var(--m6-rail-right);
@@ -2383,9 +2415,13 @@
     font-size: 12px;
     font-weight: 800;
     line-height: 1;
-    color: rgba(0, 62, 37, 0.54);
+    color: var(--cs-swipe-pulse-fg, rgba(0, 62, 37, 0.56));
     pointer-events: none;
     transition: opacity 180ms ease;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-swiped .cs-deck-swipe-hint {
+    color: rgba(0, 62, 37, 0.54);
   }
 
   .case-study-modal.is-deck-modal .cs-deck-swipe-hint svg {
@@ -2416,6 +2452,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-note-seen .cs-deck-mtool.is-note {
+    background-color: #003E25;
+  }
+
   .case-study-modal.is-deck-modal .cs-deck-mtool.is-active,
   .case-study-modal.is-deck-modal .cs-deck-mtool:active {
     background-color: #FD6325 !important;
@@ -2427,22 +2467,24 @@
   }
 
   .case-study-modal.is-deck-modal .cs-deck-mtool svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     display: block;
     pointer-events: none;
   }
 
-  /* Varian C Opsi 4 floating popover neatly anchored above [ i ] on Mobile (slide stays bright!) */
+  /* Varian C Opsi 4 floating popover neatly anchored BELOW [ 1/7 ] [ i ] on Mobile */
   .case-study-modal.is-deck-modal .cs-deck-note-pop.is-mobile {
     display: flex;
+    top: 54px;
+    bottom: auto;
     left: var(--m6-rail-left);
     right: auto;
-    bottom: 54px;
     width: min(336px, calc(100% - 28px));
     padding: 14px 16px;
     gap: 10px;
     box-shadow: 0 14px 34px rgba(0, 16, 10, 0.28);
+    transform: translateY(-6px);
   }
 
   .case-study-modal.is-deck-modal .cs-deck-shell.is-note-open .cs-deck-note-pop.is-mobile {
@@ -2554,13 +2596,22 @@
     display: none !important;
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-rail-counter {
+  .case-study-modal.is-deck-modal .cs-deck-mobile-topleft {
     position: absolute;
     top: 10px;
     left: var(--m6-rail-left);
+    z-index: 8;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-rail-counter {
+    position: static;
+    top: auto;
+    left: auto;
     right: auto;
     transform: none;
-    z-index: 8;
     height: 34px;
     min-width: 48px;
     width: auto;
@@ -2586,12 +2637,11 @@
   }
 
   .case-study-modal.is-deck-modal .cs-deck-mobile-tools {
-    position: absolute;
+    position: static;
     top: auto;
-    bottom: 10px;
-    left: var(--m6-rail-left);
-    z-index: 8;
-    display: flex;
+    bottom: auto;
+    left: auto;
+    display: inline-flex;
     flex-direction: row;
     gap: 8px;
   }
@@ -2608,9 +2658,13 @@
     font-size: 12px;
     font-weight: 800;
     line-height: 1;
-    color: rgba(0, 62, 37, 0.54);
+    color: var(--cs-swipe-pulse-fg, rgba(0, 62, 37, 0.56));
     pointer-events: none;
     transition: opacity 180ms ease;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-swiped .cs-deck-swipe-hint {
+    color: rgba(0, 62, 37, 0.54);
   }
 
   .case-study-modal.is-deck-modal .cs-deck-swipe-hint svg {
@@ -2641,6 +2695,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-note-seen .cs-deck-mtool.is-note {
+    background-color: #003E25;
+  }
+
   .case-study-modal.is-deck-modal .cs-deck-mtool.is-active,
   .case-study-modal.is-deck-modal .cs-deck-mtool:active {
     background-color: #FD6325 !important;
@@ -2652,21 +2710,23 @@
   }
 
   .case-study-modal.is-deck-modal .cs-deck-mtool svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     display: block;
     pointer-events: none;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-note-pop.is-mobile {
     display: flex;
+    top: 52px;
+    bottom: auto;
     left: var(--m6-rail-left);
     right: auto;
-    bottom: 52px;
     width: min(336px, calc(100% - 28px));
     padding: 14px 16px;
     gap: 10px;
     box-shadow: 0 14px 34px rgba(0, 16, 10, 0.28);
+    transform: translateY(-6px);
   }
 
   .case-study-modal.is-deck-modal .cs-deck-shell.is-note-open .cs-deck-note-pop.is-mobile {
