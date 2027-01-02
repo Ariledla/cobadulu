@@ -90,7 +90,7 @@
     'project-01': {
       title: 'Olist Low Review Root Cause Analysis',
       deckSlides: [
-        { src: 'assets/case-studies/project-01/slide-01.webp', alt: 'Slide 1: Mengapa 12,8% Pesanan Mendapat Bintang 1-2?' },
+        { src: 'assets/case-studies/project-01/slide-01.webp?v=20270102-s1clean', alt: 'Slide 1: Mengapa 12,8% Pesanan Mendapat Bintang 1-2?' },
         { src: 'assets/case-studies/project-01/slide-02.webp', alt: 'Slide 2: 12.272 Ulasan Bintang 1-2 Mengancam Penjualan dan Belanja Ulang' },
         { src: 'assets/case-studies/project-01/slide-03.webp', alt: 'Slide 3: 75,2% Pembeli Bintang 1-2 Menulis Keluhan, Pengiriman Paling Banyak' },
         { src: 'assets/case-studies/project-01/slide-04.webp', alt: 'Slide 4: Paket Telat Naikkan Risiko Bintang 1-2 Sebesar 6,7 Kali' },
