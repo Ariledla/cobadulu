@@ -90,13 +90,13 @@
     'project-01': {
       title: 'Olist Low Review Root Cause Analysis',
       deckSlides: [
-        { src: 'assets/case-studies/project-01/slide-01.webp?v=20270102-clear', alt: 'Slide 1: Mengapa 12,8% Pesanan Mendapat Bintang 1-2?' },
-        { src: 'assets/case-studies/project-01/slide-02.webp?v=20270102-clear', alt: 'Slide 2: 12.272 Ulasan Bintang 1-2 Mengancam Penjualan dan Belanja Ulang' },
-        { src: 'assets/case-studies/project-01/slide-03.webp?v=20270102-clear', alt: 'Slide 3: 75,2% Pembeli Bintang 1-2 Menulis Keluhan, Pengiriman Paling Banyak' },
-        { src: 'assets/case-studies/project-01/slide-04.webp?v=20270102-clear', alt: 'Slide 4: Saat Paket Telat, 62,4% Pembeli Memberi Bintang 1-2' },
-        { src: 'assets/case-studies/project-01/slide-05.webp?v=20270102-clear', alt: 'Slide 5: Pesanan Beda Toko Mencapai 47,2% Bintang 1-2 Meski Tercatat Tepat Waktu' },
-        { src: 'assets/case-studies/project-01/slide-06.webp?v=20270102-clear', alt: 'Slide 6: Setelah Salah Kurir Dipisah, Hanya 6 Toko yang Bermasalah Terus' },
-        { src: 'assets/case-studies/project-01/slide-07.webp?v=20270102-clear', alt: 'Slide 7: 3 Langkah Perbaikan Berdasarkan Dampak Terbesar' }
+        { src: 'assets/case-studies/project-01/slide-01.webp?v=20270102-v7', alt: 'Slide 1: Mengapa 12,8% Pesanan Mendapat Bintang 1-2?' },
+        { src: 'assets/case-studies/project-01/slide-02.webp?v=20270102-v7', alt: 'Slide 2: 12.272 Ulasan Bintang 1-2 Mengancam Penjualan dan Belanja Ulang' },
+        { src: 'assets/case-studies/project-01/slide-03.webp?v=20270102-v7', alt: 'Slide 3: 75,2% Pembeli Bintang 1-2 Menulis Keluhan, Pengiriman Paling Banyak' },
+        { src: 'assets/case-studies/project-01/slide-04.webp?v=20270102-v7', alt: 'Slide 4: Saat Paket Telat, 62,4% Pembeli Memberi Bintang 1-2' },
+        { src: 'assets/case-studies/project-01/slide-05.webp?v=20270102-v7', alt: 'Slide 5: Pesanan Beda Toko Mencapai 47,2% Bintang 1-2 Meski Tercatat Tepat Waktu' },
+        { src: 'assets/case-studies/project-01/slide-06.webp?v=20270102-v7', alt: 'Slide 6: Setelah Salah Kurir Dipisah, Hanya 6 Toko yang Bermasalah Terus' },
+        { src: 'assets/case-studies/project-01/slide-07.webp?v=20270102-v7', alt: 'Slide 7: 3 Langkah Perbaikan Berdasarkan Dampak Terbesar' }
       ],
       slides: [
         /* SLIDE 1: THE STAKES */
