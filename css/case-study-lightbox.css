@@ -2161,10 +2161,18 @@
   display: none;
 }
 
-/* Mobile Portrait: Auto-rotated FULLSCREEN landscape + M6 Right Vertical Rail (no bottom bar) */
+/* Mobile Portrait: Auto-rotated FULLSCREEN landscape centered strictly to live visualViewport */
 @media screen and (max-width: 767px) and (orientation: portrait) {
   .case-study-modal.is-deck-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
     padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
     background: #E2D7B9 !important;
   }
 
@@ -2175,23 +2183,26 @@
   }
 
   .case-study-modal.is-deck-modal .case-study-panel {
-    position: fixed !important;
+    position: absolute !important;
     inset: auto !important;
-    top: 50% !important;
-    left: 50% !important;
+    top: calc(var(--deck-vt, 0px) + var(--deck-vh, 100dvh) / 2) !important;
+    left: calc(var(--deck-vl, 0px) + var(--deck-vw, 100vw) / 2) !important;
     right: auto !important;
     bottom: auto !important;
-    width: 100dvh !important;
+    width: var(--deck-vh, 100dvh) !important;
     max-width: none !important;
-    height: 100vw !important;
+    height: var(--deck-vw, 100vw) !important;
     max-height: none !important;
     margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
     overflow: hidden !important;
     background: #E2D7B9 !important;
     transform: translate(-50%, -50%) rotate(90deg) !important;
     transform-origin: center center !important;
-    --m6-rail-right: max(12px, env(safe-area-inset-bottom, 0px));
-    --m6-rail-left: max(12px, env(safe-area-inset-top, 0px));
+    --m6-rail-right: max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+    --m6-rail-left: max(12px, calc(env(safe-area-inset-top, 0px) + 8px));
   }
 
   .case-study-modal.is-deck-modal .case-study-content,
@@ -2219,6 +2230,16 @@
     margin-left: 0 !important;
     width: 100% !important;
     height: 100% !important;
+  }
+
+  /* Center slide artwork inside the unobscured safe area (notch/status vs gesture bar) */
+  .case-study-modal.is-deck-modal .cs-deck-slide {
+    box-sizing: border-box !important;
+    padding:
+      env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px)
+      env(safe-area-inset-top, 0px) !important;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nums,
@@ -2371,10 +2392,18 @@
   }
 }
 
-/* Mobile Real Landscape (when auto-rotate is on): True Fullscreen + M6 Right Vertical Rail */
+/* Mobile Real Landscape (when auto-rotate is on): True Fullscreen centered to live visualViewport */
 @media screen and (orientation: landscape) and (max-height: 520px) {
   .case-study-modal.is-deck-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
     padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    display: block !important;
+    overflow: hidden !important;
     background: #E2D7B9 !important;
   }
 
@@ -2385,15 +2414,25 @@
   }
 
   .case-study-modal.is-deck-modal .case-study-panel {
-    width: 100vw !important;
+    position: absolute !important;
+    inset: auto !important;
+    top: var(--deck-vt, 0px) !important;
+    left: var(--deck-vl, 0px) !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: var(--deck-vw, 100vw) !important;
     max-width: none !important;
-    height: 100dvh !important;
+    height: var(--deck-vh, 100dvh) !important;
     max-height: none !important;
     margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-sizing: border-box !important;
     overflow: hidden !important;
     background: #E2D7B9 !important;
-    --m6-rail-right: max(12px, env(safe-area-inset-right, 0px));
-    --m6-rail-left: max(12px, env(safe-area-inset-left, 0px));
+    transform: none !important;
+    --m6-rail-right: max(12px, calc(env(safe-area-inset-right, 0px) + 8px));
+    --m6-rail-left: max(12px, calc(env(safe-area-inset-left, 0px) + 8px));
   }
 
   .case-study-modal.is-deck-modal .case-study-content,
@@ -2420,6 +2459,15 @@
     margin-left: 0 !important;
     width: 100% !important;
     height: 100% !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-slide {
+    box-sizing: border-box !important;
+    padding:
+      env(safe-area-inset-top, 0px)
+      env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px)
+      env(safe-area-inset-left, 0px) !important;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nums,

@@ -1443,6 +1443,49 @@
     window.__csDeckKeyHandler = onDeckKey;
     window.addEventListener('keydown', onDeckKey);
 
+    /* Keep rotated mobile deck strictly centered on the true visible visualViewport (fixes mobile address bar / lvh drift) */
+    const modalEl = container.closest('.case-study-modal');
+    const syncDeckViewport = () => {
+      if (!modalEl || !viewport.isConnected) return;
+      const vv = window.visualViewport;
+      const docW = document.documentElement.clientWidth || window.innerWidth;
+      const docH = window.innerHeight || document.documentElement.clientHeight;
+      const vw = Math.round(vv ? Math.min(vv.width, docW) : docW);
+      const vh = Math.round(vv ? Math.min(vv.height, docH) : docH);
+      const rect = modalEl.getBoundingClientRect();
+      const vt = Math.round((vv ? vv.offsetTop : 0) - (rect.height > 0 ? rect.top : 0));
+      const vl = Math.round((vv ? vv.offsetLeft : 0) - (rect.width > 0 ? rect.left : 0));
+      modalEl.style.setProperty('--deck-vw', `${vw}px`);
+      modalEl.style.setProperty('--deck-vh', `${vh}px`);
+      modalEl.style.setProperty('--deck-vt', `${vt}px`);
+      modalEl.style.setProperty('--deck-vl', `${vl}px`);
+    };
+
+    if (typeof window.__csDeckViewportCleanup === 'function') {
+      window.__csDeckViewportCleanup();
+    }
+    const onVpChange = () => syncDeckViewport();
+    const onOrientChange = () => {
+      syncDeckViewport();
+      window.setTimeout(syncDeckViewport, 120);
+      window.setTimeout(syncDeckViewport, 320);
+    };
+    window.addEventListener('resize', onVpChange, { passive: true });
+    window.addEventListener('orientationchange', onOrientChange, { passive: true });
+    window.visualViewport?.addEventListener('resize', onVpChange, { passive: true });
+    window.visualViewport?.addEventListener('scroll', onVpChange, { passive: true });
+    window.__csDeckViewportCleanup = () => {
+      window.removeEventListener('resize', onVpChange);
+      window.removeEventListener('orientationchange', onOrientChange);
+      window.visualViewport?.removeEventListener('resize', onVpChange);
+      window.visualViewport?.removeEventListener('scroll', onVpChange);
+    };
+
+    syncDeckViewport();
+    requestAnimationFrame(syncDeckViewport);
+    window.setTimeout(syncDeckViewport, 120);
+    window.setTimeout(syncDeckViewport, 320);
+
     goTo(initialSlide, true);
     return true;
   };
