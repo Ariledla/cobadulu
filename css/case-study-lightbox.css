@@ -1820,7 +1820,8 @@
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  background: #E2D7B9;
   pointer-events: none;
 }
 
@@ -1913,63 +1914,148 @@
   background: #FD6325;
 }
 
-@media screen and (max-width: 767px) and (min-height: 480px) {
-  .case-study-modal.is-deck-modal .case-study-panel,
-  .case-study-modal.is-deck-modal .case-study-content,
-  .case-study-modal.is-deck-modal .cs-deck-viewport {
-    overflow: visible !important;
+/* Mobile Portrait: Auto-rotated FULLSCREEN landscape slide (tilt phone left / camera on left) */
+@media screen and (max-width: 767px) and (orientation: portrait) {
+  .case-study-modal.is-deck-modal {
+    padding: 0 !important;
+    background: #E2D7B9 !important;
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-stage {
-    border-radius: 10px;
+  .case-study-modal.is-deck-modal .case-study-backdrop {
+    background: #E2D7B9 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .case-study-modal.is-deck-modal .case-study-panel {
+    position: fixed !important;
+    inset: auto !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100dvh !important;
+    max-width: none !important;
+    height: 100vw !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+    transform-origin: center center !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-viewport {
+    touch-action: none;
   }
 
   .case-study-modal.is-deck-modal .case-study-close {
-    top: -46px !important;
-    right: 0 !important;
+    top: 12px !important;
+    right: max(14px, env(safe-area-inset-bottom, 0px)) !important;
     width: 36px !important;
     height: 36px !important;
-    background: #F4EBD7 !important;
-    border: 1.8px solid #003E25 !important;
+    background: rgba(244, 235, 215, 0.92) !important;
+    border: 1.6px solid #003E25 !important;
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-dots {
-    top: calc(100% + 14px);
-    bottom: auto;
-    height: 34px;
-    padding: 0 14px;
-    gap: 7px;
-    background: #F4EBD7;
-    border: 1.8px solid #003E25;
-  }
-
-  .case-study-modal.is-deck-modal .cs-deck-dot {
-    width: 7px;
-    height: 7px;
-  }
-
-  .case-study-modal.is-deck-modal .cs-deck-dot.is-active {
-    width: 18px;
+  .case-study-modal.is-deck-modal .case-study-close::before,
+  .case-study-modal.is-deck-modal .case-study-close::after {
+    width: 15px !important;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav {
-    top: calc(100% + 31px);
-    width: 34px;
-    height: 34px;
-    background: #F4EBD7;
-    border: 1.8px solid #003E25;
+    width: 36px;
+    height: 36px;
+    background: rgba(244, 235, 215, 0.92);
+    color: #003E25;
+    border-color: rgba(0, 62, 37, 0.55);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .case-study-modal.is-deck-modal .cs-deck-nav:not(:disabled):hover {
+      background: #003E25;
+      border-color: #003E25;
+      color: #F4EBD7;
+    }
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav:not(:disabled):active {
+    background: #FD6325;
+    border-color: #FD6325;
+    color: #FFFFFF;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav.is-prev {
-    left: calc(50% - 114px);
+    left: max(14px, env(safe-area-inset-top, 0px));
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav.is-next {
-    right: calc(50% - 114px);
+    right: max(14px, env(safe-area-inset-bottom, 0px));
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-nav:disabled {
-    opacity: 0.36;
+  .case-study-modal.is-deck-modal .cs-deck-nav svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-dots {
+    bottom: 8px;
+    padding: 4px 10px;
+    gap: 6px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-dot.is-active {
+    width: 16px;
+  }
+}
+
+/* Mobile Real Landscape (when auto-rotate is on): True Fullscreen 100vw x 100dvh */
+@media screen and (orientation: landscape) and (max-height: 520px) {
+  .case-study-modal.is-deck-modal {
+    padding: 0 !important;
+    background: #E2D7B9 !important;
+  }
+
+  .case-study-modal.is-deck-modal .case-study-backdrop {
+    background: #E2D7B9 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .case-study-modal.is-deck-modal .case-study-panel {
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  .case-study-modal.is-deck-modal .case-study-close {
+    top: 10px !important;
+    right: max(14px, env(safe-area-inset-right, 0px)) !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav.is-prev {
+    left: max(12px, env(safe-area-inset-left, 0px));
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav.is-next {
+    right: max(12px, env(safe-area-inset-right, 0px));
   }
 }
 

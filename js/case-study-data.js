@@ -1274,10 +1274,13 @@
       dot.addEventListener('click', () => goTo(Number(dot.dataset.deckGoto || 0)));
     });
 
-    /* Touch / pointer swipe left & right */
+    /* Touch / pointer swipe (automatically maps axis when rotated 90deg on mobile portrait) */
     let startX = 0;
     let startY = 0;
     let tracking = false;
+    const isPortraitRotated = () =>
+      window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
+
     viewport.addEventListener('pointerdown', e => {
       if (e.target.closest('button')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -1290,7 +1293,13 @@
       tracking = false;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (isPortraitRotated()) {
+        /* When rotated 90deg CW (phone tilted left), natural left-right swipe runs along screen Y */
+        if (Math.abs(dy) > 36 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+          if (dy < 0) goTo(index + 1);
+          else goTo(index - 1);
+        }
+      } else if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx < 0) goTo(index + 1);
         else goTo(index - 1);
       }
