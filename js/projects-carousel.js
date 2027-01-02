@@ -360,6 +360,8 @@
           String(active)
         );
       });
+
+      window.portfolioSession?.saveProjectIndex?.(activeIndex);
     }
 
     /* ================================================
@@ -810,10 +812,18 @@
        INITIAL POSITION
        ================================================ */
 
-    setActive(0);
+    const savedProjectIndex = Math.max(
+      0,
+      Math.min(
+        Number(window.portfolioSession?.getSavedProjectIndex?.()) || 0,
+        slides.length - 1
+      )
+    );
+
+    setActive(savedProjectIndex);
 
     initialFrame = requestAnimationFrame(() => {
-      goTo(0, false);
+      goTo(savedProjectIndex, false);
     });
 
     /* ================================================

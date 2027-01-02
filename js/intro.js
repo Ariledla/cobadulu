@@ -28,11 +28,37 @@ document.addEventListener(
         "intro-ghost"
       );
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const INTRO_SESSION_KEY = "portfolioIntroPlayed_v1";
+
+    function hasPlayedIntroInSession() {
+      if (document.documentElement.classList.contains("intro-skip")) {
+        return true;
+      }
+      try {
+        return sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function markIntroPlayedInSession() {
+      try {
+        sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+      } catch (_) {}
+    }
+
+    if (
+      hasPlayedIntroInSession() ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      markIntroPlayedInSession();
       introScreen?.remove();
       document.body.classList.remove('intro-active');
       return;
     }
+
+    /* Mark played for this browser/tab session so refresh skips the ghost intro */
+    markIntroPlayedInSession();
 
 
 

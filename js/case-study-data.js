@@ -915,12 +915,22 @@
     window.__csProfileLockHandler = onProfileLocked;
     window.addEventListener('portfolioProfileLocked', onProfileLocked);
 
-    function updateSlide(nextIdx) {
+    function updateSlide(nextIdx, instant = false) {
       index = Math.max(0, Math.min(total - 1, nextIdx));
+      if (instant) {
+        track.style.transition = 'none';
+      }
       track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+      if (instant) {
+        void track.offsetWidth;
+        track.style.transition = '';
+      }
       countEl.textContent = `${pad2(index + 1)} / ${pad2(total)}`;
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === total - 1;
+      if (typeof options.onSlideChange === 'function') {
+        options.onSlideChange(index);
+      }
     }
 
     function renderComments() {
@@ -1212,11 +1222,14 @@
     window.addEventListener('keydown', onKey);
 
     renderComments();
-    if (!isCommentsOnly) updateSlide(0);
+    if (!isCommentsOnly) {
+      const startIdx = Math.max(0, Math.min(total - 1, Number(options.initialSlide) || 0));
+      updateSlide(startIdx, startIdx > 0);
+    }
     syncAllProjectsFromDB();
   };
 
-  window.renderCaseStudyDeck = function renderCaseStudyDeck(container, projectId, fallbackTitle) {
+  window.renderCaseStudyDeck = function renderCaseStudyDeck(container, projectId, fallbackTitle, options = {}) {
     const id = projectId || 'project-01';
     const proj = PROJECTS[id];
     if (!proj || !Array.isArray(proj.deckSlides) || !proj.deckSlides.length) {
@@ -1225,7 +1238,8 @@
 
     const slides = proj.deckSlides;
     const total = slides.length;
-    let index = 0;
+    const initialSlide = Math.max(0, Math.min(total - 1, Number(options.initialSlide) || 0));
+    let index = initialSlide;
 
     container.innerHTML = `
       <div class="cs-deck-viewport" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(proj.title || fallbackTitle || 'Case study slides')}">
@@ -1233,18 +1247,18 @@
           <div class="cs-deck-track">
             ${slides.map((s, i) => `
               <div class="cs-deck-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}">
-                <img class="cs-deck-img" src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt || '')}" draggable="false" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
+                <img class="cs-deck-img" src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt || '')}" draggable="false" loading="${i <= initialSlide + 1 ? 'eager' : 'lazy'}" decoding="async">
               </div>
             `).join('')}
           </div>
         </div>
 
-        <button type="button" class="cs-deck-nav is-prev" aria-label="Previous slide" disabled>${CHEV_L}</button>
-        <button type="button" class="cs-deck-nav is-next" aria-label="Next slide" ${total <= 1 ? 'disabled' : ''}>${CHEV_R}</button>
+        <button type="button" class="cs-deck-nav is-prev" aria-label="Previous slide" ${initialSlide === 0 ? 'disabled' : ''}>${CHEV_L}</button>
+        <button type="button" class="cs-deck-nav is-next" aria-label="Next slide" ${total <= 1 || initialSlide === total - 1 ? 'disabled' : ''}>${CHEV_R}</button>
 
         <div class="cs-deck-dots" role="tablist" aria-label="Slide navigation">
           ${slides.map((_, i) => `
-            <button type="button" class="cs-deck-dot ${i === 0 ? 'is-active' : ''}" data-deck-goto="${i}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" aria-label="Go to slide ${i + 1}"></button>
+            <button type="button" class="cs-deck-dot ${i === initialSlide ? 'is-active' : ''}" data-deck-goto="${i}" role="tab" aria-selected="${i === initialSlide ? 'true' : 'false'}" aria-label="Go to slide ${i + 1}"></button>
           `).join('')}
         </div>
       </div>
@@ -1256,9 +1270,16 @@
     const nextBtn = container.querySelector('.cs-deck-nav.is-next');
     const dots = Array.from(container.querySelectorAll('.cs-deck-dot'));
 
-    function goTo(nextIdx) {
+    function goTo(nextIdx, instant = false) {
       index = Math.max(0, Math.min(total - 1, nextIdx));
+      if (instant) {
+        track.style.transition = 'none';
+      }
       track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+      if (instant) {
+        void track.offsetWidth;
+        track.style.transition = '';
+      }
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === total - 1;
       dots.forEach((dot, i) => {
@@ -1266,6 +1287,9 @@
         dot.classList.toggle('is-active', active);
         dot.setAttribute('aria-selected', active ? 'true' : 'false');
       });
+      if (typeof options.onSlideChange === 'function') {
+        options.onSlideChange(index);
+      }
     }
 
     prevBtn.addEventListener('click', () => goTo(index - 1));
@@ -1319,7 +1343,7 @@
     window.__csDeckKeyHandler = onDeckKey;
     window.addEventListener('keydown', onDeckKey);
 
-    goTo(0);
+    goTo(initialSlide, true);
     return true;
   };
 })();

@@ -21,6 +21,33 @@
 
   <title>Udin Saipudin — Data Analysis Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    html.intro-skip #intro-screen { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+    html.intro-skip body.intro-active { overflow: auto !important; }
+    html.is-restoring #navbar-root,
+    html.is-restoring #main-root,
+    html.is-restoring #footer-root { visibility: hidden; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem("portfolioIntroPlayed_v1") === "1") {
+          var root = document.documentElement;
+          root.classList.add("intro-skip");
+          var raw = sessionStorage.getItem("portfolioViewState_v1");
+          if (raw) {
+            var st = JSON.parse(raw);
+            if (st && ((Number(st.scrollY) || 0) > 20 || (st.modal && st.modal.open) || (Number(st.projectIndex) || 0) > 0)) {
+              root.classList.add("is-restoring");
+              window.setTimeout(function () {
+                root.classList.remove("is-restoring");
+              }, 1800);
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- ================================================
        PRELOAD
@@ -51,7 +78,7 @@
 
   <link
     rel="stylesheet"
-    href="css/intro.css?v=20261027-tablet"
+    href="css/intro.css?v=20270102-norefreshintro"
   >
 
 
@@ -308,12 +335,12 @@
        ================================================ -->
 
   <script
-    src="js/intro.js"
+    src="js/intro.js?v=20270102-norefreshintro"
     defer
   ></script>
 
   <script
-    src="js/navbar.js?v=20261231-smoothzoom"
+    src="js/navbar.js?v=20270102-restore"
     defer
   ></script>
 
@@ -338,17 +365,17 @@
   ></script>
 
   <script
-    src="js/projects-carousel.js?v=20261231-smoothzoom"
+    src="js/projects-carousel.js?v=20270102-restore"
     defer
   ></script>
 
   <script
-    src="js/case-study-data.js?v=20270102-v8"
+    src="js/case-study-data.js?v=20270102-restore"
     defer
   ></script>
 
   <script
-    src="js/app.js?v=20270102-deck169"
+    src="js/app.js?v=20270102-restore"
     defer
   ></script>
 

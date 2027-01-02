@@ -95,25 +95,150 @@
   ];
 
   /* =====================================================
-     04. FORCE HOME POSITION (NEVER INTERRUPT USER SCROLL)
+     04. SESSION VIEW STATE (RESTORE ON REFRESH, HOME ON FRESH VISIT)
      ===================================================== */
+
+  const VIEW_STATE_KEY = "portfolioViewState_v1";
+  const isReturningSession = document.documentElement.classList.contains("intro-skip");
+
+  function readSavedViewState() {
+    try {
+      const raw = sessionStorage.getItem(VIEW_STATE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  const pendingRestore = isReturningSession ? readSavedViewState() : null;
+  if (!isReturningSession) {
+    try { sessionStorage.removeItem(VIEW_STATE_KEY); } catch (_) {}
+  }
+
+  let restoreFinished = false;
+  let currentViewState = pendingRestore
+    ? {
+        scrollY: Number(pendingRestore.scrollY) || 0,
+        sectionId: pendingRestore.sectionId || "home",
+        sectionOffset: Number(pendingRestore.sectionOffset) || 0,
+        projectIndex: Number(pendingRestore.projectIndex) || 0,
+        modal: pendingRestore.modal && pendingRestore.modal.open ? { ...pendingRestore.modal } : null
+      }
+    : {
+        scrollY: 0,
+        sectionId: "home",
+        sectionOffset: 0,
+        projectIndex: 0,
+        modal: null
+      };
+
+  function persistViewState(force = false) {
+    if (!restoreFinished && !force) return;
+    try {
+      sessionStorage.setItem(VIEW_STATE_KEY, JSON.stringify(currentViewState));
+    } catch (_) {}
+  }
+
+  function captureScrollState() {
+    if (!restoreFinished) return;
+    const scrollY = Math.max(0, Math.round(window.scrollY));
+    let sectionId = "home";
+    let sectionOffset = 0;
+
+    if (scrollY > 25) {
+      const threshold = scrollY + 140;
+      for (const { id } of sectionFiles) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const secTop = Math.round(el.getBoundingClientRect().top + scrollY);
+        if (secTop <= threshold) {
+          sectionId = id;
+          sectionOffset = Math.round(scrollY - secTop);
+        }
+      }
+    }
+
+    currentViewState.scrollY = scrollY;
+    currentViewState.sectionId = sectionId;
+    currentViewState.sectionOffset = sectionOffset;
+    persistViewState();
+  }
+
+  window.portfolioSession = {
+    getSavedProjectIndex() {
+      return pendingRestore && Number.isFinite(Number(pendingRestore.projectIndex))
+        ? Number(pendingRestore.projectIndex)
+        : 0;
+    },
+    saveProjectIndex(idx) {
+      if (!restoreFinished) return;
+      currentViewState.projectIndex = Math.max(0, Number(idx) || 0);
+      persistViewState();
+    }
+  };
 
   let userTouchedPage = false;
   const markUserInteracted = () => { userTouchedPage = true; };
   window.addEventListener("touchstart", markUserInteracted, { once: true, passive: true });
   window.addEventListener("wheel", markUserInteracted, { once: true, passive: true });
   window.addEventListener("pointerdown", markUserInteracted, { once: true, passive: true });
+  window.addEventListener("keydown", e => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Space", "Home", "End"].includes(e.key)) {
+      userTouchedPage = true;
+    }
+  }, { passive: true });
 
-  function forceHome() {
-    if (userTouchedPage) return;
-
-    window.scrollTo(0, 0);
-
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
+  function jumpScrollInstant(y) {
+    const htmlEl = document.documentElement;
+    const prevBehavior = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    htmlEl.scrollTop = y;
+    document.body.scrollTop = y;
+    htmlEl.style.scrollBehavior = prevBehavior;
   }
 
-  forceHome();
+  function applyInitialPosition(allowWhenModalOpen = false) {
+    if (userTouchedPage) return;
+    if (!allowWhenModalOpen && document.body.classList.contains("case-study-open")) return;
+
+    if (!pendingRestore) {
+      jumpScrollInstant(0);
+      return;
+    }
+
+    let targetY = Math.max(0, Number(pendingRestore.scrollY) || 0);
+    if (pendingRestore.sectionId && pendingRestore.sectionId !== "home") {
+      const secEl = document.getElementById(pendingRestore.sectionId);
+      if (secEl && Number.isFinite(Number(pendingRestore.sectionOffset))) {
+        const secTop = Math.round(secEl.getBoundingClientRect().top + window.scrollY);
+        targetY = secTop + Number(pendingRestore.sectionOffset);
+      }
+    }
+
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    targetY = Math.max(0, Math.min(Math.round(targetY), maxScroll));
+    jumpScrollInstant(targetY);
+    window.syncNavbarState?.();
+  }
+
+  let scrollSaveTimer = null;
+  window.addEventListener("scroll", () => {
+    if (!restoreFinished) return;
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = window.setTimeout(captureScrollState, 120);
+  }, { passive: true });
+  window.addEventListener("pagehide", captureScrollState);
+  window.addEventListener("beforeunload", captureScrollState);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") captureScrollState();
+  });
+
+  if (!pendingRestore) {
+    jumpScrollInstant(0);
+  }
 
   /* =====================================================
      05. FETCH HTML
@@ -263,13 +388,13 @@
        OPEN CASE STUDY
        ================================================= */
 
-    function openCaseStudy(trigger, mode = "slides") {
+    function openCaseStudy(trigger, mode = "slides", options = {}) {
       if (closeModeTimer) {
         clearTimeout(closeModeTimer);
         closeModeTimer = null;
       }
 
-      const card = trigger.closest(".project-tile");
+      const card = trigger?.closest?.(".project-tile");
 
       const projectTitle =
         card?.querySelector(
@@ -284,14 +409,27 @@
         "Project Case Study";
 
       const projectId =
-        trigger.dataset.project ||
-        trigger.dataset.coverComments ||
+        options.projectId ||
+        trigger?.dataset?.project ||
+        trigger?.dataset?.coverComments ||
         "project-01";
+
+      const initialSlide = Math.max(0, Number(options.initialSlide) || 0);
 
       modal.dataset.projectTitle = projectTitle;
       modal.dataset.projectId = projectId;
       modal.classList.toggle("is-comments-modal", mode === "comments");
       modal.classList.remove("is-deck-modal");
+
+      const onSlideChange = slideIdx => {
+        currentViewState.modal = {
+          open: true,
+          projectId,
+          mode,
+          slideIndex: Math.max(0, Number(slideIdx) || 0)
+        };
+        persistViewState(true);
+      };
 
       if (content) {
         content.replaceChildren();
@@ -303,18 +441,31 @@
         ) {
           window.renderCaseStudyLightbox(content, projectId, projectTitle, {
             mode: "comments",
+            initialSlide,
+            onSlideChange,
             onClose: closeCaseStudy
           });
         } else if (
           mode === "slides" &&
           typeof window.renderCaseStudyDeck === 'function' &&
-          window.renderCaseStudyDeck(content, projectId, projectTitle)
+          window.renderCaseStudyDeck(content, projectId, projectTitle, {
+            initialSlide,
+            onSlideChange
+          })
         ) {
           modal.classList.add("is-deck-modal");
         }
       }
 
-      previousFocus = document.activeElement;
+      currentViewState.modal = {
+        open: true,
+        projectId,
+        mode,
+        slideIndex: initialSlide
+      };
+      persistViewState(true);
+
+      previousFocus = options.isRestore ? null : document.activeElement;
 
       modal.classList.add("is-open");
 
@@ -353,6 +504,9 @@
         return;
       }
 
+      currentViewState.modal = null;
+      persistViewState(true);
+
       modal.classList.remove("is-open");
 
       modal.setAttribute(
@@ -383,7 +537,7 @@
         previousFocus &&
         typeof previousFocus.focus === "function"
       ) {
-        previousFocus.focus();
+        previousFocus.focus({ preventScroll: true });
       }
     }
 
@@ -491,6 +645,24 @@
       caseStudyLinks.length,
       "case study links initialized"
     );
+
+    if (pendingRestore?.modal?.open) {
+      const savedModal = pendingRestore.modal;
+      const savedId = savedModal.projectId || "project-01";
+      const savedMode = savedModal.mode === "comments" ? "comments" : "slides";
+      const trigger =
+        savedMode === "comments"
+          ? projectsSection.querySelector(`[data-cover-comments="${savedId}"]`)
+          : projectsSection.querySelector(`.project-link[data-project="${savedId}"]`) ||
+            caseStudyLinks[0];
+      if (trigger) {
+        openCaseStudy(trigger, savedMode, {
+          projectId: savedId,
+          initialSlide: Number(savedModal.slideIndex) || 0,
+          isRestore: true
+        });
+      }
+    }
   }
 
   /* =====================================================
@@ -522,7 +694,9 @@
       return;
     }
 
-    forceHome();
+    if (!pendingRestore) {
+      jumpScrollInstant(0);
+    }
 
     try {
       /* =================================================
@@ -605,10 +779,10 @@
          INITIALIZE FEATURES
          ================================================= */
 
-      forceHome();
+      applyInitialPosition(true);
 
       requestAnimationFrame(() => {
-        forceHome();
+        applyInitialPosition(true);
 
         /* NAVBAR */
 
@@ -640,27 +814,30 @@
         window.initFooter?.();
 
         requestAnimationFrame(() => {
-          forceHome();
-
-          document.documentElement.classList.add(
-            "app-ready"
-          );
+          applyInitialPosition();
+          window.syncNavbarState?.();
+          document.documentElement.classList.remove("is-restoring");
+          document.documentElement.classList.add("app-ready");
+          restoreFinished = true;
+          captureScrollState();
         });
       });
 
       /* =================================================
          INITIAL SCROLL RESTORE GUARD
 
-         Only runs during initial loading.
-         Does not block normal navigation later.
+         Re-aligns after fonts/images settle during initial load.
+         Stops immediately once the user interacts.
          ================================================= */
 
-      window.setTimeout(forceHome, 50);
-      window.setTimeout(forceHome, 150);
-      window.setTimeout(forceHome, 300);
-      window.setTimeout(forceHome, 600);
+      document.fonts?.ready.then(() => applyInitialPosition());
+      window.setTimeout(() => applyInitialPosition(), 50);
+      window.setTimeout(() => applyInitialPosition(), 150);
+      window.setTimeout(() => applyInitialPosition(), 300);
+      window.setTimeout(() => applyInitialPosition(), 600);
 
     } catch (error) {
+      document.documentElement.classList.remove("is-restoring");
       console.error(
         "Portfolio failed to load:",
         error
@@ -674,8 +851,9 @@
 
   window.addEventListener(
     "pageshow",
-    () => {
-      forceHome();
+    event => {
+      if (event.persisted) return;
+      applyInitialPosition();
     }
   );
 
@@ -686,10 +864,10 @@
   window.addEventListener(
     "load",
     () => {
-      forceHome();
+      applyInitialPosition();
 
       window.setTimeout(
-        forceHome,
+        () => applyInitialPosition(),
         100
       );
     }

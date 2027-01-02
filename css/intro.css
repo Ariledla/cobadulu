@@ -93,6 +93,21 @@
 
 
 /* =========================================================
+   SKIP INTRO ON REFRESH (SAME BROWSER TAB SESSION)
+   ========================================================= */
+
+html.intro-skip .intro-screen {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+html.intro-skip body.intro-active {
+  overflow: auto !important;
+}
+
+/* =========================================================
    LOCK PAGE
    ========================================================= */
 

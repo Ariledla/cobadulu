@@ -848,7 +848,7 @@
     }
 
     syncScrolledState();
-    setActiveLink("home");
+    updateActiveSection();
 
     console.log(
       "Navbar visual navigation ready."
@@ -860,6 +860,12 @@
      ===================================================== */
 
   window.initNavbar = initNavbar;
+
+  window.syncNavbarState = function() {
+    refreshMetricsCache();
+    syncScrolledState();
+    updateActiveSection();
+  };
 
   /* =====================================================
      26. GLOBAL PROGRAMMATIC NAVIGATION
