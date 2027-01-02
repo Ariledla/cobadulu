@@ -16,6 +16,8 @@
   const CHAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>';
   const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
   const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+  const DECK_CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.2 18 8.2 12 14.2 6"/></svg>';
+  const DECK_CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9.8 18 15.8 12 9.8 6"/></svg>';
   const CLOSE_X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
   const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V8Z"/></svg>';
   const OWNER_STAR_SVG = '<svg viewBox="2 2 20 20" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2C12.9 8.1 15.9 11.1 22 12C15.9 12.9 12.9 15.9 12 22C11.1 15.9 8.1 12.9 2 12C8.1 11.1 11.1 8.1 12 2Z"/></svg>';
@@ -1242,23 +1244,34 @@
     let index = initialSlide;
 
     container.innerHTML = `
-      <div class="cs-deck-viewport" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(proj.title || fallbackTitle || 'Case study slides')}">
-        <div class="cs-deck-stage">
-          <div class="cs-deck-track">
-            ${slides.map((s, i) => `
-              <div class="cs-deck-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}">
-                <img class="cs-deck-img" src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt || '')}" draggable="false" loading="${i <= initialSlide + 1 ? 'eager' : 'lazy'}" decoding="async">
+      <div class="cs-deck-shell">
+        <div class="cs-deck-row">
+          <button type="button" class="cs-deck-nav is-prev" aria-label="Previous slide" ${initialSlide === 0 ? 'disabled' : ''}>${DECK_CHEV_L}</button>
+
+          <div class="cs-deck-viewport" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(proj.title || fallbackTitle || 'Case study slides')}">
+            <div class="cs-deck-stage">
+              <div class="cs-deck-track">
+                ${slides.map((s, i) => `
+                  <div class="cs-deck-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}">
+                    <img class="cs-deck-img" src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt || '')}" draggable="false" loading="${i <= initialSlide + 1 ? 'eager' : 'lazy'}" decoding="async">
+                  </div>
+                `).join('')}
               </div>
-            `).join('')}
+            </div>
+
+            <button type="button" class="cs-deck-close" aria-label="Close case study">${CLOSE_X_SVG}</button>
           </div>
+
+          <div class="cs-deck-rail-counter" aria-live="polite">
+            <span class="cs-deck-cur">${initialSlide + 1}</span><span class="cs-deck-sep">/</span><span class="cs-deck-tot">${total}</span>
+          </div>
+
+          <button type="button" class="cs-deck-nav is-next" aria-label="Next slide" ${total <= 1 || initialSlide === total - 1 ? 'disabled' : ''}>${DECK_CHEV_R}</button>
         </div>
 
-        <button type="button" class="cs-deck-nav is-prev" aria-label="Previous slide" ${initialSlide === 0 ? 'disabled' : ''}>${CHEV_L}</button>
-        <button type="button" class="cs-deck-nav is-next" aria-label="Next slide" ${total <= 1 || initialSlide === total - 1 ? 'disabled' : ''}>${CHEV_R}</button>
-
-        <div class="cs-deck-dots" role="tablist" aria-label="Slide navigation">
+        <div class="cs-deck-nums" role="tablist" aria-label="Slide navigation">
           ${slides.map((_, i) => `
-            <button type="button" class="cs-deck-dot ${i === initialSlide ? 'is-active' : ''}" data-deck-goto="${i}" role="tab" aria-selected="${i === initialSlide ? 'true' : 'false'}" aria-label="Go to slide ${i + 1}"></button>
+            <button type="button" class="cs-deck-num ${i === initialSlide ? 'is-active' : ''}" data-deck-goto="${i}" role="tab" aria-selected="${i === initialSlide ? 'true' : 'false'}" aria-label="Go to slide ${i + 1}">${i + 1}</button>
           `).join('')}
         </div>
       </div>
@@ -1268,7 +1281,9 @@
     const track = container.querySelector('.cs-deck-track');
     const prevBtn = container.querySelector('.cs-deck-nav.is-prev');
     const nextBtn = container.querySelector('.cs-deck-nav.is-next');
-    const dots = Array.from(container.querySelectorAll('.cs-deck-dot'));
+    const deckCloseBtn = container.querySelector('.cs-deck-close');
+    const curEl = container.querySelector('.cs-deck-cur');
+    const numBtns = Array.from(container.querySelectorAll('.cs-deck-num'));
 
     function goTo(nextIdx, instant = false) {
       index = Math.max(0, Math.min(total - 1, nextIdx));
@@ -1282,10 +1297,11 @@
       }
       prevBtn.disabled = index === 0;
       nextBtn.disabled = index === total - 1;
-      dots.forEach((dot, i) => {
+      if (curEl) curEl.textContent = String(index + 1);
+      numBtns.forEach((btn, i) => {
         const active = i === index;
-        dot.classList.toggle('is-active', active);
-        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
       if (typeof options.onSlideChange === 'function') {
         options.onSlideChange(index);
@@ -1294,8 +1310,11 @@
 
     prevBtn.addEventListener('click', () => goTo(index - 1));
     nextBtn.addEventListener('click', () => goTo(index + 1));
-    dots.forEach(dot => {
-      dot.addEventListener('click', () => goTo(Number(dot.dataset.deckGoto || 0)));
+    deckCloseBtn?.addEventListener('click', () => {
+      if (typeof options.onClose === 'function') options.onClose();
+    });
+    numBtns.forEach(btn => {
+      btn.addEventListener('click', () => goTo(Number(btn.dataset.deckGoto || 0)));
     });
 
     /* Touch / pointer swipe (automatically maps axis when rotated 90deg on mobile portrait) */

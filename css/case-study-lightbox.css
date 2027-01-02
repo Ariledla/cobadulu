@@ -1731,64 +1731,62 @@
 }
 
 .case-study-modal.is-deck-modal .case-study-panel {
-  width: min(1220px, 94vw, calc((100dvh - clamp(24px, 5dvh, 56px)) * 16 / 9)) !important;
-  max-width: 1220px !important;
+  width: auto !important;
+  max-width: 98vw !important;
   height: auto !important;
-  aspect-ratio: 16 / 9 !important;
-  max-height: calc(100dvh - clamp(24px, 5dvh, 56px)) !important;
+  aspect-ratio: auto !important;
+  max-height: 98dvh !important;
   min-height: 0 !important;
   margin: auto !important;
   padding: 0 !important;
-  background: #E2D7B9 !important;
-  border: 2.2px solid #003E25 !important;
-  border-radius: clamp(12px, 1.8vw, 24px) !important;
-  box-shadow: 0 28px 72px rgba(0, 18, 11, 0.34) !important;
-  overflow: hidden !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
 }
 
 .case-study-modal.is-deck-modal .case-study-content {
-  width: 100% !important;
-  height: 100% !important;
+  width: auto !important;
+  height: auto !important;
   padding: 0 !important;
   margin: 0 !important;
-  background: #E2D7B9 !important;
-  overflow: hidden !important;
-  display: block !important;
+  background: transparent !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
+/* Use integrated Opsi 01 close button inside the 16:9 slide frame */
 .case-study-modal.is-deck-modal .case-study-close {
-  top: clamp(8px, 1.3vw, 16px) !important;
-  right: clamp(8px, 1.3vw, 16px) !important;
-  width: clamp(28px, 2.8vw, 38px) !important;
-  height: clamp(28px, 2.8vw, 38px) !important;
-  background: rgba(244, 235, 215, 0.86) !important;
-  border: 1.5px solid rgba(0, 62, 37, 0.72) !important;
-  color: #003E25 !important;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  z-index: 8 !important;
+  display: none !important;
 }
 
-.case-study-modal.is-deck-modal .case-study-close::before,
-.case-study-modal.is-deck-modal .case-study-close::after {
-  width: clamp(12px, 1.25vw, 16px) !important;
-  height: 2.2px !important;
+.cs-deck-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.8dvh, 18px);
 }
 
-.case-study-modal.is-deck-modal .case-study-close:hover,
-.case-study-modal.is-deck-modal .case-study-close:active {
-  background: #003E25 !important;
-  border-color: #003E25 !important;
-  color: #F4EBD7 !important;
+.cs-deck-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.8vw, 22px);
 }
 
 .cs-deck-viewport {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: min(1140px, calc(96vw - 128px), calc((100dvh - 104px) * 16 / 9));
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #E2D7B9;
-  border-radius: inherit;
+  border: 2.4px solid #003E25;
+  border-radius: clamp(12px, 1.6vw, 22px);
+  box-shadow: 0 26px 68px rgba(0, 18, 11, 0.42);
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -1814,6 +1812,9 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .cs-deck-img {
@@ -1821,100 +1822,161 @@
   height: 100%;
   display: block;
   object-fit: contain;
+  object-position: center center;
   background: #E2D7B9;
   pointer-events: none;
 }
 
-.cs-deck-nav {
+/* Opsi 01 Close Button (inside top-right corner of 16:9 frame on Desktop; aligned with rail on Mobile) */
+.cs-deck-close {
   appearance: none;
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 6;
-  width: clamp(28px, 2.8vw, 38px);
-  height: clamp(28px, 2.8vw, 38px);
+  top: clamp(10px, 1.2vw, 15px);
+  right: clamp(10px, 1.2vw, 15px);
+  z-index: 8;
+  width: clamp(32px, 2.7vw, 38px);
+  height: clamp(32px, 2.7vw, 38px);
   padding: 0;
-  border-radius: 50%;
-  border: 1.5px solid rgba(0, 62, 37, 0.35);
-  background: rgba(244, 235, 215, 0.80);
+  border-radius: 10px;
+  border: 2px solid #003E25;
+  background: #F4EBD7;
   color: #003E25;
-  display: grid;
-  place-items: center;
+  box-shadow: 3px 3px 0 #003E25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
   cursor: pointer;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease, border-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease, transform 140ms ease, box-shadow 140ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.cs-deck-nav.is-prev {
-  left: clamp(6px, 1vw, 14px);
+.cs-deck-close svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  pointer-events: none;
 }
 
-.cs-deck-nav.is-next {
-  right: clamp(6px, 1vw, 14px);
+@media (hover: hover) and (pointer: fine) {
+  .cs-deck-close:hover {
+    background: #003E25;
+    color: #F4EBD7;
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 #003E25;
+  }
+}
+
+.cs-deck-close:active {
+  background: #FD6325;
+  color: #FFF8EE;
+  transform: translate(2.5px, 2.5px);
+  box-shadow: 0.5px 0.5px 0 #003E25;
+}
+
+/* Opsi 01 Side Navigation Buttons (Outside Left & Right of 16:9 Slide on Desktop) */
+.cs-deck-nav {
+  appearance: none;
+  flex: 0 0 auto;
+  width: clamp(38px, 3.2vw, 44px);
+  height: clamp(38px, 3.2vw, 44px);
+  padding: 0;
+  border-radius: 11px;
+  border: 2.2px solid #003E25;
+  background: #F4EBD7;
+  color: #003E25;
+  box-shadow: 3.5px 3.5px 0 #003E25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 140ms ease, box-shadow 140ms ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .cs-deck-nav svg {
-  width: clamp(13px, 1.3vw, 17px);
-  height: clamp(13px, 1.3vw, 17px);
+  width: 18px;
+  height: 18px;
+  display: block;
   pointer-events: none;
 }
 
 .cs-deck-nav:disabled {
-  opacity: 0;
+  opacity: 0.34;
   pointer-events: none;
+  box-shadow: 2px 2px 0 #003E25;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cs-deck-nav:not(:disabled):hover {
     background: #003E25;
-    border-color: #003E25;
     color: #F4EBD7;
+    transform: translate(1px, 1px);
+    box-shadow: 2.5px 2.5px 0 #003E25;
   }
 }
 
 .cs-deck-nav:not(:disabled):active {
   background: #FD6325;
-  border-color: #FD6325;
-  color: #FFFFFF;
+  color: #FFF8EE;
+  transform: translate(2.5px, 2.5px);
+  box-shadow: 1px 1px 0 #003E25;
 }
 
-.cs-deck-dots {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(6px, 1vw, 12px);
-  transform: translateX(-50%);
-  z-index: 6;
+/* Mobile-only vertical rail counter (hidden on Desktop) */
+.cs-deck-rail-counter {
+  display: none;
+}
+
+/* Opsi 01 Numbered Page Buttons (Outside Below 16:9 Slide on Desktop) */
+.cs-deck-nums {
   display: inline-flex;
   align-items: center;
-  gap: clamp(4px, 0.6vw, 7px);
-  padding: clamp(3px, 0.4vw, 5px) clamp(7px, 0.9vw, 11px);
-  border-radius: 999px;
-  background: rgba(244, 235, 215, 0.72);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  justify-content: center;
+  gap: 8px;
 }
 
-.cs-deck-dot {
+.cs-deck-num {
   appearance: none;
-  border: 0;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  width: clamp(5px, 0.55vw, 7px);
-  height: clamp(5px, 0.55vw, 7px);
-  border-radius: 999px;
-  background: rgba(0, 62, 37, 0.28);
+  border-radius: 8px;
+  border: 2px solid #003E25;
+  background: #F4EBD7;
+  color: #003E25;
+  box-shadow: 2.5px 2.5px 0 #003E25;
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: width 220ms ease, background-color 180ms ease;
+  transition: background-color 150ms ease, color 150ms ease, transform 140ms ease, box-shadow 140ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.cs-deck-dot.is-active {
-  width: clamp(14px, 1.5vw, 20px);
-  background: #FD6325;
+@media (hover: hover) and (pointer: fine) {
+  .cs-deck-num:not(.is-active):hover {
+    background: #003E25;
+    color: #F4EBD7;
+    transform: translate(1px, 1px);
+    box-shadow: 1.5px 1.5px 0 #003E25;
+  }
 }
 
-/* Mobile Portrait: Auto-rotated FULLSCREEN landscape slide (tilt phone left / camera on left) */
+.cs-deck-num.is-active {
+  background: #FD6325;
+  color: #FFF8EE;
+  border-color: #003E25;
+  box-shadow: 2.5px 2.5px 0 #003E25;
+}
+
+/* Mobile Portrait: Auto-rotated FULLSCREEN landscape + M6 Right Vertical Rail (no bottom bar) */
 @media screen and (max-width: 767px) and (orientation: portrait) {
   .case-study-modal.is-deck-modal {
     padding: 0 !important;
@@ -1938,62 +2000,68 @@
     max-width: none !important;
     height: 100vw !important;
     max-height: none !important;
-    aspect-ratio: auto !important;
     margin: 0 !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
     overflow: hidden !important;
+    background: #E2D7B9 !important;
     transform: translate(-50%, -50%) rotate(90deg) !important;
     transform-origin: center center !important;
+    --m6-rail-right: max(12px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .case-study-modal.is-deck-modal .case-study-content,
+  .case-study-modal.is-deck-modal .cs-deck-shell,
+  .case-study-modal.is-deck-modal .cs-deck-row {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    position: relative !important;
+    gap: 0 !important;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-viewport {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     touch-action: none;
   }
 
-  .case-study-modal.is-deck-modal .case-study-close {
-    top: 12px !important;
-    right: max(14px, env(safe-area-inset-bottom, 0px)) !important;
-    width: 36px !important;
-    height: 36px !important;
-    background: rgba(244, 235, 215, 0.92) !important;
-    border: 1.6px solid #003E25 !important;
+  .case-study-modal.is-deck-modal .cs-deck-nums {
+    display: none !important;
   }
 
-  .case-study-modal.is-deck-modal .case-study-close::before,
-  .case-study-modal.is-deck-modal .case-study-close::after {
-    width: 15px !important;
+  .case-study-modal.is-deck-modal .cs-deck-close {
+    top: 12px;
+    right: var(--m6-rail-right);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 2px solid #003E25;
+    background: #F4EBD7;
+    color: #003E25;
+    box-shadow: 2.5px 2.5px 0 #003E25;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-close svg {
+    width: 14px;
+    height: 14px;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav {
-    width: 36px;
-    height: 36px;
-    background: rgba(244, 235, 215, 0.92);
+    position: absolute;
+    right: var(--m6-rail-right);
+    left: auto;
+    z-index: 8;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 2px solid #003E25;
+    background: #F4EBD7;
     color: #003E25;
-    border-color: rgba(0, 62, 37, 0.55);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .case-study-modal.is-deck-modal .cs-deck-nav:not(:disabled):hover {
-      background: #003E25;
-      border-color: #003E25;
-      color: #F4EBD7;
-    }
-  }
-
-  .case-study-modal.is-deck-modal .cs-deck-nav:not(:disabled):active {
-    background: #FD6325;
-    border-color: #FD6325;
-    color: #FFFFFF;
-  }
-
-  .case-study-modal.is-deck-modal .cs-deck-nav.is-prev {
-    left: max(14px, env(safe-area-inset-top, 0px));
-  }
-
-  .case-study-modal.is-deck-modal .cs-deck-nav.is-next {
-    right: max(14px, env(safe-area-inset-bottom, 0px));
+    box-shadow: 2.5px 2.5px 0 #003E25;
+    transform: translateY(-50%);
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav svg {
@@ -2001,23 +2069,46 @@
     height: 16px;
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-dots {
-    bottom: 8px;
-    padding: 4px 10px;
-    gap: 6px;
+  .case-study-modal.is-deck-modal .cs-deck-nav.is-prev {
+    top: calc(50% - 42px);
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-dot {
-    width: 6px;
-    height: 6px;
+  .case-study-modal.is-deck-modal .cs-deck-nav.is-next {
+    top: calc(50% + 42px);
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-dot.is-active {
-    width: 16px;
+  .case-study-modal.is-deck-modal .cs-deck-nav:not(:disabled):active {
+    background: #FD6325;
+    color: #FFF8EE;
+    transform: translate(1.5px, calc(-50% + 1.5px));
+    box-shadow: 1px 1px 0 #003E25;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-rail-counter {
+    position: absolute;
+    right: var(--m6-rail-right);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 8;
+    width: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #003E25;
+    pointer-events: none;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-rail-counter .cs-deck-cur {
+    color: #FD6325;
   }
 }
 
-/* Mobile Real Landscape (when auto-rotate is on): True Fullscreen 100vw x 100dvh */
+/* Mobile Real Landscape (when auto-rotate is on): True Fullscreen + M6 Right Vertical Rail */
 @media screen and (orientation: landscape) and (max-height: 520px) {
   .case-study-modal.is-deck-modal {
     padding: 0 !important;
@@ -2035,33 +2126,106 @@
     max-width: none !important;
     height: 100dvh !important;
     max-height: none !important;
-    aspect-ratio: auto !important;
     margin: 0 !important;
+    overflow: hidden !important;
+    background: #E2D7B9 !important;
+    --m6-rail-right: max(12px, env(safe-area-inset-right, 0px));
+  }
+
+  .case-study-modal.is-deck-modal .case-study-content,
+  .case-study-modal.is-deck-modal .cs-deck-shell,
+  .case-study-modal.is-deck-modal .cs-deck-row {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    position: relative !important;
+    gap: 0 !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-viewport {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: auto !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    overflow: hidden !important;
   }
 
-  .case-study-modal.is-deck-modal .case-study-close {
-    top: 10px !important;
-    right: max(14px, env(safe-area-inset-right, 0px)) !important;
-    width: 34px !important;
-    height: 34px !important;
+  .case-study-modal.is-deck-modal .cs-deck-nums {
+    display: none !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-close {
+    top: 10px;
+    right: var(--m6-rail-right);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 2px solid #003E25;
+    background: #F4EBD7;
+    color: #003E25;
+    box-shadow: 2.5px 2.5px 0 #003E25;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav {
+    position: absolute;
+    right: var(--m6-rail-right);
+    left: auto;
+    z-index: 8;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 2px solid #003E25;
+    background: #F4EBD7;
+    color: #003E25;
+    box-shadow: 2.5px 2.5px 0 #003E25;
+    transform: translateY(-50%);
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav.is-prev {
-    left: max(12px, env(safe-area-inset-left, 0px));
+    top: calc(50% - 42px);
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nav.is-next {
-    right: max(12px, env(safe-area-inset-right, 0px));
+    top: calc(50% + 42px);
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav:not(:disabled):active {
+    background: #FD6325;
+    color: #FFF8EE;
+    transform: translate(1.5px, calc(-50% + 1.5px));
+    box-shadow: 1px 1px 0 #003E25;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-rail-counter {
+    position: absolute;
+    right: var(--m6-rail-right);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 8;
+    width: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #003E25;
+    pointer-events: none;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-rail-counter .cs-deck-cur {
+    color: #FD6325;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cs-deck-track,
-  .cs-deck-dot {
+  .cs-deck-num,
+  .cs-deck-nav,
+  .cs-deck-close {
     transition: none !important;
   }
 }

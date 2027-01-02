@@ -450,7 +450,8 @@
           typeof window.renderCaseStudyDeck === 'function' &&
           window.renderCaseStudyDeck(content, projectId, projectTitle, {
             initialSlide,
-            onSlideChange
+            onSlideChange,
+            onClose: closeCaseStudy
           })
         ) {
           modal.classList.add("is-deck-modal");
@@ -487,7 +488,7 @@
       const initialFocus =
         mode === "comments"
           ? content?.querySelector(".cs-m08-panel")
-          : closeButton;
+          : (content?.querySelector(".cs-deck-close") || closeButton);
 
       initialFocus?.focus({ preventScroll: true });
       requestAnimationFrame(() => {
