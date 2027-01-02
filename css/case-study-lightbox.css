@@ -1944,6 +1944,8 @@
 .cs-deck-mtool:focus-visible,
 .cs-deck-note-cta:focus,
 .cs-deck-note-cta:focus-visible,
+.cs-deck-note-close:focus,
+.cs-deck-note-close:focus-visible,
 .cs-deck-viewport:focus,
 .cs-deck-viewport:focus-visible {
   outline: none !important;
@@ -2187,6 +2189,7 @@
   background: #F4EBD7;
   color: #003E25;
   box-shadow: 0 18px 42px rgba(0, 16, 10, 0.36);
+  overflow: visible;
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -2196,6 +2199,51 @@
   pointer-events: none;
   transform: translateY(6px);
   transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+}
+
+/* 4D Floating Solid Orange Circle Close Button (strict X-only close) */
+.cs-deck-note-close {
+  appearance: none;
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #FD6325;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 2.5px #E2D7B9;
+  outline: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 110ms ease, transform 80ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-deck-note-close svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-deck-note-close:hover {
+    background: #003E25;
+    color: #FFFFFF;
+  }
+}
+
+.cs-deck-note-close:active {
+  background: #003E25;
+  color: #FFFFFF;
+  transform: scale(0.92);
 }
 
 .cs-deck-note-pop.is-mobile {
@@ -2230,6 +2278,7 @@
   font-weight: 800;
   color: #FD6325;
   white-space: nowrap;
+  padding-right: 10px;
 }
 
 .cs-deck-note-body {
@@ -2501,15 +2550,22 @@
   /* Varian C Opsi 4 floating popover neatly anchored BELOW [ 1/7 ] [ i ] on Mobile */
   .case-study-modal.is-deck-modal .cs-deck-note-pop.is-mobile {
     display: flex;
-    top: 54px;
+    top: 58px;
     bottom: auto;
     left: var(--m6-rail-left);
     right: auto;
-    width: min(336px, calc(100% - 28px));
+    width: min(332px, calc(100% - 40px));
     padding: 14px 16px;
     gap: 10px;
     box-shadow: 0 14px 34px rgba(0, 16, 10, 0.28);
     transform: translateY(-6px);
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-note-pop.is-mobile .cs-deck-note-close {
+    width: 32px;
+    height: 32px;
+    top: -12px;
+    right: -12px;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-shell.is-note-open .cs-deck-note-pop.is-mobile {
@@ -2743,15 +2799,22 @@
 
   .case-study-modal.is-deck-modal .cs-deck-note-pop.is-mobile {
     display: flex;
-    top: 52px;
+    top: 56px;
     bottom: auto;
     left: var(--m6-rail-left);
     right: auto;
-    width: min(336px, calc(100% - 28px));
+    width: min(332px, calc(100% - 40px));
     padding: 14px 16px;
     gap: 10px;
     box-shadow: 0 14px 34px rgba(0, 16, 10, 0.28);
     transform: translateY(-6px);
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-note-pop.is-mobile .cs-deck-note-close {
+    width: 32px;
+    height: 32px;
+    top: -12px;
+    right: -12px;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-shell.is-note-open .cs-deck-note-pop.is-mobile {

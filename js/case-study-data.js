@@ -1256,6 +1256,7 @@
     let index = initialSlide;
 
     const infoCardInnerHtml = hasInfoNote ? `
+      <button type="button" class="cs-deck-note-close" data-close-deck-note aria-label="Tutup info">${CLOSE_X_SVG}</button>
       <div class="cs-deck-note-head">
         <strong class="cs-deck-note-title">${escapeHtml(infoNote.title)}</strong>
         ${infoNote.period ? `<span class="cs-deck-note-yr">${escapeHtml(infoNote.period)}</span>` : ''}
@@ -1337,6 +1338,7 @@
     const swipeHintEl = container.querySelector('.cs-deck-swipe-hint');
     const numBtns = Array.from(container.querySelectorAll('.cs-deck-num'));
     const noteBtns = Array.from(container.querySelectorAll('[data-toggle-deck-note]'));
+    const noteCloseBtns = Array.from(container.querySelectorAll('[data-close-deck-note]'));
     const notePops = Array.from(container.querySelectorAll('.cs-deck-note-pop'));
 
     function setNoteOpen(open) {
@@ -1351,7 +1353,7 @@
     }
 
     function goTo(nextIdx, instant = false) {
-      if (shell.classList.contains('is-note-open')) setNoteOpen(false);
+      if (!instant && shell.classList.contains('is-note-open')) return;
       const clamped = Math.max(0, Math.min(total - 1, nextIdx));
       if (!instant && clamped !== index) {
         shell.classList.add('is-swiped');
@@ -1391,20 +1393,23 @@
     noteBtns.forEach(btn => {
       btn.addEventListener('click', e => {
         e.stopPropagation();
-        setNoteOpen(!shell.classList.contains('is-note-open'));
+        if (!shell.classList.contains('is-note-open')) {
+          setNoteOpen(true);
+        }
       });
     });
 
-    /* Close Info & Sumber popover when clicking anywhere outside it (capture phase beats panel stopPropagation) */
-    const onOutsideClick = e => {
-      if (!shell.isConnected) return;
-      if (!shell.classList.contains('is-note-open')) return;
-      if (e.target.closest('.cs-deck-note-wrap, .cs-deck-note-pop, [data-toggle-deck-note]')) return;
-      setNoteOpen(false);
-    };
-    document.removeEventListener('click', window.__csDeckOutsideHandler, true);
-    window.__csDeckOutsideHandler = onOutsideClick;
-    document.addEventListener('click', onOutsideClick, true);
+    /* Strict X-only close for Info & Sumber card (outside clicks never dismiss it) */
+    noteCloseBtns.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        setNoteOpen(false);
+      });
+    });
+    if (window.__csDeckOutsideHandler) {
+      document.removeEventListener('click', window.__csDeckOutsideHandler, true);
+      window.__csDeckOutsideHandler = null;
+    }
 
     /* Touch / pointer swipe (automatically maps axis when rotated 90deg on mobile portrait) */
     let startX = 0;
@@ -1442,6 +1447,7 @@
     /* Keyboard arrow navigation */
     const onDeckKey = e => {
       if (!viewport.isConnected) return;
+      if (shell.classList.contains('is-note-open')) return;
       const modal = container.closest('.case-study-modal');
       if (!modal || !modal.classList.contains('is-open')) return;
       if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
