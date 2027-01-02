@@ -1499,6 +1499,9 @@
     window.setTimeout(syncDeckViewport, 120);
     window.setTimeout(syncDeckViewport, 320);
 
+    if (initialSlide > 0) {
+      shell.classList.add('is-swiped');
+    }
     goTo(initialSlide, true);
     return true;
   };

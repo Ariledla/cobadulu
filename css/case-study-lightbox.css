@@ -2011,6 +2011,14 @@
   transition: opacity 110ms ease, transform 80ms ease;
 }
 
+/* Stop Next '>' orange pulse once user changes slide in this deck session (restarts on modal reopen) */
+.cs-deck-shell.is-swiped .cs-deck-nav.is-next:not(:disabled) {
+  background-color: #F4EBD7;
+  border-color: #003E25;
+  color: #003E25;
+  transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease, opacity 110ms ease, transform 80ms ease;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .cs-deck-nav:not(:disabled):hover {
     background: #003E25;
@@ -2021,6 +2029,12 @@
     background-color: #FD6325;
     border-color: #FD6325;
     color: #FFFFFF;
+  }
+
+  .cs-deck-shell.is-swiped .cs-deck-nav.is-next:not(:disabled):hover {
+    background-color: #003E25;
+    border-color: #003E25;
+    color: #F4EBD7;
   }
 }
 
@@ -2034,6 +2048,13 @@
   background-color: #FD6325;
   border-color: #FD6325;
   color: #FFFFFF;
+  transform: scale(0.94);
+}
+
+.cs-deck-shell.is-swiped .cs-deck-nav.is-next:not(:disabled):active {
+  background-color: #003E25;
+  border-color: #003E25;
+  color: #F4EBD7;
   transform: scale(0.94);
 }
 
