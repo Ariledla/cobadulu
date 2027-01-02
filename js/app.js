@@ -291,6 +291,7 @@
       modal.dataset.projectTitle = projectTitle;
       modal.dataset.projectId = projectId;
       modal.classList.toggle("is-comments-modal", mode === "comments");
+      modal.classList.remove("is-deck-modal");
 
       if (content) {
         content.replaceChildren();
@@ -304,6 +305,12 @@
             mode: "comments",
             onClose: closeCaseStudy
           });
+        } else if (
+          mode === "slides" &&
+          typeof window.renderCaseStudyDeck === 'function' &&
+          window.renderCaseStudyDeck(content, projectId, projectTitle)
+        ) {
+          modal.classList.add("is-deck-modal");
         }
       }
 
@@ -367,7 +374,7 @@
       closeModeTimer = setTimeout(() => {
         closeModeTimer = null;
         if (!modal.classList.contains("is-open")) {
-          modal.classList.remove("is-comments-modal");
+          modal.classList.remove("is-comments-modal", "is-deck-modal");
           content?.replaceChildren();
         }
       }, 220);

@@ -409,7 +409,7 @@
   color: #C24110;
 }
 
-.cs-stat-box strong {
+.cs-stat-box > strong {
   font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
   font-size: 21px;
   font-weight: 800;
@@ -417,8 +417,13 @@
   color: #003E25;
 }
 
-.cs-stat-box.is-alert strong {
+.cs-stat-box.is-alert > strong {
   color: #D9511F;
+}
+
+.cs-stat-box p strong {
+  font-weight: 800;
+  color: #003E25;
 }
 
 .cs-stat-box p {
@@ -1710,5 +1715,267 @@
   .cs-orbit-dot,
   .cs-m08-head {
     animation: none !important;
+  }
+}
+
+/* ============================================================================
+   FULL-BLEED 16:9 CASE STUDY DECK MODAL (DESKTOP, TABLET & MOBILE LANDSCAPE/PORTRAIT)
+   - Matches Canva/Keynote presentation view seamlessly inside #E2D7B9 modal
+   - Preserves exact 16:9 aspect ratio on all screens (including horizontal mobile)
+   ============================================================================ */
+.case-study-modal.is-deck-modal {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: clamp(10px, 2.5vw, 28px) !important;
+}
+
+.case-study-modal.is-deck-modal .case-study-panel {
+  width: min(1220px, 94vw, calc((100dvh - clamp(24px, 5dvh, 56px)) * 16 / 9)) !important;
+  max-width: 1220px !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: calc(100dvh - clamp(24px, 5dvh, 56px)) !important;
+  min-height: 0 !important;
+  margin: auto !important;
+  padding: 0 !important;
+  background: #E2D7B9 !important;
+  border: 2.2px solid #003E25 !important;
+  border-radius: clamp(12px, 1.8vw, 24px) !important;
+  box-shadow: 0 28px 72px rgba(0, 18, 11, 0.34) !important;
+  overflow: hidden !important;
+}
+
+.case-study-modal.is-deck-modal .case-study-content {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: #E2D7B9 !important;
+  overflow: hidden !important;
+  display: block !important;
+}
+
+.case-study-modal.is-deck-modal .case-study-close {
+  top: clamp(8px, 1.3vw, 16px) !important;
+  right: clamp(8px, 1.3vw, 16px) !important;
+  width: clamp(28px, 2.8vw, 38px) !important;
+  height: clamp(28px, 2.8vw, 38px) !important;
+  background: rgba(244, 235, 215, 0.86) !important;
+  border: 1.5px solid rgba(0, 62, 37, 0.72) !important;
+  color: #003E25 !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 8 !important;
+}
+
+.case-study-modal.is-deck-modal .case-study-close::before,
+.case-study-modal.is-deck-modal .case-study-close::after {
+  width: clamp(12px, 1.25vw, 16px) !important;
+  height: 2.2px !important;
+}
+
+.case-study-modal.is-deck-modal .case-study-close:hover,
+.case-study-modal.is-deck-modal .case-study-close:active {
+  background: #003E25 !important;
+  border-color: #003E25 !important;
+  color: #F4EBD7 !important;
+}
+
+.cs-deck-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #E2D7B9;
+  border-radius: inherit;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cs-deck-stage {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.cs-deck-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.cs-deck-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cs-deck-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.cs-deck-nav {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: clamp(28px, 2.8vw, 38px);
+  height: clamp(28px, 2.8vw, 38px);
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 62, 37, 0.35);
+  background: rgba(244, 235, 215, 0.80);
+  color: #003E25;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease, border-color 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-deck-nav.is-prev {
+  left: clamp(6px, 1vw, 14px);
+}
+
+.cs-deck-nav.is-next {
+  right: clamp(6px, 1vw, 14px);
+}
+
+.cs-deck-nav svg {
+  width: clamp(13px, 1.3vw, 17px);
+  height: clamp(13px, 1.3vw, 17px);
+  pointer-events: none;
+}
+
+.cs-deck-nav:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-deck-nav:not(:disabled):hover {
+    background: #003E25;
+    border-color: #003E25;
+    color: #F4EBD7;
+  }
+}
+
+.cs-deck-nav:not(:disabled):active {
+  background: #FD6325;
+  border-color: #FD6325;
+  color: #FFFFFF;
+}
+
+.cs-deck-dots {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(6px, 1vw, 12px);
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(4px, 0.6vw, 7px);
+  padding: clamp(3px, 0.4vw, 5px) clamp(7px, 0.9vw, 11px);
+  border-radius: 999px;
+  background: rgba(244, 235, 215, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.cs-deck-dot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  width: clamp(5px, 0.55vw, 7px);
+  height: clamp(5px, 0.55vw, 7px);
+  border-radius: 999px;
+  background: rgba(0, 62, 37, 0.28);
+  cursor: pointer;
+  transition: width 220ms ease, background-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-deck-dot.is-active {
+  width: clamp(14px, 1.5vw, 20px);
+  background: #FD6325;
+}
+
+@media screen and (max-width: 767px) and (min-height: 480px) {
+  .case-study-modal.is-deck-modal .case-study-panel,
+  .case-study-modal.is-deck-modal .case-study-content,
+  .case-study-modal.is-deck-modal .cs-deck-viewport {
+    overflow: visible !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-stage {
+    border-radius: 10px;
+  }
+
+  .case-study-modal.is-deck-modal .case-study-close {
+    top: -46px !important;
+    right: 0 !important;
+    width: 36px !important;
+    height: 36px !important;
+    background: #F4EBD7 !important;
+    border: 1.8px solid #003E25 !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-dots {
+    top: calc(100% + 14px);
+    bottom: auto;
+    height: 34px;
+    padding: 0 14px;
+    gap: 7px;
+    background: #F4EBD7;
+    border: 1.8px solid #003E25;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-dot.is-active {
+    width: 18px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav {
+    top: calc(100% + 31px);
+    width: 34px;
+    height: 34px;
+    background: #F4EBD7;
+    border: 1.8px solid #003E25;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav.is-prev {
+    left: calc(50% - 114px);
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav.is-next {
+    right: calc(50% - 114px);
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-nav:disabled {
+    opacity: 0.36;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-deck-track,
+  .cs-deck-dot {
+    transition: none !important;
   }
 }

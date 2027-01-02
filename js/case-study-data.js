@@ -89,6 +89,15 @@
   const PROJECTS = {
     'project-01': {
       title: 'Olist Low Review Root Cause Analysis',
+      deckSlides: [
+        { src: 'assets/case-studies/project-01/slide-01.webp', alt: 'Slide 1: Mengapa 12,8% Pesanan Mendapat Bintang 1-2?' },
+        { src: 'assets/case-studies/project-01/slide-02.webp', alt: 'Slide 2: 12.272 Ulasan Bintang 1-2 Mengancam Penjualan dan Belanja Ulang' },
+        { src: 'assets/case-studies/project-01/slide-03.webp', alt: 'Slide 3: 75,2% Pembeli Bintang 1-2 Menulis Keluhan, Pengiriman Paling Banyak' },
+        { src: 'assets/case-studies/project-01/slide-04.webp', alt: 'Slide 4: Paket Telat Naikkan Risiko Bintang 1-2 Sebesar 6,7 Kali' },
+        { src: 'assets/case-studies/project-01/slide-05.webp', alt: 'Slide 5: Pesanan Beda Toko Mencapai 47,2% Bintang 1-2 Meski Tercatat Tepat Waktu' },
+        { src: 'assets/case-studies/project-01/slide-06.webp', alt: 'Slide 6: Setelah Salah Kurir Dipisah, Hanya 6 Toko yang Bermasalah Terus' },
+        { src: 'assets/case-studies/project-01/slide-07.webp', alt: 'Slide 7: 3 Langkah Perbaikan Berdasarkan Dampak Terbesar' }
+      ],
       slides: [
         /* SLIDE 1: THE STAKES */
         `
@@ -125,17 +134,17 @@
             </div>
             <div class="cs-kpi">
               <div class="cs-kpi-top"><span class="cs-kpi-lbl">01 · GMV at Risk (BRL)</span><span class="cs-kpi-tag">15.1% of R$ 15.29M</span></div>
-              <div class="cs-kpi-val is-orange">R$ 2,302,505</div>
+              <div class="cs-kpi-val is-orange">R$ 2,302,531</div>
               <div class="cs-track"><span style="width:61%;background:#D9511F;"></span></div>
             </div>
             <div class="cs-kpi">
-              <div class="cs-kpi-top"><span class="cs-kpi-lbl">02 · Impacted Sellers</span><span class="cs-kpi-tag">56.7% of 2,970 active</span></div>
+              <div class="cs-kpi-top"><span class="cs-kpi-lbl">02 · Impacted Sellers</span><span class="cs-kpi-tag">56.7% of 2,965 active</span></div>
               <div class="cs-kpi-val">1,682 sellers</div>
               <div class="cs-track"><span style="width:57%;background:#003E25;"></span></div>
             </div>
             <div class="cs-kpi">
-              <div class="cs-kpi-top"><span class="cs-kpi-lbl">03 · Repeat Purchase Drop</span><span class="cs-kpi-tag">Chi-Square p &lt; 0.001</span></div>
-              <div class="cs-kpi-val">-27.7%</div>
+              <div class="cs-kpi-top"><span class="cs-kpi-lbl">03 · Repeat Purchase Drop</span><span class="cs-kpi-tag">Mature cohort, p &lt; 0.001</span></div>
+              <div class="cs-kpi-val">-27.0%</div>
               <div class="cs-track"><span style="width:72%;background:#6A5D4D;"></span></div>
             </div>
             <div class="cs-s-foot">
@@ -225,7 +234,7 @@
               <div class="cs-stat-box is-alert">
                 <small>Premature Survey</small>
                 <strong>74.5%</strong>
-                <p>of late orders were reviewed <strong>before</strong> parcel arrival (72.6% ended ★1-2).</p>
+                <p>received survey <strong>before</strong> arrival (64.0% answered early &rarr; 81.6% ★1-2; controlled 3-7d late: 69.6% vs 28.0%).</p>
               </div>
             </div>
             <div class="cs-note-box">
@@ -790,6 +799,10 @@
               <span class="cs-step-count">${pad2(1)} / ${pad2(total)}</span>
               <button type="button" class="cs-step-btn cs-next-btn" aria-label="Next slide" ${total <= 1 ? 'disabled' : ''}>${CHEV_R}</button>
             </div>
+            <button type="button" class="cs-ctrl-comments-btn" data-toggle-side-comments aria-expanded="false">
+              ${CHAT_SVG}
+              <span>Comments</span>
+            </button>
           </div>
         </div>
 
@@ -953,6 +966,11 @@
 
     function setSideCommentsOpen(open) {
       root.classList.toggle('is-comments-open', open);
+      const toggleBtn = root.querySelector('[data-toggle-side-comments]');
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('is-active', open);
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
       if (open && window.innerWidth < 900) {
         setTimeout(() => {
           root.querySelector('.cs-comments-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -1017,6 +1035,8 @@
     root.addEventListener('click', e => {
       if (e.target.closest('[data-open-side-comments]')) {
         setSideCommentsOpen(true);
+      } else if (e.target.closest('[data-toggle-side-comments]')) {
+        setSideCommentsOpen(!root.classList.contains('is-comments-open'));
       }
     });
 
@@ -1194,5 +1214,103 @@
     renderComments();
     if (!isCommentsOnly) updateSlide(0);
     syncAllProjectsFromDB();
+  };
+
+  window.renderCaseStudyDeck = function renderCaseStudyDeck(container, projectId, fallbackTitle) {
+    const id = projectId || 'project-01';
+    const proj = PROJECTS[id];
+    if (!proj || !Array.isArray(proj.deckSlides) || !proj.deckSlides.length) {
+      return false;
+    }
+
+    const slides = proj.deckSlides;
+    const total = slides.length;
+    let index = 0;
+
+    container.innerHTML = `
+      <div class="cs-deck-viewport" role="region" aria-roledescription="carousel" aria-label="${escapeHtml(proj.title || fallbackTitle || 'Case study slides')}">
+        <div class="cs-deck-stage">
+          <div class="cs-deck-track">
+            ${slides.map((s, i) => `
+              <div class="cs-deck-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}">
+                <img class="cs-deck-img" src="${escapeHtml(s.src)}" alt="${escapeHtml(s.alt || '')}" draggable="false" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <button type="button" class="cs-deck-nav is-prev" aria-label="Previous slide" disabled>${CHEV_L}</button>
+        <button type="button" class="cs-deck-nav is-next" aria-label="Next slide" ${total <= 1 ? 'disabled' : ''}>${CHEV_R}</button>
+
+        <div class="cs-deck-dots" role="tablist" aria-label="Slide navigation">
+          ${slides.map((_, i) => `
+            <button type="button" class="cs-deck-dot ${i === 0 ? 'is-active' : ''}" data-deck-goto="${i}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" aria-label="Go to slide ${i + 1}"></button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    const viewport = container.querySelector('.cs-deck-viewport');
+    const track = container.querySelector('.cs-deck-track');
+    const prevBtn = container.querySelector('.cs-deck-nav.is-prev');
+    const nextBtn = container.querySelector('.cs-deck-nav.is-next');
+    const dots = Array.from(container.querySelectorAll('.cs-deck-dot'));
+
+    function goTo(nextIdx) {
+      index = Math.max(0, Math.min(total - 1, nextIdx));
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === total - 1;
+      dots.forEach((dot, i) => {
+        const active = i === index;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goTo(Number(dot.dataset.deckGoto || 0)));
+    });
+
+    /* Touch / pointer swipe left & right */
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    viewport.addEventListener('pointerdown', e => {
+      if (e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      tracking = true;
+    });
+    viewport.addEventListener('pointerup', e => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) goTo(index + 1);
+        else goTo(index - 1);
+      }
+    });
+    viewport.addEventListener('pointercancel', () => { tracking = false; });
+
+    /* Keyboard arrow navigation */
+    const onDeckKey = e => {
+      if (!viewport.isConnected) return;
+      const modal = container.closest('.case-study-modal');
+      if (!modal || !modal.classList.contains('is-open')) return;
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+    };
+    window.removeEventListener('keydown', window.__csDeckKeyHandler);
+    window.__csDeckKeyHandler = onDeckKey;
+    window.addEventListener('keydown', onDeckKey);
+
+    goTo(0);
+    return true;
   };
 })();
