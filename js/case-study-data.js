@@ -90,7 +90,7 @@
     'project-01': {
       title: 'Olist Low Review Root Cause Analysis',
       deckSlides: [
-        { src: 'assets/case-studies/project-01/slide-01.webp?v=20270102-v10', alt: 'Slide 1: Mengapa 1.682 Toko Terdampak Bintang 1-2?' },
+        { src: 'assets/case-studies/project-01/slide-01.webp?v=20270102-v11', alt: 'Slide 1: Mengapa 1.682 Toko Terdampak Bintang 1-2?' },
         { src: 'assets/case-studies/project-01/slide-02.webp?v=20270102-v10', alt: 'Slide 2: 12.272 Ulasan Bintang 1-2 Mengancam Penjualan, Toko Mitra, dan Pembeli' },
         { src: 'assets/case-studies/project-01/slide-03.webp?v=20270102-v7', alt: 'Slide 3: 75,2% Pembeli Bintang 1-2 Menulis Keluhan, Pengiriman Paling Banyak' },
         { src: 'assets/case-studies/project-01/slide-04.webp?v=20270102-v7', alt: 'Slide 4: Saat Paket Telat, 62,4% Pembeli Memberi Bintang 1-2' },
