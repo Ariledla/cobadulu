@@ -1730,6 +1730,10 @@
   padding: clamp(10px, 2.5vw, 28px) !important;
 }
 
+.case-study-modal.is-deck-modal::backdrop {
+  background: #E2D7B9 !important;
+}
+
 .case-study-modal.is-deck-modal .case-study-panel {
   width: auto !important;
   max-width: 98vw !important;

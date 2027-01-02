@@ -1481,11 +1481,15 @@
     };
     window.addEventListener('resize', onVpChange, { passive: true });
     window.addEventListener('orientationchange', onOrientChange, { passive: true });
+    document.addEventListener('fullscreenchange', onOrientChange, { passive: true });
+    document.addEventListener('webkitfullscreenchange', onOrientChange, { passive: true });
     window.visualViewport?.addEventListener('resize', onVpChange, { passive: true });
     window.visualViewport?.addEventListener('scroll', onVpChange, { passive: true });
     window.__csDeckViewportCleanup = () => {
       window.removeEventListener('resize', onVpChange);
       window.removeEventListener('orientationchange', onOrientChange);
+      document.removeEventListener('fullscreenchange', onOrientChange);
+      document.removeEventListener('webkitfullscreenchange', onOrientChange);
       window.visualViewport?.removeEventListener('resize', onVpChange);
       window.visualViewport?.removeEventListener('scroll', onVpChange);
     };

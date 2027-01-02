@@ -485,6 +485,32 @@
         "case-study-open"
       );
 
+      /* True 1-screen fullscreen on mobile browsers that support Fullscreen API (e.g. Android Chrome);
+         iOS Safari/Chrome stay untouched (Option 1), and desktop keeps framed lightbox. */
+      const isMobileDeckViewport = window.matchMedia(
+        "(max-width: 767px), (orientation: landscape) and (max-width: 932px) and (max-height: 520px) and (pointer: coarse)"
+      ).matches;
+      if (
+        mode === "slides" &&
+        modal.classList.contains("is-deck-modal") &&
+        !options.isRestore &&
+        isMobileDeckViewport
+      ) {
+        const reqFs = modal.requestFullscreen || modal.webkitRequestFullscreen;
+        if (
+          typeof reqFs === "function" &&
+          !document.fullscreenElement &&
+          !document.webkitFullscreenElement
+        ) {
+          try {
+            const fsPromise = reqFs.call(modal, { navigationUI: "hide" });
+            if (fsPromise && typeof fsPromise.catch === "function") {
+              fsPromise.catch(() => {});
+            }
+          } catch (_) {}
+        }
+      }
+
       const initialFocus =
         mode === "comments"
           ? content?.querySelector(".cs-m08-panel")
@@ -524,6 +550,21 @@
         "modal-open",
         "case-study-open"
       );
+
+      if (
+        document.fullscreenElement === modal ||
+        document.webkitFullscreenElement === modal
+      ) {
+        const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+        if (typeof exitFs === "function") {
+          try {
+            const exitPromise = exitFs.call(document);
+            if (exitPromise && typeof exitPromise.catch === "function") {
+              exitPromise.catch(() => {});
+            }
+          } catch (_) {}
+        }
+      }
 
       if (closeModeTimer) clearTimeout(closeModeTimer);
       closeModeTimer = setTimeout(() => {
