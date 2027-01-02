@@ -1763,12 +1763,71 @@
   display: none !important;
 }
 
+/* Shared animated color clocks on .cs-deck-shell so Info & Sumber (4.5s, matching 1 Comment pill)
+   and Next '>' button (5s) pulse smoothly without resetting on hover/tap. */
+@property --cs-note-pulse-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #003E25;
+}
+
+@property --cs-next-pulse-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #F4EBD7;
+}
+
+@property --cs-next-pulse-bd {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #003E25;
+}
+
+@property --cs-next-pulse-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #003E25;
+}
+
+@keyframes csDeckNotePulse {
+  0%, 66.7%, 100% {
+    --cs-note-pulse-bg: #003E25;
+  }
+  79%, 85.5% {
+    --cs-note-pulse-bg: #FD6325;
+  }
+}
+
+@keyframes csDeckNextPulse {
+  0%, 70%, 100% {
+    --cs-next-pulse-bg: #F4EBD7;
+    --cs-next-pulse-bd: #003E25;
+    --cs-next-pulse-fg: #003E25;
+  }
+  81%, 87% {
+    --cs-next-pulse-bg: #FD6325;
+    --cs-next-pulse-bd: #FD6325;
+    --cs-next-pulse-fg: #FFFFFF;
+  }
+}
+
 .cs-deck-shell {
+  --cs-note-pulse-bg: #003E25;
+  --cs-next-pulse-bg: #F4EBD7;
+  --cs-next-pulse-bd: #003E25;
+  --cs-next-pulse-fg: #003E25;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: clamp(12px, 1.8dvh, 18px);
+  animation:
+    csDeckNotePulse 4.5s ease-in-out infinite,
+    csDeckNextPulse 5s ease-in-out infinite;
+}
+
+.case-study-modal:not(.is-open) .cs-deck-shell {
+  animation-play-state: paused !important;
 }
 
 .cs-deck-row {
@@ -1924,16 +1983,36 @@
   box-shadow: none;
 }
 
+.cs-deck-nav.is-next:not(:disabled) {
+  background-color: var(--cs-next-pulse-bg, #F4EBD7);
+  border-color: var(--cs-next-pulse-bd, #003E25);
+  color: var(--cs-next-pulse-fg, #003E25);
+  transition: opacity 110ms ease, transform 80ms ease;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .cs-deck-nav:not(:disabled):hover {
     background: #003E25;
     color: #F4EBD7;
+  }
+
+  .cs-deck-nav.is-next:not(:disabled):hover {
+    background-color: #FD6325;
+    border-color: #FD6325;
+    color: #FFFFFF;
   }
 }
 
 .cs-deck-nav:not(:disabled):active {
   background: #003E25;
   color: #F4EBD7;
+  transform: scale(0.94);
+}
+
+.cs-deck-nav.is-next:not(:disabled):active {
+  background-color: #FD6325;
+  border-color: #FD6325;
+  color: #FFFFFF;
   transform: scale(0.94);
 }
 
@@ -2005,9 +2084,9 @@
   height: 32px;
   padding: 0 13px;
   border-radius: 8px;
-  border: 1.8px solid rgba(244, 235, 215, 0.72);
-  background: #003E25;
-  color: #F4EBD7;
+  border: 0 !important;
+  background-color: var(--cs-note-pulse-bg, #003E25);
+  color: #FFFFFF;
   box-shadow: none;
   outline: none !important;
   font-family: "Manrope", Arial, sans-serif;
@@ -2019,7 +2098,7 @@
   justify-content: center;
   gap: 6px;
   cursor: pointer;
-  transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease, transform 80ms ease;
+  transition: transform 80ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -2032,21 +2111,21 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cs-deck-tool.is-note:not(.is-active):hover {
-    background: #F4EBD7;
-    color: #003E25;
-    border-color: #003E25;
+  .cs-deck-tool.is-note:hover {
+    background-color: #FD6325 !important;
+    color: #FFFFFF !important;
   }
 }
 
 .cs-deck-tool.is-note:active {
+  background-color: #FD6325 !important;
+  color: #FFFFFF !important;
   transform: scale(0.95);
 }
 
 .cs-deck-tool.is-note.is-active {
-  background: #FD6325;
-  color: #FFF8EE;
-  border-color: #FD6325;
+  background-color: #FD6325 !important;
+  color: #FFFFFF !important;
 }
 
 .cs-deck-note-pop {
@@ -2326,21 +2405,21 @@
     height: 34px;
     padding: 0;
     border-radius: 9px;
-    border: 1.8px solid #003E25;
-    background: #003E25;
-    color: #F4EBD7;
+    border: 0 !important;
+    background-color: var(--cs-note-pulse-bg, #003E25);
+    color: #FFFFFF;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease, transform 80ms ease;
+    transition: transform 80ms ease;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-mtool.is-active {
-    background: #FD6325;
-    color: #FFF8EE;
-    border-color: #FD6325;
+  .case-study-modal.is-deck-modal .cs-deck-mtool.is-active,
+  .case-study-modal.is-deck-modal .cs-deck-mtool:active {
+    background-color: #FD6325 !important;
+    color: #FFFFFF !important;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-mtool:active {
@@ -2551,20 +2630,25 @@
     height: 34px;
     padding: 0;
     border-radius: 9px;
-    border: 1.8px solid #003E25;
-    background: #003E25;
-    color: #F4EBD7;
+    border: 0 !important;
+    background-color: var(--cs-note-pulse-bg, #003E25);
+    color: #FFFFFF;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: transform 80ms ease;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .case-study-modal.is-deck-modal .cs-deck-mtool.is-active {
-    background: #FD6325;
-    color: #FFF8EE;
-    border-color: #FD6325;
+  .case-study-modal.is-deck-modal .cs-deck-mtool.is-active,
+  .case-study-modal.is-deck-modal .cs-deck-mtool:active {
+    background-color: #FD6325 !important;
+    color: #FFFFFF !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool:active {
+    transform: scale(0.94);
   }
 
   .case-study-modal.is-deck-modal .cs-deck-mtool svg {
@@ -2606,6 +2690,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cs-deck-shell {
+    animation: none !important;
+  }
+
   .cs-deck-track,
   .cs-deck-num,
   .cs-deck-nav,
