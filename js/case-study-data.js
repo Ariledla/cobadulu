@@ -18,6 +18,9 @@
   const CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
   const DECK_CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14.2 18 8.2 12 14.2 6"/></svg>';
   const DECK_CHEV_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9.8 18 15.8 12 9.8 6"/></svg>';
+  const DECK_INFO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.4 2.4 0 0 1 4.6.8c0 1.5-2.2 1.9-2.2 3.2"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>';
+  const DECK_LINK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  const DECK_EXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
   const CLOSE_X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
   const LOCK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M17 10h-1V8a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V8Z"/></svg>';
   const OWNER_STAR_SVG = '<svg viewBox="2 2 20 20" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 2C12.9 8.1 15.9 11.1 22 12C15.9 12.9 12.9 15.9 12 22C11.1 15.9 8.1 12.9 2 12C8.1 11.1 11.1 8.1 12 2Z"/></svg>';
@@ -91,6 +94,22 @@
   const PROJECTS = {
     'project-01': {
       title: 'Olist Low Review Root Cause Analysis',
+      infoOverlay: {
+        src: 'assets/case-studies/project-01/olist-info.webp?v=20270102-s2',
+        alt: 'Cara Kerja Olist dan Validasi Data Analisis'
+      },
+      sources: [
+        {
+          title: 'Dataset Publik Olist (Kaggle)',
+          subtitle: 'kaggle.com/datasets/olistbr/brazilian-ecommerce',
+          url: 'https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce'
+        },
+        {
+          title: 'Profil Perusahaan Olist Brasil',
+          subtitle: 'olist.com (tentang model bisnis Olist)',
+          url: 'https://olist.com/'
+        }
+      ],
       deckSlides: [
         { src: 'assets/case-studies/project-01/slide-01.webp?v=20270102-v12', alt: 'Slide 1: Mengapa 1.682 Toko Mendapat Bintang 1-2?' },
         { src: 'assets/case-studies/project-01/slide-02.webp?v=20270102-v12', alt: 'Slide 2: 12.272 Pesanan Bintang 1-2 Mengancam Penjualan, Toko Mitra, dan Pembeli' },
@@ -1241,7 +1260,21 @@
     const slides = proj.deckSlides;
     const total = slides.length;
     const initialSlide = Math.max(0, Math.min(total - 1, Number(options.initialSlide) || 0));
+    const infoOverlay = proj.infoOverlay || null;
+    const sources = Array.isArray(proj.sources) ? proj.sources : [];
+    const hasInfo = Boolean(infoOverlay && infoOverlay.src);
+    const hasSources = sources.length > 0;
     let index = initialSlide;
+
+    const sourceItemsHtml = sources.map(item => `
+      <a class="cs-deck-src-item" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="cs-deck-src-copy">
+          <strong class="cs-deck-src-name">${escapeHtml(item.title)}</strong>
+          <span class="cs-deck-src-url">${escapeHtml(item.subtitle || item.url)}</span>
+        </span>
+        <span class="cs-deck-src-ext" aria-hidden="true">${DECK_EXT_SVG}</span>
+      </a>
+    `).join('');
 
     container.innerHTML = `
       <div class="cs-deck-shell">
@@ -1259,6 +1292,32 @@
               </div>
             </div>
 
+            ${hasInfo ? `
+              <div class="cs-deck-overlay" aria-hidden="true">
+                <img class="cs-deck-overlay-img" src="${escapeHtml(infoOverlay.src)}" alt="${escapeHtml(infoOverlay.alt || 'Tentang Olist')}" draggable="false" loading="eager" decoding="async">
+                <button type="button" class="cs-deck-overlay-back" aria-label="Kembali ke slide">${DECK_CHEV_L}<span>Kembali</span></button>
+              </div>
+            ` : ''}
+
+            ${(hasInfo || hasSources) ? `
+              <div class="cs-deck-mobile-tools">
+                ${hasInfo ? `<button type="button" class="cs-deck-mtool is-info" data-toggle-deck-info aria-expanded="false" aria-label="Apa itu Olist?">${DECK_INFO_SVG}</button>` : ''}
+                ${hasSources ? `<button type="button" class="cs-deck-mtool is-source" data-toggle-deck-source aria-expanded="false" aria-label="Sumber data resmi">${DECK_LINK_SVG}</button>` : ''}
+              </div>
+            ` : ''}
+
+            ${hasSources ? `
+              <div class="cs-deck-src-scrim" aria-hidden="true">
+                <div class="cs-deck-src-sheet" role="dialog" aria-label="Validasi dan Sumber Data Resmi">
+                  <div class="cs-deck-src-head">
+                    <span class="cs-deck-src-title">Validasi &amp; Sumber Data Resmi</span>
+                    <button type="button" class="cs-deck-src-close" aria-label="Tutup sumber">${CLOSE_X_SVG}</button>
+                  </div>
+                  <div class="cs-deck-src-list">${sourceItemsHtml}</div>
+                </div>
+              </div>
+            ` : ''}
+
             <button type="button" class="cs-deck-close" aria-label="Close case study">${CLOSE_X_SVG}</button>
           </div>
 
@@ -1273,10 +1332,23 @@
           ${slides.map((_, i) => `
             <button type="button" class="cs-deck-num ${i === initialSlide ? 'is-active' : ''}" data-deck-goto="${i}" role="tab" aria-selected="${i === initialSlide ? 'true' : 'false'}" aria-label="Go to slide ${i + 1}">${i + 1}</button>
           `).join('')}
+
+          ${hasInfo ? `<button type="button" class="cs-deck-tool is-info" data-toggle-deck-info aria-expanded="false">${DECK_INFO_SVG}<span>Olist?</span></button>` : ''}
+
+          ${hasSources ? `
+            <div class="cs-deck-src-wrap">
+              <button type="button" class="cs-deck-tool is-source" data-toggle-deck-source aria-expanded="false">${DECK_LINK_SVG}<span>Sumber</span></button>
+              <div class="cs-deck-src-pop" role="dialog" aria-label="Validasi dan Sumber Data Resmi" aria-hidden="true">
+                <div class="cs-deck-src-title">Validasi &amp; Sumber Data Resmi</div>
+                <div class="cs-deck-src-list">${sourceItemsHtml}</div>
+              </div>
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
 
+    const shell = container.querySelector('.cs-deck-shell');
     const viewport = container.querySelector('.cs-deck-viewport');
     const track = container.querySelector('.cs-deck-track');
     const prevBtn = container.querySelector('.cs-deck-nav.is-prev');
@@ -1284,8 +1356,40 @@
     const deckCloseBtn = container.querySelector('.cs-deck-close');
     const curEl = container.querySelector('.cs-deck-cur');
     const numBtns = Array.from(container.querySelectorAll('.cs-deck-num'));
+    const infoBtns = Array.from(container.querySelectorAll('[data-toggle-deck-info]'));
+    const sourceBtns = Array.from(container.querySelectorAll('[data-toggle-deck-source]'));
+    const infoOverlayEl = container.querySelector('.cs-deck-overlay');
+    const infoBackBtn = container.querySelector('.cs-deck-overlay-back');
+    const srcPop = container.querySelector('.cs-deck-src-pop');
+    const srcScrim = container.querySelector('.cs-deck-src-scrim');
+    const srcCloseBtn = container.querySelector('.cs-deck-src-close');
+
+    function setInfoOpen(open) {
+      if (!hasInfo) return;
+      if (open) setSourceOpen(false);
+      shell.classList.toggle('is-info-open', open);
+      infoOverlayEl?.setAttribute('aria-hidden', open ? 'false' : 'true');
+      infoBtns.forEach(b => {
+        b.classList.toggle('is-active', open);
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    function setSourceOpen(open) {
+      if (!hasSources) return;
+      if (open) setInfoOpen(false);
+      shell.classList.toggle('is-source-open', open);
+      srcPop?.setAttribute('aria-hidden', open ? 'false' : 'true');
+      srcScrim?.setAttribute('aria-hidden', open ? 'false' : 'true');
+      sourceBtns.forEach(b => {
+        b.classList.toggle('is-active', open);
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
 
     function goTo(nextIdx, instant = false) {
+      if (shell.classList.contains('is-info-open')) setInfoOpen(false);
+      if (shell.classList.contains('is-source-open')) setSourceOpen(false);
       index = Math.max(0, Math.min(total - 1, nextIdx));
       if (instant) {
         track.style.transition = 'none';
@@ -1311,11 +1415,41 @@
     prevBtn.addEventListener('click', () => goTo(index - 1));
     nextBtn.addEventListener('click', () => goTo(index + 1));
     deckCloseBtn?.addEventListener('click', () => {
+      setInfoOpen(false);
+      setSourceOpen(false);
       if (typeof options.onClose === 'function') options.onClose();
     });
     numBtns.forEach(btn => {
       btn.addEventListener('click', () => goTo(Number(btn.dataset.deckGoto || 0)));
     });
+    infoBtns.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        setInfoOpen(!shell.classList.contains('is-info-open'));
+      });
+    });
+    infoBackBtn?.addEventListener('click', () => setInfoOpen(false));
+    sourceBtns.forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        setSourceOpen(!shell.classList.contains('is-source-open'));
+      });
+    });
+    srcCloseBtn?.addEventListener('click', () => setSourceOpen(false));
+    srcScrim?.addEventListener('click', e => {
+      if (e.target === srcScrim) setSourceOpen(false);
+    });
+
+    /* Close Desktop Sumber popover when clicking outside */
+    const onOutsideClick = e => {
+      if (!shell.isConnected) return;
+      if (!shell.classList.contains('is-source-open')) return;
+      if (e.target.closest('.cs-deck-src-wrap, .cs-deck-src-sheet, [data-toggle-deck-source]')) return;
+      setSourceOpen(false);
+    };
+    document.removeEventListener('click', window.__csDeckOutsideHandler);
+    window.__csDeckOutsideHandler = onOutsideClick;
+    document.addEventListener('click', onOutsideClick);
 
     /* Touch / pointer swipe (automatically maps axis when rotated 90deg on mobile portrait) */
     let startX = 0;
@@ -1325,7 +1459,8 @@
       window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches;
 
     viewport.addEventListener('pointerdown', e => {
-      if (e.target.closest('button')) return;
+      if (shell.classList.contains('is-info-open') || shell.classList.contains('is-source-open')) return;
+      if (e.target.closest('button, a')) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       startX = e.clientX;
       startY = e.clientY;

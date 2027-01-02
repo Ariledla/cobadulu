@@ -1858,6 +1858,14 @@
 .cs-deck-nav:focus-visible,
 .cs-deck-num:focus,
 .cs-deck-num:focus-visible,
+.cs-deck-tool:focus,
+.cs-deck-tool:focus-visible,
+.cs-deck-mtool:focus,
+.cs-deck-mtool:focus-visible,
+.cs-deck-overlay-back:focus,
+.cs-deck-overlay-back:focus-visible,
+.cs-deck-src-close:focus,
+.cs-deck-src-close:focus-visible,
 .cs-deck-viewport:focus,
 .cs-deck-viewport:focus-visible {
   outline: none !important;
@@ -1986,6 +1994,275 @@
   box-shadow: none;
 }
 
+/* S2 Interactive Tools: [ Olist? ] + [ Sumber ] outside below slide (Desktop) */
+.cs-deck-tool {
+  appearance: none;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1.8px solid #003E25;
+  background: #F4EBD7;
+  color: #003E25;
+  box-shadow: none;
+  outline: none !important;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease, transform 80ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-deck-tool.is-info {
+  margin-left: 6px;
+}
+
+.cs-deck-tool.is-source {
+  background: #003E25;
+  color: #F4EBD7;
+  border-color: rgba(244, 235, 215, 0.72);
+}
+
+.cs-deck-tool svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-deck-tool.is-info:not(.is-active):hover {
+    background: #003E25;
+    color: #F4EBD7;
+  }
+
+  .cs-deck-tool.is-source:not(.is-active):hover {
+    background: #F4EBD7;
+    color: #003E25;
+    border-color: #003E25;
+  }
+}
+
+.cs-deck-tool:active {
+  transform: scale(0.95);
+}
+
+.cs-deck-tool.is-active {
+  background: #FD6325 !important;
+  color: #FFF8EE !important;
+  border-color: #FD6325 !important;
+}
+
+/* Dim side arrows gently while Olist? overlay is open on Desktop */
+.cs-deck-shell.is-info-open .cs-deck-nav {
+  opacity: 0.32;
+}
+
+/* Full-frame "Cara Kerja Olist" overlay sheet */
+.cs-deck-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: #E2D7B9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 160ms ease, visibility 160ms ease;
+}
+
+.cs-deck-shell.is-info-open .cs-deck-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cs-deck-overlay-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center center;
+  background: #E2D7B9;
+  pointer-events: none;
+}
+
+.cs-deck-overlay-back {
+  appearance: none;
+  position: absolute;
+  top: clamp(10px, 1.2vw, 15px);
+  left: clamp(10px, 1.2vw, 15px);
+  z-index: 9;
+  height: clamp(32px, 2.7vw, 36px);
+  padding: 0 12px 0 9px;
+  border-radius: 9px;
+  border: 1.8px solid #003E25;
+  background: #003E25;
+  color: #F4EBD7;
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background-color 110ms ease, color 110ms ease, transform 80ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cs-deck-overlay-back svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-deck-overlay-back:hover {
+    background: #FD6325;
+    border-color: #FD6325;
+    color: #FFF8EE;
+  }
+}
+
+.cs-deck-overlay-back:active {
+  transform: scale(0.95);
+}
+
+/* Desktop Sumber Popover anchored neatly above [ Sumber ] */
+.cs-deck-src-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cs-deck-src-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  width: 332px;
+  max-width: calc(92vw - 24px);
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: 1.8px solid #003E25;
+  background: #F4EBD7;
+  color: #003E25;
+  box-shadow: 0 18px 44px rgba(0, 16, 10, 0.42);
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+}
+
+.cs-deck-shell.is-source-open .cs-deck-src-pop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.cs-deck-src-title {
+  font-family: "Bricolage Grotesque", "Manrope", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #003E25;
+  margin-bottom: 10px;
+}
+
+.cs-deck-src-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cs-deck-src-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #EAE1CA;
+  color: #003E25;
+  text-decoration: none;
+  transition: background-color 110ms ease, transform 80ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cs-deck-src-item:hover {
+    background: #DFD4B8;
+  }
+
+  .cs-deck-src-item:hover .cs-deck-src-ext {
+    background: #FD6325;
+  }
+}
+
+.cs-deck-src-item:active {
+  transform: scale(0.985);
+}
+
+.cs-deck-src-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cs-deck-src-name {
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #003E25;
+  line-height: 1.25;
+}
+
+.cs-deck-src-url {
+  font-family: "Manrope", Arial, sans-serif;
+  font-size: 10.2px;
+  font-weight: 600;
+  color: #3A5C4D;
+  line-height: 1.3;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.cs-deck-src-ext {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #003E25;
+  color: #F4EBD7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  transition: background-color 110ms ease;
+}
+
+.cs-deck-src-ext svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+/* Mobile-only tools & centered Sumber sheet (hidden on Desktop) */
+.cs-deck-mobile-tools,
+.cs-deck-src-scrim {
+  display: none;
+}
+
 /* Mobile Portrait: Auto-rotated FULLSCREEN landscape + M6 Right Vertical Rail (no bottom bar) */
 @media screen and (max-width: 767px) and (orientation: portrait) {
   .case-study-modal.is-deck-modal {
@@ -2016,6 +2293,7 @@
     transform: translate(-50%, -50%) rotate(90deg) !important;
     transform-origin: center center !important;
     --m6-rail-right: max(12px, env(safe-area-inset-bottom, 0px));
+    --m6-rail-left: max(12px, env(safe-area-inset-top, 0px));
   }
 
   .case-study-modal.is-deck-modal .case-study-content,
@@ -2038,14 +2316,145 @@
     touch-action: none;
   }
 
-  /* Optically center the 16:9 slide in the clean area left of the M6 right rail (50/50 left & right gaps) */
+  /* Optically center the 16:9 slide 50/50 between left icons (? / link) and right M6 rail */
   .case-study-modal.is-deck-modal .cs-deck-stage {
-    width: calc(100% - (34px + var(--m6-rail-right))) !important;
+    margin-left: calc(34px + var(--m6-rail-left)) !important;
+    width: calc(100% - (34px + var(--m6-rail-left)) - (34px + var(--m6-rail-right))) !important;
     height: 100% !important;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nums {
     display: none !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mobile-tools {
+    position: absolute;
+    top: 12px;
+    left: var(--m6-rail-left);
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool {
+    appearance: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 9px;
+    border: 1.8px solid #003E25;
+    background: #F4EBD7;
+    color: #003E25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 110ms ease, color 110ms ease, transform 80ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool.is-source {
+    background: #003E25;
+    color: #F4EBD7;
+    border-color: #003E25;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool.is-active {
+    background: #FD6325;
+    color: #FFF8EE;
+    border-color: #FD6325;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool:active {
+    transform: scale(0.94);
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    pointer-events: none;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-overlay-back {
+    top: 12px;
+    left: var(--m6-rail-left);
+    height: 34px;
+    padding: 0 11px 0 8px;
+    font-size: 11.5px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-info-open .cs-deck-mobile-tools,
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-info-open .cs-deck-nav,
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-info-open .cs-deck-rail-counter {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    background: rgba(12, 30, 22, 0.62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 150ms ease, visibility 150ms ease;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-source-open .cs-deck-src-scrim {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-sheet {
+    width: min(380px, 86%);
+    background: #F4EBD7;
+    border: 1.8px solid #003E25;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 18px 40px rgba(0, 14, 8, 0.36);
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-head .cs-deck-src-title {
+    margin-bottom: 0;
+    font-size: 13.5px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-close {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1.6px solid #003E25;
+    background: #E2D7B9;
+    color: #003E25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-close svg {
+    width: 13px;
+    height: 13px;
+    display: block;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-close {
@@ -2146,6 +2555,7 @@
     overflow: hidden !important;
     background: #E2D7B9 !important;
     --m6-rail-right: max(12px, env(safe-area-inset-right, 0px));
+    --m6-rail-left: max(12px, env(safe-area-inset-left, 0px));
   }
 
   .case-study-modal.is-deck-modal .case-study-content,
@@ -2167,14 +2577,140 @@
     box-shadow: none !important;
   }
 
-  /* Optically center the 16:9 slide in the clean area left of the M6 right rail */
+  /* Optically center the 16:9 slide 50/50 between left icons and right M6 rail */
   .case-study-modal.is-deck-modal .cs-deck-stage {
-    width: calc(100% - (34px + var(--m6-rail-right))) !important;
+    margin-left: calc(34px + var(--m6-rail-left)) !important;
+    width: calc(100% - (34px + var(--m6-rail-left)) - (34px + var(--m6-rail-right))) !important;
     height: 100% !important;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-nums {
     display: none !important;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mobile-tools {
+    position: absolute;
+    top: 10px;
+    left: var(--m6-rail-left);
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool {
+    appearance: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 9px;
+    border: 1.8px solid #003E25;
+    background: #F4EBD7;
+    color: #003E25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool.is-source {
+    background: #003E25;
+    color: #F4EBD7;
+    border-color: #003E25;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool.is-active {
+    background: #FD6325;
+    color: #FFF8EE;
+    border-color: #FD6325;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-mtool svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    pointer-events: none;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-overlay-back {
+    top: 10px;
+    left: var(--m6-rail-left);
+    height: 34px;
+    padding: 0 11px 0 8px;
+    font-size: 11.5px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-info-open .cs-deck-mobile-tools,
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-info-open .cs-deck-nav,
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-info-open .cs-deck-rail-counter {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    background: rgba(12, 30, 22, 0.62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 150ms ease, visibility 150ms ease;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-shell.is-source-open .cs-deck-src-scrim {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-sheet {
+    width: min(380px, 86%);
+    background: #F4EBD7;
+    border: 1.8px solid #003E25;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 18px 40px rgba(0, 14, 8, 0.36);
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-head .cs-deck-src-title {
+    margin-bottom: 0;
+    font-size: 13.5px;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-close {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1.6px solid #003E25;
+    background: #E2D7B9;
+    color: #003E25;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .case-study-modal.is-deck-modal .cs-deck-src-close svg {
+    width: 13px;
+    height: 13px;
+    display: block;
   }
 
   .case-study-modal.is-deck-modal .cs-deck-close {
